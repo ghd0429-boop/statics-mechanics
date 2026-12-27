@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 09</span>
+    <span id="hudCounter" class="hud-counter">01 / 10</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -414,6 +414,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>위쪽 레버 분리, 핀 O 기준 모멘트 평형: <span class='math'>F(25) − 50(150) = 0</span> → <span class='math'>F = 300 N</span> (6배 증폭!).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>위쪽 레버 수직력 평형: <span class='math'>R_O = F + P = 300 + 50 = 350 N</span>.</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: 절단력 F = 300 N (6배 증폭),  핀 반력 R_O = 350 N</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 4/4 (Beer 12e) · Beer 12판 6.4 기계 실무</div>
+            <h2 class="s-title">유압 실린더로 구동되는 굴삭기/크레인 암의 핀 반력</h2>
+            <div class="prob-banner">[Beer 12판 §6.4 대표] 수평 붐 ABC(좌단 A 힌지, B는 A에서 1.5 m, 끝단 C는 A에서 4.5 m)의 C점에 화물 20 kN이 매달려 있다. B점 아래쪽 D(A 아래 2.0 m)에서 B점으로 연결된 유압 실린더 DB의 추력 F_DB와 힌지 A 반력을 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>유압 실린더 DB는 양 끝 핀만 연결된 <strong>2력 부재</strong>! 기울기 가로 1.5 m : 세로 2.0 m = <strong>3 : 4 : 5</strong>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>붐 ABC의 힌지 A 기준 <span class='math'>ΣM_A = 0</span>: <span class='math'>(4/5)F_DB(1.5) − 20(4.5) = 0 → 1.2 F_DB = 90 → F_DB = 75.0 kN (압축)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>붐 ABC 힘 평형: <span class='math'>A_x = −(3/5)(75) = −45.0 kN (←)</span>, <span class='math'>A_y = 20 − (4/5)(75) = −40.0 kN (↓)</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 실린더 추력 F_DB = 75.0 kN,  힌지 A 반력 A_x = 45 kN(←), A_y = 40 kN(↓)</div>
               </div>
               
             </div>

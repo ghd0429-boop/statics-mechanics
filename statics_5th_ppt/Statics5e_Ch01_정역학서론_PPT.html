@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -483,6 +483,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>(a) 1 kip = 4.448 kN, 1 ft = 0.3048 m → <span class='math'>M = 50 × 4.448 × 0.3048 = 67.79 kN·m = 6.779 × 10⁷ N·mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>(b) 만유인력은 거리 제곱에 반비례: <span class='math'>W_h = W₀ · (R / (R+h))² = 1000 × (6371 / 6871)² = 859.8 N</span> (약 86.0%).</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: (a) 67.8 kN·m (6.78×10⁷ N·mm),  (b) 860 N</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 1/4 (Beer 12e) · Beer 12판 SMART 풀이</div>
+            <h2 class="s-title">질점 평형 워밍업: 2줄 슬링으로 매달린 3,500 kg 교량 거더</h2>
+            <div class="prob-banner">[Beer 12판 §2.3 워밍업] 질량 3,500 kg인 프리캐스트 콘크리트 부재를 좌측 30°, 우측 45°(수평 기준)인 두 슬링 케이블 AB, AC로 수직 인양한다. 두 케이블의 장력 T_AB, T_AC를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>부재 무게: <span class='math'>W = 3500 × 9.81 = 34,335 N = 34.34 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>질점 A의 평형: <span class='math'>ΣFx = 0 → −T_AB cos30° + T_AC cos45° = 0</span> → <span class='math'>T_AC = 1.2247 T_AB</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>ΣFy = 0 → T_AB sin30° + (1.2247 T_AB) sin45° = 34.34</span> → <span class='math'>1.366 T_AB = 34.34</span> → <span class='math'>T_AB = 25.14 kN, T_AC = 30.79 kN</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: T_AB = 25.1 kN,  T_AC = 30.8 kN (가파른 줄이 더 큰 하중 부담!)</div>
               </div>
               
             </div>

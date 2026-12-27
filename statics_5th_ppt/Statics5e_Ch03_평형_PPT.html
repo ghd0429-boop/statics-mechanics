@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -430,6 +430,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span><span class='math'>ΣM_x = 0</span> (O, B 소거): <span class='math'>3 T_C − 120(1.5) = 0</span> → <span class='math'>T_C = 60.0 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>ΣM_y = 0</span> (O 소거): <span class='math'>−4 T_B − 4(60) + 120(2) = 0</span> → <span class='math'>T_B = 0 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>ΣF_z = 0</span>: <span class='math'>O_z = 120 − 60 − 0 = 60.0 kN</span>.</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: T_C = 60.0 kN,  T_B = 0 kN,  O_z = 60.0 kN</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 3/4 (Beer 12e) · Beer 12판 3력 부재</div>
+            <h2 class="s-title">매끄러운 벽에 기댄 사다리의 반력 (3력 부재 교점법)</h2>
+            <div class="prob-banner">[Beer 12판 §4.2 대표] 길이 L = 5 m, 무게 W = 200 N인 균질 사다리가 매끄러운 수직 벽(높이 4 m)과 거친 바닥(벽에서 3 m)에 기대어 정지해 있다. 벽 반력 N_B와 바닥 반력(A_x, A_y)을 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>사다리 무게중심은 정중앙(벽에서 1.5 m, 바닥에서 2 m).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>바닥 A점 모멘트 평형(<span class='math'>ΣM_A = 0</span>): <span class='math'>200(1.5) − N_B(4) = 0 → N_B = 75.0 N (←)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>힘 평형: <span class='math'>ΣFx = 0 → A_x = 75.0 N (→)</span>, <span class='math'>ΣFy = 0 → A_y = 200 N (↑)</span>. (바닥 합반력 R_A = √(75²+200²) = 213.6 N, 세 힘의 작용선이 정확히 한 점에서 교차!)</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: N_B = 75.0 N(←),  A_x = 75.0 N(→),  A_y = 200 N(↑)</div>
               </div>
               
             </div>

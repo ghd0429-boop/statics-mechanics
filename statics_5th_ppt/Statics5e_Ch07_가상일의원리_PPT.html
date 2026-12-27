@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 09</span>
+    <span id="hudCounter" class="hud-counter">01 / 10</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -410,6 +410,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>포텐셜 에너지: <span class='math'>V(θ) = P L cosθ + ½ k_T θ²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>1차 미분: <span class='math'>V' = −PL sinθ + k_T θ = 0</span> (θ=0 평형).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>2차 미분: <span class='math'>V''(0) = k_T − PL &gt; 0 → P &lt; k_T / L</span> (임계하중 P_cr = k_T/L).</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: 안정 조건: P < k_T / L  (P_cr = k_T / L)</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 7/4 (Beer 12e) · Beer 12판 §10.1 크랭크 기구</div>
+            <h2 class="s-title">크랭크-슬라이더 압축기 기구의 가상일 토크 M 계산</h2>
+            <div class="prob-banner">[Beer 12판 §10.1 대표] 같은 길이 L = 0.4 m인 두 링크 AB, BC가 피스톤 C에 연결되어 수평과 각도 θ = 30°를 이룬다. 피스톤 C에 좌향 압축력 P = 1,500 N이 작용할 때 평형을 유지하는 크랭크 A의 모멘트 M을 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>고정점 A 기준 피스톤 C의 수평 좌표: <span class='math'>x_C = 2 L cos θ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>미분: <span class='math'>δx_C = −2 L sin θ · δθ</span> (θ가 커지면 피스톤이 왼쪽으로 이동!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>가상일 <span class='math'>δU = M δθ − P(−δx_C) = 0 → M = 2 P L sinθ = 2(1500)(0.4) sin30° = 600 N·m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 필요 크랭크 토크 M = 600 N·m (시계방향 저항)</div>
               </div>
               
             </div>

@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 09</span>
+    <span id="hudCounter" class="hud-counter">01 / 10</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -414,6 +414,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>접촉각 라디안 변환: <span class='math'>β = 1.5 × 2π = 3π = 9.425 rad</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>벨트 마찰 공식: <span class='math'>T₂ / T₁ = e^(0.25 × 9.425) = e^2.356 = 10.55</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>T₁ = 10 kN / 10.55 = 0.948 kN = 948 N</span>.</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: T₁ = 948 N (무게의 1/10 미만으로 지지!)</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 6/4 (Beer 12e) · Beer 12판 §8.2 쐐기 마찰</div>
+            <h2 class="s-title">10° 쐐기(Wedge)로 20 kN 기계 블록을 들어 올리는 최소 힘 P</h2>
+            <div class="prob-banner">[Beer 12판 §8.2 대표] 모든 접촉면의 정지 마찰계수 μ_s = 0.20 (φ_s = 11.31°)일 때, 경사각 θ = 10°인 쐐기를 수평력 P로 밀어 무게 W = 20 kN인 블록을 막 들어 올리는 최소 힘 P를 구하라. (벽 마찰 무시 가정)</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>상부 블록 평형: 수직 반력 <span class='math'>N₁ = W / (cos10° − 0.20 sin10°) = 20 / 0.9501 = 21.05 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>쐐기 수직 평형: 바닥 수직항력 <span class='math'>N₂ = W = 20.0 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>쐐기 수평 평형: <span class='math'>P = N₁ sin10° + 0.20 N₁ cos10° + 0.20 N₂ = 3.66 + 4.15 + 4.00 = 11.81 kN</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 필요 쐐기 타격력 P = 11.8 kN (20 kN을 11.8 kN으로 들어 올림!)</div>
               </div>
               
             </div>

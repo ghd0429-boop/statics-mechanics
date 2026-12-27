@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -454,6 +454,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>바닥 최대 수압: <span class='math'>p_max = γh = 9.81 × 8 = 78.48 kPa</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>삼각형 전수압 합력: <span class='math'>R = ½(78.48)(8)(1) = 313.9 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>작용점 높이: <span class='math'>h/3 = 2.667 m</span> → 전도 모멘트 <span class='math'>M_O = 313.9 × 2.667 = 837.1 kN·m</span>.</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: R = 313.9 kN/m,  작용점 2.67 m,  M_O = 837.1 kN·m</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 5/4 (Beer 12e) · Beer 12판 Ch.7 복합 내민보</div>
+            <h2 class="s-title">집중하중 + 등분포하중 혼합 내민보의 정·부 최대 모멘트</h2>
+            <div class="prob-banner">[Beer 12판 §7.3 대표] 총 길이 10 m 보에서 A(0m) 힌지, B(8m) 롤러, 우측 2 m(8~10m) 내민 구간이다. A~B에 w=10 kN/m, 우단 끝 C(10m)에 20 kN 집중하중이 작용할 때 지점 B의 부(−)모멘트와 A~B 구간 최대 정(+)모멘트를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>반력: <span class='math'>ΣM_A=0 → 8B_y − 80(4) − 20(10) = 0 → B_y = 65 kN</span>, <span class='math'>A_y = 100 − 65 = 35 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>롤러 B 부(−)모멘트 (우측 내민부 2m 면적): <span class='math'>M_B = −20 × 2 = −40.0 kN·m</span> (윗면 인장!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>A~B 구간 V=0 위치: <span class='math'>35 − 10 x₀ = 0 → x₀ = 3.5 m</span> → <span class='math'>M_max(+) = ½ × 3.5 × 35 = +61.25 kN·m</span> (아랫면 인장!).</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: M_max(+) = +61.25 kN·m (x=3.5m),  M_B(−) = −40.0 kN·m (지점 B)</div>
               </div>
               
             </div>

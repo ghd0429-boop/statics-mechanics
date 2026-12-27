@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 08</span>
+    <span id="hudCounter" class="hud-counter">01 / 09</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -389,6 +389,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>외부와 내부 도심 일치 → 뺄셈법: <span class='math'>I_x = (300·400³ − 240·320³) / 12</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>I_x = (1600 − 655.36) × 10⁶ = 944.64 × 10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>단면계수: <span class='math'>Z_x = I_x / (h/2) = 944.64×10⁶ / 200 = 4.723 × 10⁶ mm³</span>.</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: I_x = 944.6 × 10⁶ mm⁴,  Z_x = 4.72 × 10⁶ mm³</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_3">
+            <div class="s-eyebrow">SAMPLE PROBLEM A/3 (Beer 12e) · Beer 12판 §9.4 관성 모어원</div>
+            <h2 class="s-title">모어원(Mohr's Circle)으로 비대칭 단면의 주축 I_max, I_min 구하기</h2>
+            <div class="prob-banner">[Beer 12판 §9.4 대표] 어떤 비대칭 ㄱ형강 단면의 도심축 단면 2차 모멘트가 I_x = 10×10⁶ mm⁴, I_y = 4×10⁶ mm⁴, 관성승적 I_xy = −4×10⁶ mm⁴이다. 모어원으로 주단면 2차 모멘트 I_max, I_min과 주축 각도 θ_p를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>모어원 중심 C: <span class='math'>I_avg = (10 + 4)/2 = 7.0 × 10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>모어원 반지름 R: <span class='math'>R = √[((10−4)/2)² + (−4)²] = √(3² + 4²) = 5.0 × 10⁶ mm⁴</span> (3-4-5 삼각형!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>주단면 2차 모멘트: <span class='math'>I_max = 7 + 5 = 12.0×10⁶ mm⁴</span>, <span class='math'>I_min = 7 − 5 = 2.0×10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>주축 회전각: <span class='math'>tan 2θ_p = −2(−4)/(10−4) = +4/3 → 2θ_p = 53.1° → θ_p = 26.6°</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: I_max = 12.0×10⁶ mm⁴,  I_min = 2.0×10⁶ mm⁴,  주축각 θ_p = 26.6°</div>
               </div>
               
             </div>

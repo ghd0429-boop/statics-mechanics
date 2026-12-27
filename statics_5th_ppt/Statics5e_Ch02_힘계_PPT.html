@@ -254,7 +254,7 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -464,6 +464,26 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
               <div>
                 <div class="step-box hidden-step"><span class="step-num">Step 1</span>위치벡터: <span class='math'><b>r</b><sub>AB</sub> = 3<b>i</b> − 4<b>j</b> − 12<b>k</b></span>, 길이 <span class='math'>L = √(9+16+144) = 13 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>힘 벡터: <span class='math'><b>T</b> = 26 × (3<b>i</b> − 4<b>j</b> − 12<b>k</b>)/13 = 6<b>i</b> − 8<b>j</b> − 24<b>k</b> [kN]</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>외적 모멘트: <span class='math'><b>M</b><sub>O</sub> = (12<b>k</b>) × (6<b>i</b> − 8<b>j</b> − 24<b>k</b>) = 96<b>i</b> + 72<b>j</b> [kN·m]</span> (크기 120 kN·m).</div>
                 <div class="ans-box hidden-step">✅ 최종 정답: T = 6i − 8j − 24k [kN],  M_O = 96i + 72j [kN·m]</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">SAMPLE PROBLEM 2/4 (Beer 12e) · Beer 12판 3D 질점 평형</div>
+            <h2 class="s-title">3차원 공간 3개 케이블로 매달린 200 kg 측정 장비의 장력</h2>
+            <div class="prob-banner">[Beer 12판 §2.5 대표] 천장 A(−3, 0, 4), B(3, 0, 4), C(0, −4, 4) m에서 원점 O(0, 0, 0)에 매달린 무게 W = 2,000 N(−z) 화물을 지지한다. 세 케이블 장력 T_OA, T_OB, T_OC를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>각 케이블 길이: <span class='math'>L_OA = L_OB = √(3²+4²) = 5 m</span>, <span class='math'>L_OC = √(4²+4²) = 5.657 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>x 평형(<span class='math'>ΣFx=0</span>): 대칭이므로 <span class='math'>−(3/5)T_OA + (3/5)T_OB = 0 → T_OA = T_OB</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>y 평형(<span class='math'>ΣFy=0</span>): A, B는 y=0이므로 <span class='math'>−(4/5.657)T_OC = 0 → T_OC = 0 N</span>! (화물이 AB 평면 아래 있으므로 C줄은 처짐).</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>z 평형(<span class='math'>ΣFz=0</span>): <span class='math'>(4/5)T_OA + (4/5)T_OB = 2000 → 1.6 T_OA = 2000 → T_OA = T_OB = 1,250 N</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: T_OA = T_OB = 1,250 N,  T_OC = 0 N (대칭 평면 위 하중!)</div>
               </div>
               
             </div>
