@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.03. 평형 (Equilibrium) — 정역학 액티브 도판 교재</title>
+<style>
+  :root {
+    --cream: #FFFBF2; --page-bg: #EEF2F7; --navy: #16336B; --blue: #1D4ED8;
+    --orange: #EA580C; --mint-bg: #E6F7F1; --blue-bg: #EAF2FF;
+    --peach-bg: #FFF3E8; --pink-bg: #FDECEC; --lav-bg: #F3EEFF;
+    --fg: #1E293B; --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--page-bg); color: var(--fg); font-family: "Pretendard", "맑은 고딕", "Malgun Gothic", sans-serif; line-height: 1.5; }
+  .topbar {
+    position: sticky; top: 0; z-index: 50; background: rgba(22,51,107,0.96); color: #fff;
+    padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 4px 18px rgba(15,23,42,0.18); flex-wrap: wrap;
+  }
+  .topbar .t-brand { font-size: 15.5px; font-weight: 900; }
+  .topbar .t-sub { font-size: 12px; color: #BFDBFE; font-weight: 600; }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .score-pill { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #FDE68A; }
+  .nav-btn {
+    text-decoration: none; background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .nav-btn.primary { background: var(--orange); border-color: var(--orange); }
+  .nav-btn:hover { filter: brightness(1.1); }
+
+  .book-cover {
+    max-width: 820px; margin: 20px auto 18px; background: var(--cream); border-radius: 18px;
+    padding: 30px 28px 24px; box-shadow: 0 12px 32px rgba(15,23,42,0.09); border: 1px solid #E5DFD2; text-align: center;
+  }
+  .cover-kicker { display: inline-block; background: var(--orange); color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 13px; border-radius: 999px; margin-bottom: 10px; }
+  .book-cover h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; color: var(--navy); line-height: 1.2; margin-bottom: 8px; }
+  .book-cover .c-desc { font-size: 15px; color: var(--muted); max-width: 650px; margin: 0 auto 14px; }
+  .toc-grid { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .toc-chip { text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid #D6DEEC; padding: 6px 12px; border-radius: 999px; }
+  .toc-chip b { color: var(--orange); margin-right: 4px; }
+  .toc-chip:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .book-wrap { max-width: 820px; margin: 0 auto 48px; display: flex; flex-direction: column; gap: 22px; padding: 0 12px; }
+  .plate {
+    background: var(--cream); border-radius: 18px; padding: 26px 28px 18px;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.09); border: 1px solid #E8E1D3; display: flex; flex-direction: column; gap: 12px;
+  }
+  .part-tag { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+  .title-row { display: flex; align-items: flex-start; gap: 10px; }
+  .accent-bar { width: 5px; height: 44px; border-radius: 4px; background: var(--navy); flex-shrink: 0; margin-top: 3px; }
+  .plate h2 { font-size: 24.5px; font-weight: 900; color: var(--navy); line-height: 1.2; }
+  .plate .sub { font-size: 13.8px; color: var(--muted); margin-top: 3px; }
+
+  .analogy-box {
+    background: var(--lav-bg); border: 1px solid #DDD1FF; border-radius: 12px;
+    padding: 10px 14px; font-size: 13.5px; color: #3B1F7A; display: flex; align-items: center; gap: 10px; font-weight: 600;
+  }
+  .an-badge { background: #6D28D9; color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+  .fig-stage { background: #FFFFFF; border: 1px solid #E9E2D4; border-radius: 14px; padding: 8px 12px; display: flex; justify-content: center; align-items: center; }
+  .fig-stage svg { width: 100%; max-height: 225px; height: auto; display: block; }
+
+  .mini-lab { background: #FFFFFF; border: 2px solid #FDBA74; border-radius: 14px; padding: 13px 15px; }
+  .ml-head { font-size: 13.5px; font-weight: 900; color: #9A3412; margin-bottom: 10px; }
+  .ml-grid { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: center; }
+  .ml-ctrl label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .ml-ctrl input[type=range] { width: 100%; accent-color: var(--orange); cursor: pointer; }
+  .ml-res { margin-top: 8px; background: #FFF7ED; border: 1px solid #FED7AA; padding: 7px 10px; border-radius: 8px; font-family: "Consolas", monospace; font-size: 13px; font-weight: 900; color: #C2410C; }
+  .swap-btn { margin-top: 8px; width: 100%; padding: 7px 10px; border-radius: 8px; border: none; background: var(--navy); color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .mini-lab canvas { width: 100%; height: 150px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; display: block; }
+
+  .formula-pill { background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .f-main { font-size: 16.5px; font-weight: 900; color: var(--navy); font-family: "Cambria Math", "Consolas", sans-serif; }
+  .f-sep { color: #CBD5E1; }
+  .f-note { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+  .concept-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .c-card { border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .c-card.blue { background: var(--blue-bg); border: 1px solid #C7DCFF; }
+  .c-card.mint { background: var(--mint-bg); border: 1px solid #BCEAD8; }
+  .c-icon { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .c-card h4 { font-size: 14px; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+  .c-card p { font-size: 12.8px; color: #334155; line-height: 1.5; }
+
+  .example-box { background: var(--peach-bg); border: 1px solid #F7D4B5; border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px; }
+  .ex-head { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: #7C2D12; }
+  .ex-badge { background: var(--orange); color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
+  .ex-steps { background: #fff; border-radius: 10px; padding: 10px 13px; font-size: 13.2px; line-height: 1.65; color: #1E293B; font-weight: 600; }
+  .ex-result { background: var(--navy); color: #fff; border-radius: 10px; padding: 8px 13px; display: flex; align-items: center; gap: 9px; font-size: 13.8px; }
+  .res-badge { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+  .pitfall-box { background: var(--pink-bg); border: 1px solid #F7C5C5; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 11px; }
+  .pit-x { width: 26px; height: 26px; border-radius: 50%; background: #DC2626; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+  .pitfall-box strong { font-size: 12.5px; color: #991B1B; display: block; }
+  .pitfall-box p { font-size: 12.8px; color: #7F1D1D; }
+
+  .quiz-box { background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 12px; padding: 12px 14px; }
+  .q-head { font-size: 13.5px; font-weight: 900; color: #0369A1; margin-bottom: 8px; }
+  .q-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .q-opt { padding: 8px 10px; border-radius: 8px; border: 1px solid #93C5FD; background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .q-opt:hover { background: #EFF6FF; }
+  .q-opt.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; font-weight: 900; }
+  .q-opt.no { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+  .q-exp { display: none; margin-top: 8px; font-size: 13px; font-weight: 700; color: #166534; background: #DCFCE7; padding: 7px 11px; border-radius: 8px; }
+  .q-exp.show { display: block; }
+
+  .plate-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px dashed #DFD8C8; font-size: 11.5px; color: #64748B; font-weight: 700; }
+  .page-pill { background: #EEF2F7; padding: 3px 10px; border-radius: 999px; color: var(--navy); }
+  .page-pill b { color: var(--orange); margin-left: 4px; }
+
+  .ch-nav { max-width: 820px; margin: 0 auto 48px; display: flex; justify-content: space-between; gap: 10px; padding: 0 12px; }
+  .ch-nav a { text-decoration: none; background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; }
+  .ch-nav a:hover { background: var(--orange); }
+
+  @media (max-width: 720px) {
+    .plate { padding: 18px 14px; }
+    .concept-row, .ml-grid, .q-opts { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff !important; }
+    .topbar, .mini-lab, .ch-nav { display: none !important; }
+    .book-cover, .plate { box-shadow: none !important; border: 1px solid #DDD !important; page-break-after: always; margin: 0 auto !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="t-brand">📘 Ch.03. 평형 (Equilibrium)</div>
+    <div class="t-sub">5~7주차 · Engineering Mechanics: Statics</div>
+  </div>
+  <div class="top-right">
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
+  </div>
+</header>
+<section class="book-cover">
+  <span class="cover-kicker">CH.03 · 5~7주차</span>
+  <h1>평형 (Equilibrium)</h1>
+  <p class="c-desc">자유물체도(FBD) 4단계, 지점 반력(실시간 시소 실험실), 2력·3력 부재, 3D 강체 6개 평형식을 완성합니다.</p>
+  <div class="toc-grid"><a class="toc-chip" href="#p-01"><b>01</b> 자유물체도(FBD) 작성 4단계</a><a class="toc-chip" href="#p-02"><b>02</b> 2D 평형방정식과 지점 반력 계산</a><a class="toc-chip" href="#p-03"><b>03</b> 2력 부재와 3력 부재 (힘의 방향 즉시 간파!)</a><a class="toc-chip" href="#p-04"><b>04</b> 3차원 강체 평형 (6개 평형방정식)</a></div>
+</section>
+<main class="book-wrap">
+  <article class="plate" id="p-01">
+    <div class="plate-head">
+      <div class="part-tag">Ch.03 · 도판 01</div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>자유물체도(FBD) 작성 4단계</h2><p class="sub">정역학 문제 풀이의 80%는 자유물체도(Free-Body Diagram)를 정확히 그리는 순간 이미 끝납니다.</p></div></div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">✂️ 일상 비유</span><span>주인공 물체만 주변(바닥·벽·줄)에서 깔끔하게 오려낸 뒤, 잘린 자리에 "누가 어떤 방향으로 밀고 당겼는지" 화살표로 표시하는 그림입니다!</span></div>
+    <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
+        <rect x="45" y="45" width="150" height="115" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="5,3"/>
+        <text x="120" y="75" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="800">실제 구조물</text>
+        <line x1="65" y1="125" x2="175" y2="125" stroke="#1E293B" stroke-width="5"/>
+        <polygon points="65,128 55,142 75,142" fill="none" stroke="#EA580C" stroke-width="2"/>
+        <circle cx="175" cy="134" r="6" fill="none" stroke="#EA580C" stroke-width="2"/>
+        <text x="242" y="110" text-anchor="middle" fill="#EA580C" font-size="24" font-weight="900">⟶</text>
+        <rect x="285" y="45" width="175" height="115" rx="10" fill="#FFF3E8" stroke="#EA580C" stroke-width="2"/>
+        <text x="372" y="72" text-anchor="middle" fill="#EA580C" font-size="13.5" font-weight="900">자유물체도 (FBD)</text>
+        <line x1="315" y1="115" x2="430" y2="115" stroke="#1E293B" stroke-width="5"/>
+        <line x1="315" y1="145" x2="315" y2="120" stroke="#1D4ED8" stroke-width="3"/>
+        <line x1="292" y1="115" x2="310" y2="115" stroke="#1D4ED8" stroke-width="3"/>
+        <line x1="430" y1="145" x2="430" y2="120" stroke="#1D4ED8" stroke-width="3"/>
+        <text x="315" y="156" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800">Ax, Ay</text>
+        <text x="430" y="156" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800">By</text>
+        </svg></div>
+    
+    <div class="formula-pill"><span class="f-main">① 분리 → ② 외력 표시 → ③ 지점 반력 → ④ 치수·좌표</span><span class="f-sep">|</span><span class="f-note">FBD 4단계 황금 공식</span></div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">🖼️</div><div><h4>지점은 반드시 지운다!</h4><p>FBD를 그릴 때는 벽·바닥·핀 그림을 지우고 그 자리에 반력 화살표(Ax, Ay, M)로 교체합니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🔄</div><div><h4>음수(−)가 나와도 당황 금지!</h4><p>반력 방향을 아무 쪽이나 가정해 풀었는데 음수(−)가 나오면, "아, 실제 방향은 반대구나!" 하고 고치면 끝입니다.</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 적용</span><span>자중 W = 200 N인 사다리가 매끄러운 벽(마찰 0)과 거친 바닥에 기대어 있을 때 미지 반력은 총 몇 개인가?</span></div>
+      <div class="ex-steps">1. 매끄러운 벽(롤러와 동일): 수직항력 NB 1개 (벽에 수직 →)<br>2. 거친 바닥(핀과 동일): 수직항력 NA(↑) + 마찰력 FA(←) 총 2개<br>3. 전체 미지 반력 = 1 + 2 = 3개 → 평면 평형식 3개로 풀이 가능!</div>
+      <div class="ex-result"><span class="res-badge">결과</span><strong>총 3개 (NA, FA, NB) — 정정 풀이 가능!</strong></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>자유물체도에 물체의 자중(W = mg)이나 경사진 지점의 수직 방향을 빠뜨리는 실수!</p></div></div>
+    <div class="quiz-box" id="qb-1">
+      <div class="q-head">⚡ 10초 확인 퀴즈: 마찰이 없는 매끄러운 벽면에 기대어 있는 부재에 벽이 가하는 반력은 몇 개인가요?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(1,0,0)">① 1개 (벽에 수직)</button><button class="q-opt" onclick="ansQ(1,1,0)">② 2개 (수직+수평)</button><button class="q-opt" onclick="ansQ(1,2,0)">③ 3개</button></div>
+      <div class="q-exp" id="qe-1">✅ 마찰이 없으면 벽면에 수직한 힘(N) 1개만 작용합니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.03 <b>01</b></span></div>
+  </article>
+  <article class="plate" id="p-02">
+    <div class="plate-head">
+      <div class="part-tag">Ch.03 · 도판 02</div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>2D 평형방정식과 지점 반력 계산</h2><p class="sub">평면 위의 모든 정정 구조물은 ∑Fx = 0, ∑Fy = 0, ∑M = 0 단 3개 식으로 반력을 완벽하게 구합니다.</p></div></div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">🎢 일상 비유</span><span>시소 위에서 하중이 오른쪽으로 갈수록 오른쪽 지점 반력(RB)이 커지고 왼쪽 반력(RA)은 줄어듭니다!</span></div>
+    <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
+        <line x1="65" y1="90" x2="435" y2="90" stroke="#1E293B" stroke-width="5"/>
+        <polygon points="65,93 53,112 77,112" fill="none" stroke="#EA580C" stroke-width="2.5"/>
+        <circle cx="435" cy="102" r="7" fill="none" stroke="#EA580C" stroke-width="2.5"/>
+        <line x1="312" y1="32" x2="312" y2="84" stroke="#DC2626" stroke-width="4"/>
+        <polygon points="306,76 312,88 318,76" fill="#DC2626"/>
+        <text x="312" y="24" text-anchor="middle" fill="#DC2626" font-size="14" font-weight="900">P = 60 kN (x = 4 m)</text>
+        <text x="65" y="142" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">RA = 20 kN ↑</text>
+        <text x="435" y="142" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">RB = 40 kN ↑</text>
+        <text x="250" y="182" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">총 경간 L = 6 m  |  RA : RB = 2 : 4 (거리의 반비례!)</text>
+        </svg></div>
+    
+    <div class="mini-lab">
+      <div class="ml-head">🎮 실시간 실험실 — 시소 위 하중 P를 좌우로 밀어 지점 반력 RA, RB 변화를 확인하세요!</div>
+      <div class="ml-grid">
+        <div class="ml-ctrl">
+          <label>하중 위치 x (총 6 m): <b id="l4Xv">4.0 m</b></label>
+          <input type="range" id="l4X" min="0.5" max="5.5" step="0.5" value="4.0" oninput="drawLab4()">
+          <label style="margin-top:8px;">하중 P: <b id="l4Pv">60 kN</b></label>
+          <input type="range" id="l4P" min="20" max="120" step="10" value="60" oninput="drawLab4()">
+          <div class="ml-res" id="l4Out">RA = 20.0 kN ↑ | RB = 40.0 kN ↑</div>
+        </div>
+        <canvas id="lab4Cv" width="320" height="150"></canvas>
+      </div>
+    </div>
+    <div class="formula-pill"><span class="f-main">∑Fx = 0,   ∑Fy = 0,   ∑MA = 0</span><span class="f-sep">|</span><span class="f-note">미지수가 많은 지점에서 ∑M=0!</span></div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">🎯</div><div><h4>지렛대 반비례 암산법</h4><p>단순보(L=6m)에 x=4m(2:1 내분점)에 60 kN이 놓이면, 가까운 B가 4/6(40 kN), 먼 A가 2/6(20 kN)를 받습니다!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">✅</div><div><h4>검산 습관</h4><p>RA와 RB를 다 구했으면 반드시 ∑MB = 0에 넣어 0이 되는지 5초 검산하세요!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 적용</span><span>길이 6 m 단순보에서 A로부터 4 m 위치에 P = 60 kN이 작용할 때 RA, RB는?</span></div>
+      <div class="ex-steps">1. ∑MA = 0: RB × 6 − 60 × 4 = 0 → RB = 40 kN<br>2. ∑Fy = 0: RA + 40 − 60 = 0 → RA = 20 kN<br>3. 검산 ∑MB = 0: 20 × 6 − 60 × 2 = 0 ✓</div>
+      <div class="ex-result"><span class="res-badge">결과</span><strong>RA = 20 kN (↑),  RB = 40 kN (↑)</strong></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>모멘트 식에서 시계/반시계 부호를 중간에 섞어 쓰는 실수! (항상 반시계 +, 시계 − 통일)</p></div></div>
+    <div class="quiz-box" id="qb-2">
+      <div class="q-head">⚡ 10초 확인 퀴즈: 길이 10 m 단순보에서 A로부터 3 m 위치에 100 kN이 작용하면 RA는?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(2,0,2)">① 30 kN</button><button class="q-opt" onclick="ansQ(2,1,2)">② 50 kN</button><button class="q-opt" onclick="ansQ(2,2,2)">③ 70 kN</button></div>
+      <div class="q-exp" id="qe-2">✅ A가 더 가까우므로 먼 쪽 비율 7/10 → RA = 70 kN!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.03 <b>02</b></span></div>
+  </article>
+  <article class="plate" id="p-03">
+    <div class="plate-head">
+      <div class="part-tag">Ch.03 · 도판 03</div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>2력 부재와 3력 부재 (힘의 방향 즉시 간파!)</h2><p class="sub">양 끝에만 핀이 있고 중간에 하중이 없는 "2력 부재"는 모양이 구부러져 있어도 힘의 방향이 무조건 두 핀을 잇는 직선입니다!</p></div></div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">🔗 일상 비유</span><span>양 끝을 잡아당기는 밧줄이나 트러스 막대처럼, 2력 부재는 인장(당김) 아니면 압축(밀림) 딱 한 줄 방향 힘만 전달합니다!</span></div>
+    <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
+        <path d="M 85,125 Q 150,45 215,125" fill="none" stroke="#1D4ED8" stroke-width="10" stroke-linecap="round"/>
+        <line x1="65" y1="125" x2="235" y2="125" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="6,3"/>
+        <circle cx="85" cy="125" r="6" fill="#fff" stroke="#EA580C" stroke-width="2.5"/>
+        <circle cx="215" cy="125" r="6" fill="#fff" stroke="#EA580C" stroke-width="2.5"/>
+        <text x="150" y="162" text-anchor="middle" fill="#EA580C" font-size="13.5" font-weight="900">2력 부재: 두 핀을 잇는 직선!</text>
+        <!-- 3-force member concurrent point -->
+        <polygon points="315,145 435,145 385,75" fill="rgba(15,118,110,0.14)" stroke="#0F766E" stroke-width="2.5"/>
+        <line x1="315" y1="145" x2="375" y2="35" stroke="#0F766E" stroke-width="2" stroke-dasharray="4,3"/>
+        <line x1="435" y1="145" x2="375" y2="35" stroke="#0F766E" stroke-width="2" stroke-dasharray="4,3"/>
+        <line x1="375" y1="35" x2="385" y2="75" stroke="#0F766E" stroke-width="2" stroke-dasharray="4,3"/>
+        <circle cx="375" cy="35" r="5" fill="#EA580C"/>
+        <text x="375" y="175" text-anchor="middle" fill="#0F766E" font-size="13.5" font-weight="900">3력 부재: 세 작용선이 한 점 교차!</text>
+        </svg></div>
+    
+    <div class="formula-pill"><span class="f-main">2력 부재: 두 핀 연결선  |  3력 부재: 한 점 교차(또는 평행)</span><span class="f-sep">|</span><span class="f-note">미지수 개수를 확 줄이는 특급 무기</span></div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📌</div><div><h4>2력 부재 판별법</h4><p>부재 양 끝이 핀이고 중간에 외력·자중이 없으면 2력 부재! 미지 반력이 2개(Fx, Fy)에서 1개(F)로 줄어듭니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>3력 부재 원리</h4><p>평형 상태의 물체에 힘이 딱 3개만 작용하면, 세 힘의 작용선은 반드시 한 점에서 만나거나 서로 평행해야 합니다.</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 적용</span><span>양 끝이 핀으로 연결된 곡선 링크 AB(수평거리 4 m, 수직거리 3 m)에 중간 하중이 없을 때 힘의 기울기는?</span></div>
+      <div class="ex-steps">1. 중간 하중이 없으므로 링크 AB는 전형적인 "2력 부재"<br>2. 곡선 모양과 무관하게 힘의 작용선은 A와 B를 잇는 직선!<br>3. 기울기 = 수직 3 : 수평 4 (빗변 5)</div>
+      <div class="ex-result"><span class="res-badge">결과</span><strong>기울기 3 : 4 (두 핀 A, B를 잇는 직선 방향)</strong></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>2력 부재가 휘어져 있다고 해서 힘의 방향을 부재 접선 방향으로 잘못 잡는 실수!</p></div></div>
+    <div class="quiz-box" id="qb-3">
+      <div class="q-head">⚡ 10초 확인 퀴즈: 평형을 이루는 2력 부재에서 두 힘의 관계로 옳은 것은?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(3,0,0)">① 크기가 같고 방향이 반대이며 동일 작용선</button><button class="q-opt" onclick="ansQ(3,1,0)">② 서로 직각이다</button><button class="q-opt" onclick="ansQ(3,2,0)">③ 항상 수직 방향이다</button></div>
+      <div class="q-exp" id="qe-3">✅ 크기가 같고 반대 방향이며 두 핀을 잇는 동일 직선 위에 있습니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.03 <b>03</b></span></div>
+  </article>
+  <article class="plate" id="p-04">
+    <div class="plate-head">
+      <div class="part-tag">Ch.03 · 도판 04</div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>3차원 강체 평형 (6개 평형방정식)</h2><p class="sub">3D 공간에서는 x·y·z 3방향 이동과 3방향 회전을 모두 막아야 하므로 총 6개의 평형방정식이 성립합니다.</p></div></div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">🪑 일상 비유</span><span>다리가 3개인 삼발이(카메라·측량기)가 바닥에서 흔들리지 않는 이유는 3D 공간 평형 조건을 완벽하게 만족하기 때문입니다!</span></div>
+    <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
+        <rect x="65" y="38" width="165" height="135" rx="12" fill="#EAF2FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="147" y="72" text-anchor="middle" fill="#1D4ED8" font-size="15" font-weight="900">힘 평형 (3개)</text>
+        <text x="147" y="106" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑Fx = 0</text>
+        <text x="147" y="130" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑Fy = 0</text>
+        <text x="147" y="154" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑Fz = 0</text>
+        <rect x="270" y="38" width="165" height="135" rx="12" fill="#FFF3E8" stroke="#EA580C" stroke-width="2"/>
+        <text x="352" y="72" text-anchor="middle" fill="#EA580C" font-size="15" font-weight="900">모멘트 평형 (3개)</text>
+        <text x="352" y="106" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑Mx = 0</text>
+        <text x="352" y="130" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑My = 0</text>
+        <text x="352" y="154" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="800">∑Mz = 0</text>
+        </svg></div>
+    
+    <div class="formula-pill"><span class="f-main">∑F = 0 (3식),   ∑M = 0 (3식)  →  총 6개 독립식</span><span class="f-sep">|</span><span class="f-note">3D 지점: 볼소켓(3), 고정단(6)</span></div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">🔮</div><div><h4>볼-소켓 지점 (반력 3개)</h4><p>어깨 관절처럼 회전은 자유롭고 x·y·z 이동만 막아주는 지점(Rx, Ry, Rz)입니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🧭</div><div><h4>축 모멘트(∑M_axis = 0) 꿀팁</h4><p>미지 반력이 많이 교차하는 축을 골라 모멘트 합 = 0을 세우면 한 번에 미지수 1개만 남길 수 있습니다!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 적용</span><span>무게 600 N인 정삼각형 판이 세 꼭짓점 줄 A, B, C에 수평으로 매달려 있을 때 각 줄의 장력은?</span></div>
+      <div class="ex-steps">1. 무게중심이 정중앙이므로 3줄의 거리가 대칭<br>2. ∑Mx = 0, ∑My = 0 → TA = TB = TC<br>3. ∑Fz = 0: 3T − 600 = 0 → T = 200 N</div>
+      <div class="ex-result"><span class="res-badge">결과</span><strong>TA = TB = TC = 200 N</strong></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>3D 문제에서 6개보다 많은 미지 반력이 있는데도 정정이라고 착각하는 실수! (r > 6이면 부정정)</p></div></div>
+    <div class="quiz-box" id="qb-4">
+      <div class="q-head">⚡ 10초 확인 퀴즈: 3차원 공간에서 고정단(Fixed Support)이 구속하는 반력 성분은 총 몇 개인가요?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,2)">① 3개</button><button class="q-opt" onclick="ansQ(4,1,2)">② 4개</button><button class="q-opt" onclick="ansQ(4,2,2)">③ 6개 (힘 3 + 모멘트 3)</button></div>
+      <div class="q-exp" id="qe-4">✅ 3D 고정단은 3축 힘 + 3축 모멘트 = 총 6개입니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.03 <b>04</b></span></div>
+  </article></main>
+<div class="ch-nav"><a href="./Ch02_힘계_Force_Systems.html">← Ch.02</a><a href="./Ch04_구조물_트러스_라멘_기계.html">Ch.04 →</a></div>
+<script>
+const TOTAL_Q = 4;
+
+let _ac = null;
+function playTone(ok){
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+  if(!_ac) _ac = new AC(); if(_ac.state==='suspended') _ac.resume();
+  const now = _ac.currentTime;
+  if(ok){
+    [523.25, 659.25, 783.99].forEach((f,i)=>{
+      const o=_ac.createOscillator(), g=_ac.createGain();
+      o.connect(g); g.connect(_ac.destination); o.type='triangle';
+      o.frequency.setValueAtTime(f, now+i*0.07);
+      g.gain.setValueAtTime(0.11, now+i*0.07); g.gain.exponentialRampToValueAtTime(0.001, now+i*0.07+0.2);
+      o.start(now+i*0.07); o.stop(now+i*0.07+0.21);
+    });
+  } else {
+    const o=_ac.createOscillator(), g=_ac.createGain();
+    o.connect(g); g.connect(_ac.destination); o.type='sawtooth';
+    o.frequency.setValueAtTime(200, now); o.frequency.linearRampToValueAtTime(140, now+0.18);
+    g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.2);
+    o.start(now); o.stop(now+0.21);
+  }
+}
+const solved = new Set();
+function ansQ(num, idx, correct){
+  const box = document.getElementById('qb-'+num);
+  box.querySelectorAll('.q-opt').forEach((b,i)=>{
+    b.classList.remove('ok','no');
+    if(i===correct) b.classList.add('ok');
+    else if(i===idx) b.classList.add('no');
+  });
+  document.getElementById('qe-'+num).classList.add('show');
+  if(idx===correct){
+    solved.add(num);
+    document.getElementById('scorePill').textContent = `🏆 완료: ${solved.size} / ${TOTAL_Q}`;
+    playTone(true);
+  } else playTone(false);
+}
+
+
+function drawLab4(){
+  const cv=document.getElementById('lab4Cv'); if(!cv) return;
+  const ctx=cv.getContext('2d'); ctx.clearRect(0,0,320,150);
+  const x=+document.getElementById('l4X').value, P=+document.getElementById('l4P').value, L=6.0;
+  const Rb=P*x/L, Ra=P-Rb;
+  document.getElementById('l4Xv').textContent=x.toFixed(1)+' m';
+  document.getElementById('l4Pv').textContent=P+' kN';
+  document.getElementById('l4Out').textContent=`RA = ${Ra.toFixed(1)} kN ↑  |  RB = ${Rb.toFixed(1)} kN ↑`;
+  const xL=45, xR=275, yB=78, px=xL+(x/L)*(xR-xL);
+  ctx.strokeStyle='#1E293B'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(xL,yB); ctx.lineTo(xR,yB); ctx.stroke();
+  ctx.strokeStyle='#EA580C'; ctx.fillStyle='#EA580C'; ctx.lineWidth=3.5;
+  ctx.beginPath(); ctx.moveTo(px,yB-48); ctx.lineTo(px,yB-6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px-6,yB-14); ctx.lineTo(px,yB-4); ctx.lineTo(px+6,yB-14); ctx.fill();
+  ctx.font='bold 12px Pretendard,sans-serif'; ctx.fillText(`P=${P}`, px-14, yB-54);
+  const hA=14+Ra*0.42, hB=14+Rb*0.42;
+  ctx.strokeStyle='#1D4ED8'; ctx.fillStyle='#1D4ED8'; ctx.lineWidth=3.5;
+  ctx.beginPath(); ctx.moveTo(xL,yB+hA); ctx.lineTo(xL,yB+6); ctx.stroke();
+  ctx.fillText(`RA=${Ra.toFixed(0)}`, xL-18, yB+hA+14);
+  ctx.beginPath(); ctx.moveTo(xR,yB+hB); ctx.lineTo(xR,yB+6); ctx.stroke();
+  ctx.fillText(`RB=${Rb.toFixed(0)}`, xR-22, yB+hB+14);
+}
+window.addEventListener('load', drawLab4);
+
+</script>
+</body>
+</html>
