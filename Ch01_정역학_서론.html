@@ -131,8 +131,8 @@
     <div class="t-sub">1주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 3</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -254,10 +254,44 @@
       <div class="q-exp" id="qe-3">✅ 1 kN·m = 10⁶ N·mm 이므로 50 × 10⁶ N·mm 입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.01 <b>03</b></span></div>
-  </article></main>
-<div class="ch-nav"><a href="./00_정역학_강의포털.html">🏠 포털 홈</a><a href="./Ch02_힘계_Force_Systems.html">Ch.02 →</a></div>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">PART 1 · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>공학 단위계 환산 & 유효숫자 (PE Civil 기초)</h2>
+        <div class="sub">실무와 기사·PE 시험에서 가장 많이 틀리는 SI 단위(kN·m ↔ N·mm, MPa) 완벽 정복</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>요리할 때 '소금 1큰술'을 '1컵'으로 착각하면 음식이 망하듯, 공학에서 N과 kN, m와 mm를 섞으면 다리가 무너집니다!</span></div>
+    <div class="formula-pill">
+      <span class="f-main">1 MPa = 1 N/mm² = 10⁶ Pa = 1,000 kN/m²</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">응력 계산은 무조건 [N, mm] 통일!</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🔄 힘·모멘트 환산</h4><p>1 kN = 1,000 N / 1 kN·m = 10⁶ N·mm / 1 tonf ≈ 9.81 kN</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📏 단면2차모멘트 환산</h4><p>1 cm⁴ = 10⁴ mm⁴ / 1 m⁴ = 10¹² mm⁴ (네제곱이라 0이 4개씩!)</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>단면적 A = 25 cm²인 강봉에 P = 300 kN의 인장력이 걸릴 때 축응력 σ(MPa)는?</span></div>
+      <div class="ex-steps">① 힘을 N으로: P = 300 × 10³ N<br>② 면적을 mm²로: A = 25 × 10² = 2,500 mm²<br>③ σ = P / A = 300,000 / 2,500 = <b>120.0 N/mm² = 120.0 MPa</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>σ = 120.0 MPa (단위만 통일하면 암산 3초!)</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>300 / 25 = 12 MPa라고 답하는 실수! cm²를 mm²로 바꿀 때 ×100을 절대 잊지 마세요.</p></div></div>
+    <div class="quiz-box" id="qb-4">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #4: 휨모멘트 M = 50 kN·m를 N·mm로 정확히 환산한 값은?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,1)">50 × 10³ N·mm</button><button class="q-opt" onclick="ansQ(4,1,1)">50 × 10⁶ N·mm</button><button class="q-opt" onclick="ansQ(4,2,1)">50 × 10⁹ N·mm</button></div>
+      <div class="q-exp" id="qe-4">✅ 정답! 1 kN = 10³ N, 1 m = 10³ mm이므로 곱하면 10⁶ N·mm입니다.</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.01 <b>04</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
+<div class="ch-nav"><a href="./index.html">🏠 포털 홈</a><a href="./Ch02_힘계_Force_Systems.html">Ch.02 →</a></div>
 <script>
-const TOTAL_Q = 3;
+const TOTAL_Q = 4;
 
 let _ac = null;
 function playTone(ok){

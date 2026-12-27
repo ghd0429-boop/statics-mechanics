@@ -131,8 +131,8 @@
     <div class="t-sub">11주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 3</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -256,10 +256,44 @@
       <div class="q-exp" id="qe-3">✅ 대칭이면 양쪽 부호가 정확히 상쇄되어 항상 Ixy = 0입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">App.A <b>03</b></span></div>
-  </article></main>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">APPENDIX A · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>T형·H형 조합단면 평행축 정리 (PE Civil 핵심)</h2>
+        <div class="sub">2학년 재료역학 휨응력(σ = My/I)과 3학년 처짐 계산의 심장, 조합단면 I_x 정복!</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>피겨 스케이터가 팔을 벌리면 회전이 느려지듯(관성 증가), 단면적을 도심에서 멀리(플랜지) 배치할수록 I가 폭발적으로 커집니다!</span></div>
+    <div class="formula-pill">
+      <span class="f-main">I_x = Σ (Ī_xi + A_i · d_i²)   |   r = √(I / A)</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">회전반경 r이 클수록 기둥 좌굴에 강하다!</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🏗️ H형강이 강한 이유</h4><p>중립축(d=0) 근처 웨브는 최소화하고, d가 큰 상·하 플랜지에 철을 몰아넣어 A·d² 항을 극대화!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📐 회전반경(Radius of Gyration)</h4><p>r = √(I/A)는 단면 전체를 한 줄에 모았을 때 같은 I를 내는 거리 — 기둥 세장비 KL/r의 핵심!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>폭 b=100 mm, 높이 h=200 mm 직사각형 단면의 도심 단면2차모멘트 I_x와 회전반경 r_x는?</span></div>
+      <div class="ex-steps">① I_x = bh³/12 = 100 × 200³ / 12 = <b>66.67 × 10⁶ mm⁴</b><br>② 단면적 A = 100 × 200 = 20,000 mm²<br>③ r_x = √(I_x / A) = h / √12 = 200 / 3.464 = <b>57.74 mm</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>I_x = 6.67×10⁷ mm⁴, r_x = 57.74 mm</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>평행축 정리에서 d_i를 '부재 도심과 전체 도심 사이의 거리'가 아닌 밑변 거리로 대입하는 실수 주의!</p></div></div>
+    <div class="quiz-box" id="qb-4">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #4: 직사각형 보의 폭(b)은 그대로 두고 높이(h)만 2배로 키우면 단면2차모멘트 I_x는 몇 배가 되는가?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,2)">2배</button><button class="q-opt" onclick="ansQ(4,1,2)">4배</button><button class="q-opt" onclick="ansQ(4,2,2)">8배</button></div>
+      <div class="q-exp" id="qe-4">✅ 정답! I = bh³/12이므로 높이 h가 2배면 2³ = 8배로 폭발적으로 커집니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">App.A <b>04</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
 <div class="ch-nav"><a href="./Ch04_구조물_트러스_라멘_기계.html">← Ch.04</a><a href="./Ch05_분포력_도심_보_수압.html">Ch.05 →</a></div>
 <script>
-const TOTAL_Q = 3;
+const TOTAL_Q = 4;
 
 let _ac = null;
 function playTone(ok){

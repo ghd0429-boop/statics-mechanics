@@ -131,8 +131,8 @@
     <div class="t-sub">9~10주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 5</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -283,10 +283,44 @@
       <div class="q-exp" id="qe-4">✅ 뉴턴 제3법칙(작용-반작용)에 의해 크기가 같고 방향이 정반대입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.04 <b>04</b></span></div>
-  </article></main>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">PART 4 · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>트러스 N1~Nk 인장가정 비법 & 기계(핀 분리) 실전</h2>
+        <div class="sub">3학년 구조역학으로 직결되는 트러스 영부재 판별과 라멘·기계 내부 힌지 분리 해법</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>가위(기계)는 두 날이 가운데 나사(핀)로 물려 있습니다. 나사를 풀고 왼쪽·오른쪽 날을 따로 그리면 숨은 힘이 보입니다!</span></div>
+    <div class="formula-pill">
+      <span class="f-main">트러스: 전 부재 N_k 인장(+) 가정 → 음수(−) = 압축!</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">기계·라멘은 반드시 핀에서 분리(작용-반작용)!</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🦴 영부재(Zero-Force) 2법칙</h4><p>① 외력 없는 절점에 비공선 2부재 → 둘 다 0! ② 외력 없는 절점에 일직선 2부재 + 가지 1부재 → 가지가 0!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>✂️ 기계(Machine) 해법</h4><p>전체 외력 평형보다 '핀을 뽑아 부재별 FBD'를 그릴 때 맞닿은 핀 힘은 크기가 같고 방향이 반대!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>펜치(기계) 손잡이에 40 N을 누른다. 핀에서 손잡이까지 120 mm, 핀에서 집게날까지 30 mm일 때 물체를 누르는 힘 Q는?</span></div>
+      <div class="ex-steps">① 한쪽 날을 핀(O)에서 분리해 ΣM_O = 0 적용<br>② 40 N × 120 mm = Q × 30 mm<br>③ Q = 40 × (120 / 30) = <b>160 N (4배 지렛대 증폭!)</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>물체 압축력 Q = 160 N, 핀 반력 R_O = 160 − 40 = 120 N</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>트러스 부재에 중간 하중이 걸려 있는데 2력부재로 착각하는 실수! 중간 하중이 있으면 라멘(다력부재)입니다.</p></div></div>
+    <div class="quiz-box" id="qb-5">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #5: 외력이 작용하지 않는 트러스 절점에 서로 직각인 두 부재만 연결되어 있을 때 두 부재의 축력은?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(5,0,0)">둘 다 0 (영부재)</button><button class="q-opt" onclick="ansQ(5,1,0)">크기가 같고 부호 반대</button><button class="q-opt" onclick="ansQ(5,2,0)">알 수 없다</button></div>
+      <div class="q-exp" id="qe-5">✅ 정답! ΣFx=0, ΣFy=0에 의해 두 부재 모두 즉시 0(영부재)이 됩니다.</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.04 <b>05</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
 <div class="ch-nav"><a href="./Ch03_평형_Equilibrium.html">← Ch.03</a><a href="./AppA_단면2차모멘트.html">App.A →</a></div>
 <script>
-const TOTAL_Q = 4;
+const TOTAL_Q = 5;
 
 let _ac = null;
 function playTone(ok){

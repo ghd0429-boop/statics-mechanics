@@ -131,8 +131,8 @@
     <div class="t-sub">14주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 3</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -260,10 +260,44 @@
       <div class="q-exp" id="qe-3">✅ 1바퀴 = 360° = 2π rad 입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.06 <b>03</b></span></div>
-  </article></main>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">PART 6 · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>경사면 마찰각 & 벨트 마찰(Capstan) 실전 (PE Civil)</h2>
+        <div class="sub">물체가 미끄러지기 직전의 임계각 φ_s와 선박 밧줄을 기둥에 감을 때의 지수함수 마찰력</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>거대한 유람선을 부두 기둥(볼라드)에 밧줄을 2~3바퀴만 감아도 사람 한 명이 붙잡을 수 있는 비밀이 바로 e^(μβ)!</span></div>
+    <div class="formula-pill">
+      <span class="f-main">F_max = μ_s · N   |   tan(φ_s) = μ_s   |   T₂ = T₁ · e^(μ·β)</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">벨트 접촉각 β는 반드시 라디안(rad)으로 대입!</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>⛰️ 정지마찰각 φ_s</h4><p>경사면 각도 θ가 정지마찰각 φ_s = arctan(μ_s)를 넘는 순간 물체가 미끄러지기 시작!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>⚓ 벨트 마찰 지수 증폭</h4><p>μ=0.3일 때 1바퀴(2π rad) 감으면 e^(0.3×6.28) = 6.59배, 2바퀴면 무려 43.4배로 장력 증폭!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>마찰계수 μ = 0.25인 고정 드럼에 밧줄을 1.5바퀴(β = 3π rad) 감아 100 N으로 당길 때 버틸 수 있는 최대 하중 T₂는?</span></div>
+      <div class="ex-steps">① 접촉각: β = 1.5 × 2π = 3π ≈ 9.425 rad<br>② 지수항: μ·β = 0.25 × 9.425 = 2.356<br>③ T₂ = 100 × e^(2.356) = 100 × 10.55 = <b>1,055 N (10.5배!)</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>최대 지지 하중 T₂ = 1,055 N</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>접촉각 β에 180°나 360° 같은 도(degree) 값을 그대로 넣는 치명적 실수! 반드시 라디안(π)으로 변환하세요.</p></div></div>
+    <div class="quiz-box" id="qb-4">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #4: 정지마찰계수 μ_s = 0.5인 바닥 위에 무게 200 N 상자가 놓여 있고 수평으로 60 N을 밀 때 실제 마찰력은?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,0)">60 N (움직이지 않음)</button><button class="q-opt" onclick="ansQ(4,1,0)">100 N (최대 정지마찰력)</button><button class="q-opt" onclick="ansQ(4,2,0)">0 N</button></div>
+      <div class="q-exp" id="qe-4">✅ 정답! 최대 정지마찰력은 0.5×200=100 N이지만, 미는 힘이 60 N뿐이므로 실제 마찰력은 평형에 의해 60 N입니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.06 <b>04</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
 <div class="ch-nav"><a href="./Ch05_분포력_도심_보_수압.html">← Ch.05</a><a href="./Ch07_가상일의_원리_Virtual_Work.html">Ch.07 →</a></div>
 <script>
-const TOTAL_Q = 3;
+const TOTAL_Q = 4;
 
 let _ac = null;
 function playTone(ok){

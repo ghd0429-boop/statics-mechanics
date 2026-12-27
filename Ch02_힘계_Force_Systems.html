@@ -131,8 +131,8 @@
     <div class="t-sub">2~4주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 5</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -305,10 +305,44 @@
       <div class="q-exp" id="qe-4">✅ 단위벡터의 크기가 1이므로 제곱합은 항상 1입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.02 <b>04</b></span></div>
-  </article></main>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">PART 2 · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>바리농의 정리 & 우력(Couple) 등가 치환 (Meriam 실전)</h2>
+        <div class="sub">경사력의 모멘트를 수직·수평 분력으로 쪼개어 10초 만에 계산하는 실전 비법</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>문손잡이를 비스듬히 당길 때, 문을 돌리는 힘은 '문에 수직인 성분'뿐! 평행한 성분은 경첩만 잡아당깁니다.</span></div>
+    <div class="formula-pill">
+      <span class="f-main">M_O = r × F = F_y · x − F_x · y   |   M_couple = F · d</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">우력 모멘트는 작용점에 무관한 자유벡터!</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🧭 바리농의 정리</h4><p>합력의 모멘트 = 각 분력의 모멘트 합! 수직거리 d를 힘들게 구할 필요 없음.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>🔁 짝힘(우력)의 성질</h4><p>크기 같고 방향 반대인 두 평행력은 합력 R=0이지만 순수 회전력 M=Fd를 만든다.</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>원점 O에서 (4m, 3m) 떨어진 점 A에 힘 F = (100i + 200j) N이 작용할 때 원점 모멘트 M_O는?</span></div>
+      <div class="ex-steps">① F_x = 100 N (팔길이 y = 3 m, 시계방향 −): −100 × 3 = −300 N·m<br>② F_y = 200 N (팔길이 x = 4 m, 반시계방향 +): +200 × 4 = +800 N·m<br>③ 합산: M_O = 800 − 300 = <b>+500 N·m (반시계방향 ↺)</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>M_O = +500 N·m (↺)</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>x좌표에 F_x를 곱하는 실수! 항상 교차곱(x·F_y − y·F_x)을 기억하세요.</p></div></div>
+    <div class="quiz-box" id="qb-5">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #5: 크기 50 N인 두 평행 반대 방향 힘이 0.4 m 떨어져 작용하는 우력 모멘트는?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(5,0,1)">10 N·m</button><button class="q-opt" onclick="ansQ(5,1,1)">20 N·m</button><button class="q-opt" onclick="ansQ(5,2,1)">40 N·m</button></div>
+      <div class="q-exp" id="qe-5">✅ 정답! 우력 모멘트 M = F × d = 50 × 0.4 = 20 N·m입니다.</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.02 <b>05</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
 <div class="ch-nav"><a href="./Ch01_정역학_서론.html">← Ch.01</a><a href="./Ch03_평형_Equilibrium.html">Ch.03 →</a></div>
 <script>
-const TOTAL_Q = 4;
+const TOTAL_Q = 5;
 
 let _ac = null;
 function playTone(ok){

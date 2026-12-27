@@ -131,8 +131,8 @@
     <div class="t-sub">12~13주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
-    <a class="nav-btn" href="./00_정역학_강의포털.html">🏠 전체 목차</a>
+    <span class="score-pill" id="scorePill">🏆 완료: 0 / 5</span>
+    <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
 </header>
@@ -287,10 +287,44 @@
       <div class="q-exp" id="qe-4">✅ 바닥에서 h/3 = 9 / 3 = 3 m 위치입니다!</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.05 <b>04</b></span></div>
-  </article></main>
+  </article><!-- === STATICS-PE-PLATE-START === -->
+  <article class="plate" id="plate-pe">
+    <div class="part-tag">PART 5 · 실전 심화 · MERIAM &amp; PE CIVIL</div>
+    <div class="title-row">
+      <div class="accent-bar" style="background:var(--orange);"></div>
+      <div>
+        <h2>삼각형 분포하중 & 댐 수압(Hydrostatic Force) 실전</h2>
+        <div class="sub">물속 깊이 h에 비례하는 삼각형 수압의 합력과 작용점(바닥에서 h/3) 완벽 마스터</div>
+      </div>
+    </div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>수영장 바닥으로 깊이 잠수할수록 귀가 아픈 것처럼, 수압 p = ρgh는 수면에서 0, 바닥에서 최대인 삼각형 분포입니다!</span></div>
+    <div class="formula-pill">
+      <span class="f-main">F_w = ½ · γ_w · h² · b   (작용점: 바닥에서 h/3)</span>
+      <span class="f-sep">|</span>
+      <span class="f-note">물의 단위중량 γ_w = 9.81 kN/m³</span>
+    </div>
+    <div class="concept-row">
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>💧 수압의 합력</h4><p>삼각형 분포하중의 넓이 = ½ × (밑변 γ_w·h) × (높이 h) × (수문 폭 b)!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📊 보 V-M 미적분 관계</h4><p>dV/dx = −w(x), dM/dx = V(x) → 분포하중이 1차(삼각형)면 V는 2차, M은 3차 곡선!</p></div></div>
+    </div>
+    <div class="example-box">
+      <div class="ex-head"><span class="ex-badge">실전 예제</span><span>폭 b = 4 m, 수심 h = 6 m인 수직 콘크리트 댐 벽면에 작용하는 총 수압 F와 바닥 기준 전도모멘트 M_O는?</span></div>
+      <div class="ex-steps">① 바닥 최대수압: p_max = γ_w·h = 9.81 × 6 = 58.86 kN/m²<br>② 총 수압: F = ½ × 58.86 × 6 × 4 = <b>706.32 kN</b><br>③ 작용점 높이 y_p = h/3 = 2.0 m → 전도모멘트 M_O = 706.32 × 2.0 = <b>1,412.64 kN·m</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>총 수압 F = 706.3 kN, 바닥 전도모멘트 M_O = 1,412.6 kN·m</b></div>
+    </div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>수압 작용점을 수심의 절반(h/2)으로 착각하는 실수! 삼각형 도심은 항상 바닥(큰 쪽)에서 h/3입니다.</p></div></div>
+    <div class="quiz-box" id="qb-5">
+      <div class="q-head">⚡ 10초 확인 퀴즈 #5: 수심이 2배로 깊어지면 수직 댐 벽면에 작용하는 총 수압(F)은 몇 배가 되는가?</div>
+      <div class="q-opts"><button class="q-opt" onclick="ansQ(5,0,1)">2배</button><button class="q-opt" onclick="ansQ(5,1,1)">4배</button><button class="q-opt" onclick="ansQ(5,2,1)">8배</button></div>
+      <div class="q-exp" id="qe-5">✅ 정답! F = ½ γ_w h² b이므로 수심 h가 2배면 총 수압은 h²에 비례해 4배가 됩니다!</div>
+    </div>
+    <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.05 <b>05</b></span></div>
+  </article>
+<!-- === STATICS-PE-PLATE-END === -->
+</main>
 <div class="ch-nav"><a href="./AppA_단면2차모멘트.html">← App.A</a><a href="./Ch06_마찰_Friction.html">Ch.06 →</a></div>
 <script>
-const TOTAL_Q = 4;
+const TOTAL_Q = 5;
 
 let _ac = null;
 function playTone(ok){
