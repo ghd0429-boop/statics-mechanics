@@ -131,7 +131,7 @@
     <div class="t-sub">9~10주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 5</span>
+    <span class="score-pill" id="scorePill">완료: 0 / 5</span>
     <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
@@ -139,16 +139,16 @@
 <section class="book-cover">
   <span class="cover-kicker">CH.04 · 9~10주차</span>
   <h1>구조물 (Structures: 트러스·라멘·기계)</h1>
-  <p class="c-desc">평면트러스 절점법(N1~Nk)·단면법, 3D 입체트러스, 라멘과 기계(핀 분리)를 한눈에 익힙니다.</p>
-  <div class="toc-grid"><a class="toc-chip" href="#p-01"><b>01</b> 평면트러스 절점법 (교수님 최적해법 N1~Nk)</a><a class="toc-chip" href="#p-02"><b>02</b> 평면트러스 단면법 (Ritter Method)</a><a class="toc-chip" href="#p-03"><b>03</b> 입체트러스 (Space Trusses: 3D 정정)</a><a class="toc-chip" href="#p-04"><b>04</b> 라멘과 기계 (Frames & Machines — 핀 분리!)</a></div>
+  <p class="c-desc">평면트러스 절점법(N1~Nk)·단면법, 3D 입체트러스, 라멘과 기계(핀 분리)를 체계적으로 익힙니다.</p>
+  <div class="toc-grid"><a class="toc-chip" href="#p-01"><b>01</b> 평면트러스 절점법 (교수님 최적해법 N1~Nk)</a><a class="toc-chip" href="#p-02"><b>02</b> 평면트러스 단면법 (Ritter Method)</a><a class="toc-chip" href="#p-03"><b>03</b> 입체트러스 (Space Trusses: 3D 정정)</a><a class="toc-chip" href="#p-04"><b>04</b> 라멘과 기계 (Frames & Machines — 핀 분리)</a></div>
 </section>
 <main class="book-wrap">
   <article class="plate" id="p-01">
     <div class="plate-head">
       <div class="part-tag">Ch.04 · 도판 01</div>
-      <div class="title-row"><div class="accent-bar"></div><div><h2>평면트러스 절점법 (교수님 최적해법 N1~Nk)</h2><p class="sub">트러스의 모든 부재는 2력 부재입니다! 부재 번호(N1~Nk)를 매기고 100% 인장(+)으로 가정하면 부호가 절대 안 헷갈립니다.</p></div></div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>평면트러스 절점법 (교수님 최적해법 N1~Nk)</h2><p class="sub">트러스의 모든 부재는 2력 부재입니다. 부재 번호(N1~Nk)를 매기고 100% 인장(+)으로 가정하면 부호가 절대 안 헷갈립니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">🌉 실무 비유</span><span>철도교 트러스는 삼각형들의 조합입니다. 삼각형은 변의 길이가 변하지 않는 한 절대 찌그러지지 않는 최강 도형입니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">🌉 실무 비유</span><span>철도교 트러스는 삼각형들의 조합입니다. 삼각형은 변의 길이가 변하지 않는 한 절대 찌그러지지 않는 대표적 도형입니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <g stroke="#0F766E" stroke-width="3.5" fill="none">
           <polygon points="85,155 415,155 250,45"/>
@@ -158,33 +158,33 @@
         <text x="278" y="30" fill="#EA580C" font-size="14" font-weight="900">P = 60 kN</text>
         <text x="150" y="92" fill="#DC2626" font-size="13.5" font-weight="900">N1 = −50 kN (압축)</text>
         <text x="165" y="176" fill="#1D4ED8" font-size="13.5" font-weight="900">N2 = +40 kN (인장)</text>
-        <text x="262" y="112" fill="#64748B" font-size="13" font-weight="900">N3 = 0 (영부재!)</text>
+        <text x="262" y="112" fill="#64748B" font-size="13" font-weight="900">N3 = 0 (영부재)</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">m + r = 2j  (정정 트러스)</span><span class="f-sep">|</span><span class="f-note">무조건 인장(+) 가정 → 음수(−) = 압축!</span></div>
+    <div class="formula-pill"><span class="f-main">m + r = 2j  (정정 트러스)</span><span class="f-sep">|</span><span class="f-note">항상 인장(+) 가정 → 음수(−) = 압축.</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">🔢</div><div><h4>3대 절점법 필승 규칙</h4><p>① 부재에 N1, N2, N3 번호 부여 → ② 절점에서 무조건 바깥쪽(인장)으로 화살표 → ③ 계산기 STO 저장!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>영부재 즉시 탐지</h4><p>외력 없는 절점에 ① 2부재만 만나면 둘 다 0, ② 일직선 2부재 + 경사 1부재면 경사재 = 0!</p></div></div>
+      <div class="c-card blue"><div class="c-icon">🔢</div><div><h4>3대 절점법 필승 규칙</h4><p>① 부재에 N1, N2, N3 번호 부여 → ② 절점에서 항상 바깥쪽(인장)으로 화살표 → ③ 계산기 STO 저장.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>영부재 즉시 탐지</h4><p>외력 없는 절점에 ① 2부재만 만나면 둘 다 0, ② 일직선 2부재 + 경사 1부재면 경사재 = 0.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>밑변 8 m(4m+4m), 높이 3 m인 대칭 삼각트러스 꼭짓점에 60 kN이 작용할 때 사재 N1과 하현재 N2는?</span></div>
       <div class="ex-steps">1. 반력: RA = RC = 30 kN (↑)<br>2. 절점 A ∑Fy=0: 30 + N1·(3/5) = 0 → N1 = −50 kN (압축)<br>3. 절점 A ∑Fx=0: N2 + (−50)·(4/5) = 0 → N2 = +40 kN (인장)</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>N1 = −50 kN (압축),  N2 = +40 kN (인장),  N3 = 0</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>절점마다 직관으로 어떤 건 압축, 어떤 건 인장으로 섞어 가정하다가 부호가 꼬이는 실수! 무조건 인장(+) 통일!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>절점마다 직관으로 어떤 건 압축, 어떤 건 인장으로 섞어 가정하다가 부호가 꼬이는 실수. 항상 인장(+) 통일.</p></div></div>
     <div class="quiz-box" id="qb-1">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 절점법에서 인장(+)으로 가정해 풀었을 때 N = −35 kN이 나왔다면 이 부재는?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 절점법에서 인장(+)으로 가정해 풀었을 때 N = −35 kN이 나왔다면 이 부재는?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(1,0,1)">① 35 kN 인장</button><button class="q-opt" onclick="ansQ(1,1,1)">② 35 kN 압축</button><button class="q-opt" onclick="ansQ(1,2,1)">③ 영부재</button></div>
-      <div class="q-exp" id="qe-1">✅ 음수(−)가 나오면 무조건 압축력입니다!</div>
+      <div class="q-exp" id="qe-1">✅ 음수(−)가 나오면 항상 압축력입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.04 <b>01</b></span></div>
   </article>
   <article class="plate" id="p-02">
     <div class="plate-head">
       <div class="part-tag">Ch.04 · 도판 02</div>
-      <div class="title-row"><div class="accent-bar"></div><div><h2>평면트러스 단면법 (Ritter Method)</h2><p class="sub">트러스 한가운데 부재 딱 1개만 구하고 싶을 때 절점을 다 돌지 않고, 부재 3개를 싹둑 잘라 모멘트 1줄로 끝냅니다!</p></div></div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>평면트러스 단면법 (Ritter Method)</h2><p class="sub">트러스 한가운데 부재 딱 1개만 구하고 싶을 때 절점을 다 돌지 않고, 부재 3개를 싹둑 잘라 모멘트 1줄로 끝냅니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">🔪 실전 비유</span><span>케이크를 반으로 잘라 단면을 보듯, 구하고 싶은 부재를 포함해 최대 3개 부재를 자르면 나머지 2개가 만나는 점에서 ∑M=0 한 방에 풀립니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">🔪 실전 비유</span><span>케이크를 반으로 잘라 단면을 보듯, 구하고 싶은 부재를 포함해 최대 3개 부재를 자르면 나머지 2개가 만나는 점에서 ∑M=0 한 방에 풀립니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <g stroke="#1D4ED8" stroke-width="3" fill="none">
           <rect x="65" y="55" width="370" height="90"/>
@@ -192,24 +192,24 @@
           <line x1="65" y1="145" x2="188" y2="55"/><line x1="188" y1="55" x2="312" y2="145"/><line x1="312" y1="145" x2="435" y2="55"/>
         </g>
         <line x1="250" y1="25" x2="250" y2="178" stroke="#DC2626" stroke-width="3" stroke-dasharray="7,4"/>
-        <text x="250" y="196" text-anchor="middle" fill="#DC2626" font-size="13.5" font-weight="900">절단선 a-a (최대 3부재 절단 → ∑M=0 1줄 풀이!)</text>
+        <text x="250" y="196" text-anchor="middle" fill="#DC2626" font-size="13.5" font-weight="900">절단선 a-a (최대 3부재 절단 → ∑M=0 1줄 풀이)</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">절단 부재 ≤ 3개  →  ∑Fx=0, ∑Fy=0, ∑M=0</span><span class="f-sep">|</span><span class="f-note">미지 부재 2개의 교점에서 ∑M=0!</span></div>
+    <div class="formula-pill"><span class="f-main">절단 부재 ≤ 3개  →  ∑Fx=0, ∑Fy=0, ∑M=0</span><span class="f-sep">|</span><span class="f-note">미지 부재 2개의 교점에서 ∑M=0.</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">🎯</div><div><h4>모멘트 중심 고르는 요령</h4><p>잘린 3부재 중 구하지 않을 2개 부재의 연장선이 만나는 점을 모멘트 중심으로 잡으면 미지수 1개만 남습니다!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">⏱️</div><div><h4>시험 시간 5배 단축</h4><p>토목기사·중간고사에서 "중앙 상현재 1개만 구하라"는 문제는 무조건 단면법이 10초 만에 끝납니다.</p></div></div>
+      <div class="c-card blue"><div class="c-icon">🎯</div><div><h4>모멘트 중심 고르는 요령</h4><p>잘린 3부재 중 구하지 않을 2개 부재의 연장선이 만나는 점을 모멘트 중심으로 잡으면 미지수 1개만 남습니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">⏱️</div><div><h4>시험 시간 5배 단축</h4><p>토목기사·중간고사에서 "중앙 상현재 1개만 구하라"는 문제는 항상 단면법이 간결하게 끝납니다.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>경간 12 m(3패널×4m), 높이 3 m 트러스에서 RA = 40 kN일 때 중앙 패널 하현재(x=4~8m) 부재력은?</span></div>
       <div class="ex-steps">1. 중앙 패널을 수직 절단하고 왼쪽 FBD 선택<br>2. 상현재와 사재가 만나는 상단 절점(x=4m, y=3m)에서 ∑M=0<br>3. N_하현재 × 3 − RA × 4 = 0 → N = 40×4 / 3 = +53.3 kN (인장)</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>중앙 하현재 = +53.3 kN (인장)</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>절단선을 그을 때 미지 부재를 4개 이상 잘라서 식 3개로 못 푸는 실수!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>절단선을 그을 때 미지 부재를 4개 이상 잘라서 식 3개로 못 푸는 실수.</p></div></div>
     <div class="quiz-box" id="qb-2">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 평면트러스 단면법에서 한 번에 절단할 수 있는 미지 부재의 최대 개수는?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 평면트러스 단면법에서 한 번에 절단할 수 있는 미지 부재의 최대 개수는?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(2,0,1)">① 2개</button><button class="q-opt" onclick="ansQ(2,1,1)">② 3개</button><button class="q-opt" onclick="ansQ(2,2,1)">③ 4개</button></div>
-      <div class="q-exp" id="qe-2">✅ 평면 평형방정식이 3개이므로 최대 3개 부재까지 절단 가능합니다!</div>
+      <div class="q-exp" id="qe-2">✅ 평면 평형방정식이 3개이므로 최대 3개 부재까지 절단 가능합니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.04 <b>02</b></span></div>
   </article>
@@ -218,7 +218,7 @@
       <div class="part-tag">Ch.04 · 도판 03</div>
       <div class="title-row"><div class="accent-bar"></div><div><h2>입체트러스 (Space Trusses: 3D 정정)</h2><p class="sub">송전철탑이나 경기장 돔 같은 3D 트러스는 각 절점에 3개 평형식(∑Fx=∑Fy=∑Fz=0)이 있으므로 m + r = 3j 입니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">🗼 실무 비유</span><span>2D 트러스가 삼각형 블록이라면, 3D 입체트러스는 피라미드(사면체) 블록을 쌓아 올려 바람과 지진에 360° 버티는 구조입니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">🗼 실무 비유</span><span>2D 트러스가 삼각형 블록이라면, 3D 입체트러스는 피라미드(사면체) 블록을 쌓아 올려 바람과 지진에 360° 버티는 구조입니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <g stroke="#0F766E" stroke-width="3" fill="none">
           <polygon points="155,155 345,155 250,35"/>
@@ -231,56 +231,56 @@
         <text x="250" y="186" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">m + r = 3j  (사면체 기본 단위 · 3D 방향여현)</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">m + r = 3j  (r ≥ 6)</span><span class="f-sep">|</span><span class="f-note">3D 영부재: 평면 밖 단독 1부재 = 0!</span></div>
+    <div class="formula-pill"><span class="f-main">m + r = 3j  (r ≥ 6)</span><span class="f-sep">|</span><span class="f-note">3D 영부재: 평면 밖 단독 1부재 = 0.</span></div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">🔺</div><div><h4>사면체 (4절점, 6부재)</h4><p>입체트러스의 가장 작은 안정 단위이며, 새 절점 1개를 붙일 때마다 부재 3개를 추가합니다.</p></div></div>
-      <div class="c-card mint"><div class="c-icon">💻</div><div><h4>AI·행렬 솔버 연계</h4><p>부재가 많아지면 3D 방향여현 (l, m, n) 행렬을 Google Colab Python으로 풀면 1초 만에 완료!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">💻</div><div><h4>AI·행렬 솔버 연계</h4><p>부재가 많아지면 3D 방향여현 (l, m, n) 행렬을 Google Colab Python으로 풀면 신속하게 완료.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>높이 4 m, 바닥 반지름 3 m(길이 L=5 m)인 정삼각 피라미드 꼭짓점에 수직하중 60 kN이 걸릴 때 각 다리 힘은?</span></div>
       <div class="ex-steps">1. 대칭이므로 3개 다리 부재력 N1 = N2 = N3 = N<br>2. 각 다리의 z방향 여현: n = 4/5 = 0.8<br>3. ∑Fz = 0: 3 × N × (4/5) + 60 = 0 → N = −25 kN (압축)</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>N1 = N2 = N3 = −25.0 kN (압축)</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>2D 공식(m+r=2j)을 3D 입체트러스에 잘못 쓰는 실수! (3D는 3j입니다!)</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>2D 공식(m+r=2j)을 3D 입체트러스에 잘못 쓰는 실수. (3D는 3j입니다)</p></div></div>
     <div class="quiz-box" id="qb-3">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 절점 수 j = 8, 반력 수 r = 6인 정정 입체트러스의 부재 수 m은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 절점 수 j = 8, 반력 수 r = 6인 정정 입체트러스의 부재 수 m은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(3,0,1)">① 10개</button><button class="q-opt" onclick="ansQ(3,1,1)">② 18개</button><button class="q-opt" onclick="ansQ(3,2,1)">③ 24개</button></div>
-      <div class="q-exp" id="qe-3">✅ m = 3j − r = 3(8) − 6 = 18개입니다!</div>
+      <div class="q-exp" id="qe-3">✅ m = 3j − r = 3(8) − 6 = 18개입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.04 <b>03</b></span></div>
   </article>
   <article class="plate" id="p-04">
     <div class="plate-head">
       <div class="part-tag">Ch.04 · 도판 04</div>
-      <div class="title-row"><div class="accent-bar"></div><div><h2>라멘과 기계 (Frames & Machines — 핀 분리!)</h2><p class="sub">트러스와 달리 부재 중간에 하중이 걸리는 "다력 부재"가 섞인 구조물은, 연결 핀을 분해(Disassembly)해 작용-반작용으로 풉니다!</p></div></div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>라멘과 기계 (Frames & Machines — 핀 분리)</h2><p class="sub">트러스와 달리 부재 중간에 하중이 걸리는 "다력 부재"가 섞인 구조물은, 연결 핀을 분해(Disassembly)해 작용-반작용으로 풉니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">✂️ 일상 비유</span><span>펜치(플라이어)나 가위로 철사를 자를 때처럼, 가운데 핀을 기준으로 위·아래 부재를 떼어 놓고 각각의 FBD를 그리면 모든 힘이 풀립니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">✂️ 일상 비유</span><span>펜치(플라이어)나 가위로 철사를 자를 때처럼, 가운데 핀을 기준으로 위·아래 부재를 떼어 놓고 각각의 FBD를 그리면 모든 힘이 풀립니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <line x1="75" y1="150" x2="185" y2="55" stroke="#1D4ED8" stroke-width="6" stroke-linecap="round"/>
         <line x1="315" y1="55" x2="425" y2="150" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
         <circle cx="185" cy="55" r="7" fill="#fff" stroke="#EA580C" stroke-width="3"/>
         <circle cx="315" cy="55" r="7" fill="#fff" stroke="#EA580C" stroke-width="3"/>
-        <text x="250" y="60" text-anchor="middle" fill="#EA580C" font-size="14" font-weight="900">핀 C 분리!</text>
+        <text x="250" y="60" text-anchor="middle" fill="#EA580C" font-size="14" font-weight="900">핀 C 분리.</text>
         <text x="195" y="96" fill="#EA580C" font-size="13" font-weight="800">(Cx→, Cy↑)</text>
         <text x="305" y="96" text-anchor="middle" fill="#EA580C" font-size="13" font-weight="800">(←Cx, ↓Cy)</text>
-        <text x="250" y="182" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">작용-반작용: 분리된 두 부재의 핀 힘은 크기 같고 방향 반대!</text>
+        <text x="250" y="182" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">작용-반작용: 분리된 두 부재의 핀 힘은 크기 같고 방향 반대.</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">전체 FBD (외부 반력)  →  핀 분리 FBD (내부 핀 반력)</span><span class="f-sep">|</span><span class="f-note">다력 부재는 2력 부재와 구분!</span></div>
+    <div class="formula-pill"><span class="f-main">전체 FBD (외부 반력)  →  핀 분리 FBD (내부 핀 반력)</span><span class="f-sep">|</span><span class="f-note">다력 부재는 2력 부재와 구분.</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">🔧</div><div><h4>라멘(Frame) vs 기계(Machine)</h4><p>라멘은 움직이지 않는 고정 구조물, 기계(펜치·집게·크레인)는 힘을 증폭해 전달하는 장치지만 풀이법(핀 분리)은 100% 같습니다!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>작용-반작용 부호 원칙</h4><p>핀 C를 떼어낼 때 왼쪽 부재에 Cx(→), Cy(↑)로 그렸다면 오른쪽 부재에는 반드시 정반대 Cx(←), Cy(↓)로 그려야 합니다!</p></div></div>
+      <div class="c-card blue"><div class="c-icon">🔧</div><div><h4>라멘(Frame) vs 기계(Machine)</h4><p>라멘은 움직이지 않는 고정 구조물, 기계(펜치·집게·크레인)는 힘을 증폭해 전달하는 장치지만 풀이법(핀 분리)은 100% 같습니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>작용-반작용 부호 원칙</h4><p>핀 C를 떼어낼 때 왼쪽 부재에 Cx(→), Cy(↑)로 그렸다면 오른쪽 부재에는 반드시 정반대 Cx(←), Cy(↓)로 그려야 합니다.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>손잡이 길이 150 mm, 날 길이 30 mm인 펜치 손잡이를 40 N으로 쥘 때 날이 철사를 누르는 힘 F는?</span></div>
-      <div class="ex-steps">1. 윗쪽 부재만 분리해 힌지 핀 O에서 ∑MO = 0<br>2. 40 N × 150 mm − F × 30 mm = 0<br>3. F = 40 × (150 / 30) = 200 N (5배 힘 증폭!)</div>
-      <div class="ex-result"><span class="res-badge">결과</span><strong>F = 200 N (5배 증폭!)</strong></div>
+      <div class="ex-steps">1. 윗쪽 부재만 분리해 힌지 핀 O에서 ∑MO = 0<br>2. 40 N × 150 mm − F × 30 mm = 0<br>3. F = 40 × (150 / 30) = 200 N (5배 힘 증폭)</div>
+      <div class="ex-result"><span class="res-badge">결과</span><strong>F = 200 N (5배 증폭)</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>분리된 두 부재의 핀 힘 방향을 똑같은 방향으로 그려서 평형이 깨지는 실수!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>분리된 두 부재의 핀 힘 방향을 똑같은 방향으로 그려서 평형이 깨지는 실수.</p></div></div>
     <div class="quiz-box" id="qb-4">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 라멘/기계에서 내부 핀을 분리할 때 두 부재에 작용하는 핀 힘의 관계는?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 라멘/기계에서 내부 핀을 분리할 때 두 부재에 작용하는 핀 힘의 관계는?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,1)">① 크기가 같고 방향이 같다</button><button class="q-opt" onclick="ansQ(4,1,1)">② 크기가 같고 방향이 반대다</button><button class="q-opt" onclick="ansQ(4,2,1)">③ 항상 0이다</button></div>
-      <div class="q-exp" id="qe-4">✅ 뉴턴 제3법칙(작용-반작용)에 의해 크기가 같고 방향이 정반대입니다!</div>
+      <div class="q-exp" id="qe-4">✅ 뉴턴 제3법칙(작용-반작용)에 의해 크기가 같고 방향이 정반대입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.04 <b>04</b></span></div>
   </article><!-- === STATICS-PE-PLATE-START === -->
@@ -289,30 +289,30 @@
     <div class="title-row">
       <div class="accent-bar" style="background:var(--orange);"></div>
       <div>
-        <h2>트러스 N1~Nk 인장가정 비법 & 기계(핀 분리) 실전</h2>
+        <h2>트러스 N1~Nk 인장가정 해법 & 기계(핀 분리) 실전</h2>
         <div class="sub">3학년 구조역학으로 직결되는 트러스 영부재 판별과 라멘·기계 내부 힌지 분리 해법</div>
       </div>
     </div>
-    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>가위(기계)는 두 날이 가운데 나사(핀)로 물려 있습니다. 나사를 풀고 왼쪽·오른쪽 날을 따로 그리면 숨은 힘이 보입니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>가위(기계)는 두 날이 가운데 나사(핀)로 물려 있습니다. 나사를 풀고 왼쪽·오른쪽 날을 따로 그리면 숨은 힘이 보입니다.</span></div>
     <div class="formula-pill">
-      <span class="f-main">트러스: 전 부재 N_k 인장(+) 가정 → 음수(−) = 압축!</span>
+      <span class="f-main">트러스: 전 부재 N_k 인장(+) 가정 → 음수(−) = 압축.</span>
       <span class="f-sep">|</span>
-      <span class="f-note">기계·라멘은 반드시 핀에서 분리(작용-반작용)!</span>
+      <span class="f-note">기계·라멘은 반드시 핀에서 분리(작용-반작용).</span>
     </div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🦴 영부재(Zero-Force) 2법칙</h4><p>① 외력 없는 절점에 비공선 2부재 → 둘 다 0! ② 외력 없는 절점에 일직선 2부재 + 가지 1부재 → 가지가 0!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>✂️ 기계(Machine) 해법</h4><p>전체 외력 평형보다 '핀을 뽑아 부재별 FBD'를 그릴 때 맞닿은 핀 힘은 크기가 같고 방향이 반대!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>✂️ 기계(Machine) 해법</h4><p>전체 외력 평형보다 '핀을 뽑아 부재별 FBD'를 그릴 때 맞닿은 핀 힘은 크기가 같고 방향이 반대.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 예제</span><span>펜치(기계) 손잡이에 40 N을 누른다. 핀에서 손잡이까지 120 mm, 핀에서 집게날까지 30 mm일 때 물체를 누르는 힘 Q는?</span></div>
-      <div class="ex-steps">① 한쪽 날을 핀(O)에서 분리해 ΣM_O = 0 적용<br>② 40 N × 120 mm = Q × 30 mm<br>③ Q = 40 × (120 / 30) = <b>160 N (4배 지렛대 증폭!)</b></div>
+      <div class="ex-steps">① 한쪽 날을 핀(O)에서 분리해 ΣM_O = 0 적용<br>② 40 N × 120 mm = Q × 30 mm<br>③ Q = 40 × (120 / 30) = <b>160 N (4배 지렛대 증폭)</b></div>
       <div class="ex-result"><span class="res-badge">정답</span><b>물체 압축력 Q = 160 N, 핀 반력 R_O = 160 − 40 = 120 N</b></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>트러스 부재에 중간 하중이 걸려 있는데 2력부재로 착각하는 실수! 중간 하중이 있으면 라멘(다력부재)입니다.</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>트러스 부재에 중간 하중이 걸려 있는데 2력부재로 착각하는 실수. 중간 하중이 있으면 라멘(다력부재)입니다.</p></div></div>
     <div class="quiz-box" id="qb-5">
-      <div class="q-head">⚡ 10초 확인 퀴즈 #5: 외력이 작용하지 않는 트러스 절점에 서로 직각인 두 부재만 연결되어 있을 때 두 부재의 축력은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈 #5: 외력이 작용하지 않는 트러스 절점에 서로 직각인 두 부재만 연결되어 있을 때 두 부재의 축력은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(5,0,0)">둘 다 0 (영부재)</button><button class="q-opt" onclick="ansQ(5,1,0)">크기가 같고 부호 반대</button><button class="q-opt" onclick="ansQ(5,2,0)">알 수 없다</button></div>
-      <div class="q-exp" id="qe-5">✅ 정답! ΣFx=0, ΣFy=0에 의해 두 부재 모두 즉시 0(영부재)이 됩니다.</div>
+      <div class="q-exp" id="qe-5">✅ 정답. ΣFx=0, ΣFy=0에 의해 두 부재 모두 즉시 0(영부재)이 됩니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.04 <b>05</b></span></div>
   </article>

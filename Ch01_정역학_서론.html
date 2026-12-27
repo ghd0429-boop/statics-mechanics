@@ -131,7 +131,7 @@
     <div class="t-sub">1주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <span class="score-pill" id="scorePill">완료: 0 / 4</span>
     <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
@@ -148,7 +148,7 @@
       <div class="part-tag">Ch.01 · 도판 01</div>
       <div class="title-row"><div class="accent-bar"></div><div><h2>스칼라 vs 벡터 & 정역학의 기본 개념</h2><p class="sub">정역학은 "움직이지 않고 평형을 이루는 힘의 세계"를 다루며, 힘은 크기와 방향을 함께 가진 벡터입니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">💡 쉬운 비유</span><span>온도(25°C)나 질량(60 kg)은 크기만 있는 스칼라! 반면 "오른쪽으로 50 N 밀기"처럼 크기+방향이 모두 필요한 게 벡터(힘)입니다.</span></div>
+    <div class="analogy-box"><span class="an-badge">💡 쉬운 비유</span><span>온도(25°C)나 질량(60 kg)은 크기만 있는 스칼라. 반면 "오른쪽으로 50 N 밀기"처럼 크기+방향이 모두 필요한 게 벡터(힘)입니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <rect x="40" y="30" width="185" height="150" rx="12" fill="rgba(29,78,216,0.08)" stroke="#1D4ED8" stroke-width="2"/>
         <text x="132" y="62" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="900">스칼라 (Scalar)</text>
@@ -164,19 +164,19 @@
     
     <div class="formula-pill"><span class="f-main">질점(Particle) · 강체(Rigid Body) · 힘(Force)</span><span class="f-sep">|</span><span class="f-note">정역학 3대 모델링 가정</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">🪨</div><div><h4>강체(Rigid Body) 가정</h4><p>정역학에서는 힘이 걸려도 물체가 변형되지 않는다고 가정하고 외력·반력을 구합니다. (변형은 2-2 재료역학에서!)</p></div></div>
-      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>힘의 전달성 (Transmissibility)</h4><p>강체 위에서는 힘의 작용선 위 어느 점으로 힘을 밀거나 당겨 옮겨도 외부 반력 효과는 100% 동일합니다!</p></div></div>
+      <div class="c-card blue"><div class="c-icon">🪨</div><div><h4>강체(Rigid Body) 가정</h4><p>정역학에서는 힘이 걸려도 물체가 변형되지 않는다고 가정하고 외력·반력을 구합니다. (변형은 2-2 재료역학에서)</p></div></div>
+      <div class="c-card mint"><div class="c-icon">⚡</div><div><h4>힘의 전달성 (Transmissibility)</h4><p>강체 위에서는 힘의 작용선 위 어느 점으로 힘을 밀거나 당겨 옮겨도 외부 반력 효과는 100% 동일합니다.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>수평 오른쪽으로 30 N, 수직 위쪽으로 40 N인 두 힘이 한 점에 작용할 때 합력의 크기는?</span></div>
-      <div class="ex-steps">1. 스칼라처럼 30 + 40 = 70 N이 아닙니다! 방향이 90° 직각!<br>2. 벡터 합성(피타고라스): R = √(30² + 40²) = √2500 = 50 N</div>
+      <div class="ex-steps">1. 스칼라처럼 30 + 40 = 70 N이 아닙니다. 방향이 90° 직각.<br>2. 벡터 합성(피타고라스): R = √(30² + 40²) = √2500 = 50 N</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>합력 R = 50 N (우상향 53.1°)</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>방향이 다른 두 힘을 일반 숫자처럼 그냥 더해 버리는 실수! 벡터는 항상 방향을 고려해야 합니다.</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>방향이 다른 두 힘을 일반 숫자처럼 그냥 더해 버리는 실수. 벡터는 항상 방향을 고려해야 합니다.</p></div></div>
     <div class="quiz-box" id="qb-1">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 다음 중 크기와 방향을 모두 가지는 "벡터(Vector)" 물리량은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 다음 중 크기와 방향을 모두 가지는 "벡터(Vector)" 물리량은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(1,0,1)">① 질량 (kg)</button><button class="q-opt" onclick="ansQ(1,1,1)">② 힘 (kN)</button><button class="q-opt" onclick="ansQ(1,2,1)">③ 단면적 (mm²)</button></div>
-      <div class="q-exp" id="qe-1">✅ 힘(F), 모멘트(M), 속도(v)가 대표적인 벡터입니다!</div>
+      <div class="q-exp" id="qe-1">✅ 힘(F), 모멘트(M), 속도(v)가 대표적인 벡터입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.01 <b>01</b></span></div>
   </article>
@@ -185,13 +185,13 @@
       <div class="part-tag">Ch.01 · 도판 02</div>
       <div class="title-row"><div class="accent-bar"></div><div><h2>뉴턴의 3법칙과 무게(W = mg)</h2><p class="sub">정역학 전체가 뉴턴 제1법칙(평형: ∑F = 0)과 제3법칙(작용-반작용) 단 두 줄 위에 서 있습니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">⚖️ 일상 비유</span><span>내가 의자에 600 N으로 앉아 있으면(작용), 의자도 나를 똑같이 600 N으로 위로 떠받칩니다(반작용). 그래서 가만히 멈춰(∑F=0) 있을 수 있죠!</span></div>
+    <div class="analogy-box"><span class="an-badge">⚖️ 일상 비유</span><span>내가 의자에 600 N으로 앉아 있으면(작용), 의자도 나를 똑같이 600 N으로 위로 떠받칩니다(반작용). 그래서 가만히 멈춰(∑F=0) 있을 수 있죠.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <rect x="35" y="38" width="132" height="135" rx="10" fill="#EAF2FF" stroke="#1D4ED8" stroke-width="2"/>
         <text x="101" y="68" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">제1법칙 (관성)</text>
         <text x="101" y="102" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="900">∑F = 0</text>
         <text x="101" y="132" text-anchor="middle" fill="#475569" font-size="11.5">정지 상태 유지</text>
-        <text x="101" y="150" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800">(정역학의 출발점!)</text>
+        <text x="101" y="150" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="800">(정역학의 출발점)</text>
         <rect x="184" y="38" width="132" height="135" rx="10" fill="#FFF3E8" stroke="#EA580C" stroke-width="2"/>
         <text x="250" y="68" text-anchor="middle" fill="#EA580C" font-size="14" font-weight="900">제2법칙 (가속도)</text>
         <text x="250" y="102" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="900">F = m·a</text>
@@ -201,10 +201,10 @@
         <text x="399" y="68" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="900">제3법칙 (반작용)</text>
         <text x="399" y="102" text-anchor="middle" fill="#1E293B" font-size="15" font-weight="900">F₁₂ = −F₂₁</text>
         <text x="399" y="132" text-anchor="middle" fill="#475569" font-size="11.5">크기 같고 방향 반대</text>
-        <text x="399" y="150" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="800">(부재 분리 핵심!)</text>
+        <text x="399" y="150" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="800">(부재 분리 핵심)</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">W = m · g   (g = 9.81 m/s²)</span><span class="f-sep">|</span><span class="f-note">질량(kg) ≠ 무게(N)!</span></div>
+    <div class="formula-pill"><span class="f-main">W = m · g   (g = 9.81 m/s²)</span><span class="f-sep">|</span><span class="f-note">질량(kg) ≠ 무게(N).</span></div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">🍎</div><div><h4>1 N (뉴턴)의 체감 크기</h4><p>사과 1개(약 100 g = 0.1 kg)를 손바닥에 올려놓았을 때 느끼는 무게가 약 1 N (0.981 N)입니다.</p></div></div>
       <div class="c-card mint"><div class="c-icon">🚛</div><div><h4>1 kN (킬로뉴턴)의 체감 크기</h4><p>1 kN = 1,000 N ≈ 102 kg! 성인 1.5명 무게 정도이며, 토목 구조물 하중은 보통 kN 단위를 씁니다.</p></div></div>
@@ -214,11 +214,11 @@
       <div class="ex-steps">1. W = m × g = 500 kg × 9.81 m/s² = 4,905 N<br>2. kN 환산: 4,905 N ÷ 1,000 = 4.905 kN</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>W = 4,905 N = 4.905 kN</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>질량(kg)을 그대로 힘(N) 자리에 넣어 9.81배 오차가 나는 실수! (kg × 9.81 = N)</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>질량(kg)을 그대로 힘(N) 자리에 넣어 9.81배 오차가 나는 실수. (kg × 9.81 = N)</p></div></div>
     <div class="quiz-box" id="qb-2">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 질량 100 kg인 물체의 무게 W는 약 얼마인가요? (g = 9.81 m/s²)</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 질량 100 kg인 물체의 무게 W는 약 얼마인가요? (g = 9.81 m/s²)</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(2,0,1)">① 100 N</button><button class="q-opt" onclick="ansQ(2,1,1)">② 981 N</button><button class="q-opt" onclick="ansQ(2,2,1)">③ 9,810 N</button></div>
-      <div class="q-exp" id="qe-2">✅ W = 100 × 9.81 = 981 N (약 1 kN)입니다!</div>
+      <div class="q-exp" id="qe-2">✅ W = 100 × 9.81 = 981 N (약 1 kN)입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.01 <b>02</b></span></div>
   </article>
@@ -227,12 +227,12 @@
       <div class="part-tag">Ch.01 · 도판 03</div>
       <div class="title-row"><div class="accent-bar"></div><div><h2>SI 단위계 & 공학 필수 단위 환산</h2><p class="sub">역학에서 공식보다 더 자주 틀리는 것이 단위 환산입니다. 딱 3가지 환산 공식만 몸에 익히면 완벽합니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">🧮 실전 비유</span><span>달러와 원화를 섞어 더하면 안 되듯, kN·m·mm·MPa를 섞어 쓰면 답이 1,000배 틀어집니다. 계산 전 항상 단위를 통일하세요!</span></div>
+    <div class="analogy-box"><span class="an-badge">🧮 실전 비유</span><span>달러와 원화를 섞어 더하면 안 되듯, kN·m·mm·MPa를 섞어 쓰면 답이 1,000배 틀어집니다. 계산 전 항상 단위를 통일하세요.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <rect x="45" y="28" width="410" height="44" rx="10" fill="#EAF2FF" stroke="#1D4ED8" stroke-width="2"/>
         <text x="250" y="56" text-anchor="middle" fill="#16336B" font-size="16" font-weight="900">1 kN = 1,000 N = 10³ N  |  1 m = 1,000 mm = 10³ mm</text>
         <rect x="45" y="88" width="410" height="44" rx="10" fill="#FFF3E8" stroke="#EA580C" stroke-width="2"/>
-        <text x="250" y="116" text-anchor="middle" fill="#9A3412" font-size="16" font-weight="900">1 kN·m = 10⁶ N·mm  (10³ × 10³ = 백만!)</text>
+        <text x="250" y="116" text-anchor="middle" fill="#9A3412" font-size="16" font-weight="900">1 kN·m = 10⁶ N·mm  (10³ × 10³ = 백만)</text>
         <rect x="45" y="148" width="410" height="44" rx="10" fill="#E6F7F1" stroke="#0F766E" stroke-width="2"/>
         <text x="250" y="176" text-anchor="middle" fill="#0F766E" font-size="16" font-weight="900">1 MPa = 10⁶ N/m² = 1 N/mm²  |  1 GPa = 1,000 MPa</text>
         </svg></div>
@@ -240,18 +240,18 @@
     <div class="formula-pill"><span class="f-main">1 MPa = 1 N/mm²,   1 kN·m = 10⁶ N·mm</span><span class="f-sep">|</span><span class="f-note">토목·재료역학 평생 필수 환산표</span></div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">📏</div><div><h4>SI 접두어 암기</h4><p>k(킬로) = 10³, M(메가) = 10⁶, G(기가) = 10⁹ / m(밀리) = 10⁻³, c(센티) = 10⁻²</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>추천 통일 전략</h4><p>구조역학(반력·BMD)은 (kN, m)로 통일! 재료역학(응력·변형)은 (N, mm, MPa)로 통일하면 실수 0%!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>추천 통일 전략</h4><p>구조역학(반력·BMD)은 (kN, m)로 통일. 재료역학(응력·변형)은 (N, mm, MPa)로 통일하면 실수 0%.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>탄성계수 E = 200 GPa를 MPa와 kN/m² 단위로 각각 환산하세요.</span></div>
       <div class="ex-steps">1. 1 GPa = 1,000 MPa → 200 GPa = 200,000 MPa (N/mm²)<br>2. 1 MPa = 1,000 kN/m² → 200,000 MPa = 2.0 × 10⁸ kN/m²</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>200 GPa = 200,000 MPa = 2.0 × 10⁸ kN/m²</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>1 kN·m를 N·mm로 바꿀 때 1,000(10³)만 곱하는 실수! 힘(10³)과 길이(10³) 둘 다 바뀌므로 10⁶을 곱해야 합니다.</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>1 kN·m를 N·mm로 바꿀 때 1,000(10³)만 곱하는 실수. 힘(10³)과 길이(10³) 둘 다 바뀌므로 10⁶을 곱해야 합니다.</p></div></div>
     <div class="quiz-box" id="qb-3">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 50 kN·m를 N·mm 단위로 올바르게 바꾼 것은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 50 kN·m를 N·mm 단위로 올바르게 바꾼 것은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(3,0,1)">① 50 × 10³ N·mm</button><button class="q-opt" onclick="ansQ(3,1,1)">② 50 × 10⁶ N·mm</button><button class="q-opt" onclick="ansQ(3,2,1)">③ 50 × 10⁹ N·mm</button></div>
-      <div class="q-exp" id="qe-3">✅ 1 kN·m = 10⁶ N·mm 이므로 50 × 10⁶ N·mm 입니다!</div>
+      <div class="q-exp" id="qe-3">✅ 1 kN·m = 10⁶ N·mm 이므로 50 × 10⁶ N·mm 입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">Ch.01 <b>03</b></span></div>
   </article><!-- === STATICS-PE-PLATE-START === -->
@@ -261,29 +261,29 @@
       <div class="accent-bar" style="background:var(--orange);"></div>
       <div>
         <h2>공학 단위계 환산 & 유효숫자 (PE Civil 기초)</h2>
-        <div class="sub">실무와 기사·PE 시험에서 가장 많이 틀리는 SI 단위(kN·m ↔ N·mm, MPa) 완벽 정복</div>
+        <div class="sub">실무와 기사·PE 시험에서 가장 많이 틀리는 SI 단위(kN·m ↔ N·mm, MPa) 핵심 정리</div>
       </div>
     </div>
-    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>요리할 때 '소금 1큰술'을 '1컵'으로 착각하면 음식이 망하듯, 공학에서 N과 kN, m와 mm를 섞으면 다리가 무너집니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>요리할 때 '소금 1큰술'을 '1컵'으로 착각하면 음식이 망하듯, 공학에서 N과 kN, m와 mm를 섞으면 다리가 무너집니다.</span></div>
     <div class="formula-pill">
       <span class="f-main">1 MPa = 1 N/mm² = 10⁶ Pa = 1,000 kN/m²</span>
       <span class="f-sep">|</span>
-      <span class="f-note">응력 계산은 무조건 [N, mm] 통일!</span>
+      <span class="f-note">응력 계산은 항상 [N, mm] 통일.</span>
     </div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🔄 힘·모멘트 환산</h4><p>1 kN = 1,000 N / 1 kN·m = 10⁶ N·mm / 1 tonf ≈ 9.81 kN</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📏 단면2차모멘트 환산</h4><p>1 cm⁴ = 10⁴ mm⁴ / 1 m⁴ = 10¹² mm⁴ (네제곱이라 0이 4개씩!)</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📏 단면2차모멘트 환산</h4><p>1 cm⁴ = 10⁴ mm⁴ / 1 m⁴ = 10¹² mm⁴ (네제곱이라 0이 4개씩)</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 예제</span><span>단면적 A = 25 cm²인 강봉에 P = 300 kN의 인장력이 걸릴 때 축응력 σ(MPa)는?</span></div>
       <div class="ex-steps">① 힘을 N으로: P = 300 × 10³ N<br>② 면적을 mm²로: A = 25 × 10² = 2,500 mm²<br>③ σ = P / A = 300,000 / 2,500 = <b>120.0 N/mm² = 120.0 MPa</b></div>
-      <div class="ex-result"><span class="res-badge">정답</span><b>σ = 120.0 MPa (단위만 통일하면 암산 3초!)</b></div>
+      <div class="ex-result"><span class="res-badge">정답</span><b>σ = 120.0 MPa (단위만 통일하면 암산 3초)</b></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>300 / 25 = 12 MPa라고 답하는 실수! cm²를 mm²로 바꿀 때 ×100을 절대 잊지 마세요.</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>300 / 25 = 12 MPa라고 답하는 실수. cm²를 mm²로 바꿀 때 ×100을 반드시 유의하시기 바랍니다.</p></div></div>
     <div class="quiz-box" id="qb-4">
-      <div class="q-head">⚡ 10초 확인 퀴즈 #4: 휨모멘트 M = 50 kN·m를 N·mm로 정확히 환산한 값은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈 #4: 휨모멘트 M = 50 kN·m를 N·mm로 정확히 환산한 값은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,1)">50 × 10³ N·mm</button><button class="q-opt" onclick="ansQ(4,1,1)">50 × 10⁶ N·mm</button><button class="q-opt" onclick="ansQ(4,2,1)">50 × 10⁹ N·mm</button></div>
-      <div class="q-exp" id="qe-4">✅ 정답! 1 kN = 10³ N, 1 m = 10³ mm이므로 곱하면 10⁶ N·mm입니다.</div>
+      <div class="q-exp" id="qe-4">✅ 정답. 1 kN = 10³ N, 1 m = 10³ mm이므로 곱하면 10⁶ N·mm입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">Ch.01 <b>04</b></span></div>
   </article>

@@ -131,7 +131,7 @@
     <div class="t-sub">11주차 · Engineering Mechanics: Statics</div>
   </div>
   <div class="top-right">
-    <span class="score-pill" id="scorePill">🏆 완료: 0 / 4</span>
+    <span class="score-pill" id="scorePill">완료: 0 / 4</span>
     <a class="nav-btn" href="./index.html">🏠 전체 목차</a>
     <button class="nav-btn primary" onclick="window.print()">🖨 A4 인쇄</button>
   </div>
@@ -146,9 +146,9 @@
   <article class="plate" id="p-01">
     <div class="plate-head">
       <div class="part-tag">App.A · 도판 01</div>
-      <div class="title-row"><div class="accent-bar"></div><div><h2>단면 2차 모멘트(I)와 평행축 정리</h2><p class="sub">단면 2차 모멘트 I는 단면의 휨 저항력입니다. 높이의 세제곱(h³)에 비례하므로 보는 반드시 세워서 씁니다!</p></div></div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>단면 2차 모멘트(I)와 평행축 정리</h2><p class="sub">단면 2차 모멘트 I는 단면의 휨 저항력입니다. 높이의 세제곱(h³)에 비례하므로 보는 반드시 세워서 씁니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">📏 일상 비유</span><span>플라스틱 자를 눕히면 흐물흐물 휘지만 세우면 짱짱하죠? 높이 h를 2배 키우면 휨강성 I는 무려 8배(2³) 커집니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">📏 일상 비유</span><span>플라스틱 자를 눕히면 흐물흐물 휘지만 세우면 짱짱하죠? 높이 h를 2배 키우면 휨강성 I는 무려 8배(2³) 커집니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <rect x="165" y="24" width="90" height="145" fill="rgba(29,78,216,0.16)" stroke="#1D4ED8" stroke-width="2.5"/>
         <line x1="120" y1="96" x2="310" y2="96" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="6,3"/>
@@ -159,65 +159,65 @@
         </svg></div>
     
     <div class="mini-lab">
-      <div class="ml-head">🎮 실시간 실험실 — 단면을 90° 세울 때 vs 눕힐 때 휨강성(I) 폭발적 차이 체험!</div>
+      <div class="ml-head">🎮 실시간 실험실 — 단면을 90° 세울 때 vs 눕힐 때 휨강성(I) 급격한 차이 체험.</div>
       <div class="ml-grid">
         <div class="ml-ctrl">
           <label>폭 b: <b id="l8Bv">100 mm</b> &nbsp;|&nbsp; 높이 h: <b id="l8Hv">200 mm</b></label>
           <input type="range" id="l8B" min="50" max="250" step="10" value="100" oninput="drawLab8()">
           <input type="range" id="l8H" min="50" max="300" step="10" value="200" oninput="drawLab8()" style="margin-top:6px;">
-          <button class="swap-btn" onclick="swapLab8()">🔄 90° 세우기 / 눕히기 (b ↔ h 교체!)</button>
+          <button class="swap-btn" onclick="swapLab8()">🔄 90° 세우기 / 눕히기 (b ↔ h 교체)</button>
           <div class="ml-res" id="l8Out">I = 66.7 × 10⁶ mm⁴</div>
         </div>
         <canvas id="lab8Cv" width="320" height="150"></canvas>
       </div>
     </div>
-    <div class="formula-pill"><span class="f-main">I = bh³/12 (직사각형),  I = πd⁴/64 (원),  I' = I + Ad²</span><span class="f-sep">|</span><span class="f-note">도심축 I가 항상 최소값!</span></div>
+    <div class="formula-pill"><span class="f-main">I = bh³/12 (직사각형),  I = πd⁴/64 (원),  I' = I + Ad²</span><span class="f-sep">|</span><span class="f-note">도심축 I가 항상 최소값.</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">🔀</div><div><h4>평행축 정리 (Parallel-Axis)</h4><p>도심축에서 거리 d만큼 떨어진 축의 단면2차모멘트 = 도심축 I + 면적 A × d² (항상 도심축에서 출발!)</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🔺</div><div><h4>삼각형도 꼭 암기!</h4><p>삼각형 도심축: bh³/36, 삼각형 밑변축: bh³/12 (직사각형과 헷갈리지 마세요!)</p></div></div>
+      <div class="c-card blue"><div class="c-icon">🔀</div><div><h4>평행축 정리 (Parallel-Axis)</h4><p>도심축에서 거리 d만큼 떨어진 축의 단면2차모멘트 = 도심축 I + 면적 A × d² (항상 도심축에서 출발)</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🔺</div><div><h4>삼각형도 꼭 암기</h4><p>삼각형 도심축: bh³/36, 삼각형 밑변축: bh³/12 (직사각형과 헷갈리지 마세요)</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>b = 100 mm, h = 200 mm 직사각형의 도심축 I와 밑면축 I'는?</span></div>
       <div class="ex-steps">1. 도심축 I = 100 × 200³ / 12 = 66.67 × 10⁶ mm⁴<br>2. 밑면축 I' = 66.67×10⁶ + (100×200) × 100² = 266.67 × 10⁶ mm⁴</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>I = 66.67×10⁶ mm⁴,  I' = 266.67×10⁶ mm⁴</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>도심축이 아닌 임의의 축에서 평행축 정리를 바로 적용하는 실수!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>도심축이 아닌 임의의 축에서 평행축 정리를 바로 적용하는 실수.</p></div></div>
     <div class="quiz-box" id="qb-1">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 직사각형 보의 높이 h를 2배로 키우면 단면 2차 모멘트 I는 몇 배가 되나요?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 직사각형 보의 높이 h를 2배로 키우면 단면 2차 모멘트 I는 몇 배가 되나요?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(1,0,2)">① 2배</button><button class="q-opt" onclick="ansQ(1,1,2)">② 4배</button><button class="q-opt" onclick="ansQ(1,2,2)">③ 8배</button></div>
-      <div class="q-exp" id="qe-1">✅ I = bh³/12 이므로 2³ = 8배가 됩니다!</div>
+      <div class="q-exp" id="qe-1">✅ I = bh³/12 이므로 2³ = 8배가 됩니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">App.A <b>01</b></span></div>
   </article>
   <article class="plate" id="p-02">
     <div class="plate-head">
       <div class="part-tag">App.A · 도판 02</div>
-      <div class="title-row"><div class="accent-bar"></div><div><h2>조합단면(H형·T형) I 계산 & 극관성모멘트 J</h2><p class="sub">복잡한 H형강이나 T형 보도 직사각형 여러 개로 쪼개어 각각 평행축 정리(I + Ad²)를 더하면 끝입니다!</p></div></div>
+      <div class="title-row"><div class="accent-bar"></div><div><h2>조합단면(H형·T형) I 계산 & 극관성모멘트 J</h2><p class="sub">복잡한 H형강이나 T형 보도 직사각형 여러 개로 쪼개어 각각 평행축 정리(I + Ad²)를 더하면 끝입니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">🏗️ 건설 비유</span><span>H형강 플랜지가 도심에서 멀리(큰 d) 떨어져 있을수록 Ad² 항이 폭발적으로 커져서 적은 철로 엄청난 강성을 얻습니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">🏗️ 건설 비유</span><span>H형강 플랜지가 도심에서 멀리(큰 d) 떨어져 있을수록 Ad² 항이 급격히 커져서 적은 철로 상당한 강성을 얻습니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <path d="M 135,28 H 285 V 50 H 225 V 150 H 285 V 172 H 135 V 150 H 195 V 50 H 135 Z" fill="rgba(29,78,216,0.16)" stroke="#1D4ED8" stroke-width="2.5"/>
         <line x1="95" y1="100" x2="325" y2="100" stroke="#EA580C" stroke-dasharray="6,3" stroke-width="2"/>
         <text x="342" y="96" fill="#EA580C" font-size="13.5" font-weight="900">도심축 NA</text>
         <text x="342" y="122" fill="#0F766E" font-size="13" font-weight="800">I_total = ∑(Ii + Ai·di²)</text>
-        <text x="210" y="198" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="800">또는 큰 사각형 − 양옆 빈 사각형 2개 (초고속 트릭!)</text>
+        <text x="210" y="198" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="800">또는 큰 사각형 − 양옆 빈 사각형 2개 (신속한 트릭)</text>
         </svg></div>
     
     <div class="formula-pill"><span class="f-main">I = ∑(Ii + Ai·di²),   J = Ix + Iy,   r = √(I/A)</span><span class="f-sep">|</span><span class="f-note">극관성모멘트 J & 단면2차반경 r</span></div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">⚡</div><div><h4>빼기 트릭 (대칭 H형·중공박스)</h4><p>대칭 H형강은 "바깥 큰 사각형 bh³/12 − 양옆 빈 공간 2개"로 빼면 평행축 정리 없이 1줄에 끝납니다!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">⭕</div><div><h4>극관성모멘트 J = Ix + Iy</h4><p>비틀림 강성 계산에 쓰이는 J는 두 직각축의 합(원형 J = πd⁴/32)이며, 단면2차반경 r = √(I/A)는 기둥 좌굴에 씁니다!</p></div></div>
+      <div class="c-card blue"><div class="c-icon">⚡</div><div><h4>빼기 트릭 (대칭 H형·중공박스)</h4><p>대칭 H형강은 "바깥 큰 사각형 bh³/12 − 양옆 빈 공간 2개"로 빼면 평행축 정리 없이 1줄에 끝납니다.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">⭕</div><div><h4>극관성모멘트 J = Ix + Iy</h4><p>비틀림 강성 계산에 쓰이는 J는 두 직각축의 합(원형 J = πd⁴/32)이며, 단면2차반경 r = √(I/A)는 기둥 좌굴에 씁니다.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>외폭 200×외높이 300 mm H형강(양옆 빈 공간 각 90×260 mm)의 강축 Ix는?</span></div>
       <div class="ex-steps">1. 바깥 전체 사각형: 200 × 300³ / 12 = 450.0 × 10⁶ mm⁴<br>2. 양옆 빈 공간 합(폭 180, 높이 260): 180 × 260³ / 12 = 263.6 × 10⁶ mm⁴<br>3. 빼기: Ix = 450.0 − 263.6 = 186.4 × 10⁶ mm⁴</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>Ix = 186.4 × 10⁶ mm⁴</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>비대칭 단면(T형 등)인데도 도심 ȳ를 먼저 안 구하고 대칭처럼 빼기 공식을 쓰는 실수!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>비대칭 단면(T형 등)인데도 도심 ȳ를 먼저 안 구하고 대칭처럼 빼기 공식을 쓰는 실수.</p></div></div>
     <div class="quiz-box" id="qb-2">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 원형 단면의 극관성모멘트 J (= Ix + Iy) 공식은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 원형 단면의 극관성모멘트 J (= Ix + Iy) 공식은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(2,0,1)">① πd⁴ / 64</button><button class="q-opt" onclick="ansQ(2,1,1)">② πd⁴ / 32</button><button class="q-opt" onclick="ansQ(2,2,1)">③ πd³ / 16</button></div>
-      <div class="q-exp" id="qe-2">✅ Ix = Iy = πd⁴/64 이므로 합 J = πd⁴/32 입니다!</div>
+      <div class="q-exp" id="qe-2">✅ Ix = Iy = πd⁴/64 이므로 합 J = πd⁴/32 입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">App.A <b>02</b></span></div>
   </article>
@@ -226,7 +226,7 @@
       <div class="part-tag">App.A · 도판 03</div>
       <div class="title-row"><div class="accent-bar"></div><div><h2>관성승적(Ixy)과 주축(Principal Axes)</h2><p class="sub">대칭축이 없는 ㄱ자(L형) 앵글 단면은 관성승적 Ixy ≠ 0이며, 단면이 가장 강하고 약한 "주축"이 비스듬히 기울어져 있습니다.</p></div></div>
     </div>
-    <div class="analogy-box"><span class="an-badge">📐 실무 비유</span><span>좌우 대칭(직사각형·H형)은 수평·수직축이 곧 주축(Ixy=0)이지만, 비대칭 L형 앵글은 대각선 방향으로 가장 잘 휘어집니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">📐 실무 비유</span><span>좌우 대칭(직사각형·H형)은 수평·수직축이 곧 주축(Ixy=0)이지만, 비대칭 L형 앵글은 대각선 방향으로 가장 잘 휘어집니다.</span></div>
     <div class="fig-stage"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid meet">
         <path d="M 120,32 H 155 V 135 H 255 V 170 H 120 Z" fill="rgba(15,118,110,0.18)" stroke="#0F766E" stroke-width="2.5"/>
         <line x1="95" y1="120" x2="275" y2="120" stroke="#94A3B8" stroke-dasharray="4,3"/>
@@ -235,25 +235,25 @@
         <line x1="115" y1="65" x2="225" y2="175" stroke="#1D4ED8" stroke-width="2.8"/>
         <text x="252" y="55" fill="#EA580C" font-size="13" font-weight="900">주축 1 (I_max)</text>
         <text x="232" y="182" fill="#1D4ED8" font-size="13" font-weight="900">주축 2 (I_min)</text>
-        <text x="385" y="102" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="900">대칭축 존재 ⇒ Ixy = 0!</text>
+        <text x="385" y="102" text-anchor="middle" fill="#1E293B" font-size="14" font-weight="900">대칭축 존재 ⇒ Ixy = 0.</text>
         <text x="385" y="130" text-anchor="middle" fill="#64748B" font-size="12.5">2-2 재료역학 모어 원으로 직결</text>
         </svg></div>
     
-    <div class="formula-pill"><span class="f-main">Ixy = ∫ xy dA,   I'xy = Ixy + A·dx·dy</span><span class="f-sep">|</span><span class="f-note">대칭축이 하나라도 있으면 Ixy = 0!</span></div>
+    <div class="formula-pill"><span class="f-main">Ixy = ∫ xy dA,   I'xy = Ixy + A·dx·dy</span><span class="f-sep">|</span><span class="f-note">대칭축이 하나라도 있으면 Ixy = 0.</span></div>
     <div class="concept-row">
       <div class="c-card blue"><div class="c-icon">🔄</div><div><h4>부호가 있는 유일한 성질</h4><p>Ix, Iy는 제곱이라 항상 양수(+)지만, 관성승적 Ixy는 사분면 위치에 따라 양수(+), 음수(−), 0이 모두 가능합니다.</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🧭</div><div><h4>주관성모멘트 (Imax, Imin)</h4><p>Ixy = 0이 되는 회전각 θp가 바로 주축이며, 응력 모어 원과 100% 똑같은 원으로 Imax, Imin을 찾습니다!</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🧭</div><div><h4>주관성모멘트 (Imax, Imin)</h4><p>Ixy = 0이 되는 회전각 θp가 바로 주축이며, 응력 모어 원과 100% 똑같은 원으로 Imax, Imin을 찾습니다.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 적용</span><span>대칭인 직사각형(100×200 mm)의 도심축에 대한 관성승적 Ixy와, 우상단(+50, +100)으로 평행이동한 축의 I'xy는?</span></div>
       <div class="ex-steps">1. 직사각형은 대칭이므로 도심축 Ixy = 0<br>2. 평행축 정리: I'xy = 0 + (100×200) × (+50) × (+100) = +100 × 10⁶ mm⁴</div>
       <div class="ex-result"><span class="res-badge">결과</span><strong>도심축 Ixy = 0,  이동축 I'xy = +100 × 10⁶ mm⁴</strong></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>I'xy 평행축 정리에서 dx, dy의 부호(+, −)를 무시하고 절댓값만 곱하는 실수!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">✕</div><div><strong>피해야 할 실수</strong><p>I'xy 평행축 정리에서 dx, dy의 부호(+, −)를 무시하고 절댓값만 곱하는 실수.</p></div></div>
     <div class="quiz-box" id="qb-3">
-      <div class="q-head">⚡ 10초 확인 퀴즈: 단면에 대칭축이 하나 이상 존재할 때 도심축에 대한 관성승적 Ixy 값은?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈: 단면에 대칭축이 하나 이상 존재할 때 도심축에 대한 관성승적 Ixy 값은?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(3,0,0)">① 0</button><button class="q-opt" onclick="ansQ(3,1,0)">② 항상 양수</button><button class="q-opt" onclick="ansQ(3,2,0)">③ bh³/12</button></div>
-      <div class="q-exp" id="qe-3">✅ 대칭이면 양쪽 부호가 정확히 상쇄되어 항상 Ixy = 0입니다!</div>
+      <div class="q-exp" id="qe-3">✅ 대칭이면 양쪽 부호가 정확히 상쇄되어 항상 Ixy = 0입니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige 기준</span><span class="page-pill">App.A <b>03</b></span></div>
   </article><!-- === STATICS-PE-PLATE-START === -->
@@ -263,29 +263,29 @@
       <div class="accent-bar" style="background:var(--orange);"></div>
       <div>
         <h2>T형·H형 조합단면 평행축 정리 (PE Civil 핵심)</h2>
-        <div class="sub">2학년 재료역학 휨응력(σ = My/I)과 3학년 처짐 계산의 심장, 조합단면 I_x 정복!</div>
+        <div class="sub">2학년 재료역학 휨응력(σ = My/I)과 3학년 처짐 계산의 심장, 조합단면 I_x 학습</div>
       </div>
     </div>
-    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>피겨 스케이터가 팔을 벌리면 회전이 느려지듯(관성 증가), 단면적을 도심에서 멀리(플랜지) 배치할수록 I가 폭발적으로 커집니다!</span></div>
+    <div class="analogy-box"><span class="an-badge">💡 직관 비유</span><span>피겨 스케이터가 팔을 벌리면 회전이 느려지듯(관성 증가), 단면적을 도심에서 멀리(플랜지) 배치할수록 I가 급격히 커집니다.</span></div>
     <div class="formula-pill">
       <span class="f-main">I_x = Σ (Ī_xi + A_i · d_i²)   |   r = √(I / A)</span>
       <span class="f-sep">|</span>
-      <span class="f-note">회전반경 r이 클수록 기둥 좌굴에 강하다!</span>
+      <span class="f-note">회전반경 r이 클수록 기둥 좌굴에 강하다.</span>
     </div>
     <div class="concept-row">
-      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🏗️ H형강이 강한 이유</h4><p>중립축(d=0) 근처 웨브는 최소화하고, d가 큰 상·하 플랜지에 철을 몰아넣어 A·d² 항을 극대화!</p></div></div>
-      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📐 회전반경(Radius of Gyration)</h4><p>r = √(I/A)는 단면 전체를 한 줄에 모았을 때 같은 I를 내는 거리 — 기둥 세장비 KL/r의 핵심!</p></div></div>
+      <div class="c-card blue"><div class="c-icon">📘</div><div><h4>🏗️ H형강이 강한 이유</h4><p>중립축(d=0) 근처 웨브는 최소화하고, d가 큰 상·하 플랜지에 철을 몰아넣어 A·d² 항을 극대화.</p></div></div>
+      <div class="c-card mint"><div class="c-icon">🎯</div><div><h4>📐 회전반경(Radius of Gyration)</h4><p>r = √(I/A)는 단면 전체를 한 줄에 모았을 때 같은 I를 내는 거리 — 기둥 세장비 KL/r의 핵심.</p></div></div>
     </div>
     <div class="example-box">
       <div class="ex-head"><span class="ex-badge">실전 예제</span><span>폭 b=100 mm, 높이 h=200 mm 직사각형 단면의 도심 단면2차모멘트 I_x와 회전반경 r_x는?</span></div>
       <div class="ex-steps">① I_x = bh³/12 = 100 × 200³ / 12 = <b>66.67 × 10⁶ mm⁴</b><br>② 단면적 A = 100 × 200 = 20,000 mm²<br>③ r_x = √(I_x / A) = h / √12 = 200 / 3.464 = <b>57.74 mm</b></div>
       <div class="ex-result"><span class="res-badge">정답</span><b>I_x = 6.67×10⁷ mm⁴, r_x = 57.74 mm</b></div>
     </div>
-    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>평행축 정리에서 d_i를 '부재 도심과 전체 도심 사이의 거리'가 아닌 밑변 거리로 대입하는 실수 주의!</p></div></div>
+    <div class="pitfall-box"><div class="pit-x">!</div><div><strong>⚠️ 자주 틀리는 함정</strong><p>평행축 정리에서 d_i를 '부재 도심과 전체 도심 사이의 거리'가 아닌 밑변 거리로 대입하는 실수 주의.</p></div></div>
     <div class="quiz-box" id="qb-4">
-      <div class="q-head">⚡ 10초 확인 퀴즈 #4: 직사각형 보의 폭(b)은 그대로 두고 높이(h)만 2배로 키우면 단면2차모멘트 I_x는 몇 배가 되는가?</div>
+      <div class="q-head">⚡ 핵심 확인 퀴즈 #4: 직사각형 보의 폭(b)은 그대로 두고 높이(h)만 2배로 키우면 단면2차모멘트 I_x는 몇 배가 되는가?</div>
       <div class="q-opts"><button class="q-opt" onclick="ansQ(4,0,2)">2배</button><button class="q-opt" onclick="ansQ(4,1,2)">4배</button><button class="q-opt" onclick="ansQ(4,2,2)">8배</button></div>
-      <div class="q-exp" id="qe-4">✅ 정답! I = bh³/12이므로 높이 h가 2배면 2³ = 8배로 폭발적으로 커집니다!</div>
+      <div class="q-exp" id="qe-4">✅ 정답. I = bh³/12이므로 높이 h가 2배면 2³ = 8배로 급격히 커집니다.</div>
     </div>
     <div class="plate-foot"><span>응용역학(정역학) · Meriam &amp; Kraige + PE 심화</span><span class="page-pill">App.A <b>04</b></span></div>
   </article>
