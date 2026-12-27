@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.02 힘계 (Force Systems) — 정역학 5판 인터랙티브 PPT</title>
+<style>
+:root {
+  --bg: #070B12;
+  --bg-elev: #0E1522;
+  --bg-card: rgba(15, 23, 38, 0.88);
+  --fg: #F8FAFC;
+  --fg-muted: #94A3B8;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #F97316;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --blue: #38BDF8;
+  --teal: #2DD4BF;
+  --red: #F87171;
+  --green: #4ADE80;
+  --amber: #FBBF24;
+  --shadow: 0 24px 64px rgba(0,0,0,0.55);
+  --font-sans: "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+html[data-theme="light"] {
+  --bg: #F6F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --fg: #0F172A;
+  --fg-muted: #475569;
+  --line: rgba(15, 23, 42, 0.13);
+  --line-strong: rgba(15, 23, 42, 0.28);
+  --accent: #EA580C;
+  --accent-soft: rgba(234, 88, 12, 0.11);
+  --blue: #1D4ED8;
+  --teal: #0F766E;
+  --red: #DC2626;
+  --green: #15803D;
+  --amber: #B45309;
+  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* HUD Top Bar */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7,11,18,0.88);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
+.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
+.hud-controls { display: flex; align-items: center; gap: 8px; }
+.hud-btn {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+}
+.hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+
+/* Progress Rail */
+.progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+
+/* Slide Deck */
+.deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 26px 46px 24px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+}
+.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+
+/* Typography */
+.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
+.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+
+/* Cover Slide */
+.cover-wrap {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
+  min-height: calc(100vh - 165px);
+}
+.cover-kicker {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+}
+.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
+  border: none; padding: 14px 28px; border-radius: 12px;
+  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
+}
+.cover-btn:hover { transform: translateY(-2px); }
+.cover-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
+  padding: 22px 24px; box-shadow: var(--shadow);
+}
+.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
+
+/* Content Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
+.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
+.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+
+.svg-stage {
+  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
+  padding: 14px; text-align: center;
+}
+.svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+
+.formula-bar {
+  background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
+  border: 2px solid var(--blue); border-radius: 12px;
+  padding: 13px 18px; margin: 14px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+
+.callout {
+  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+}
+.callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
+.callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
+.callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
+
+/* Tables */
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+
+/* Worked Problem Slide (Step-by-step Reveal) */
+.prob-banner {
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+}
+.step-box {
+  background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
+  transition: all .25s ease;
+}
+.step-box.hidden-step { display: none; }
+.step-num {
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
+  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+}
+.ans-box {
+  background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
+  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+}
+.ans-box.hidden-step { display: none; }
+.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.rev-btn {
+  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
+  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+
+/* Interactive Lab Box */
+.lab-panel {
+  background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
+  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+}
+.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-readout {
+  background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
+  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+}
+
+/* CBT Quiz Slide */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.q-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+}
+.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-opt {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
+}
+.q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
+.q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
+.q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
+.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp.show { display: block; }
+
+/* Bottom Nav Bar */
+.hud-bot {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; border-top: 1px solid var(--line);
+  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
+.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+.nav-arrows { display: flex; gap: 8px; }
+.math { font-family: var(--font-math); font-weight: 800; }
+
+@media (max-width: 900px) {
+  .slide { padding: 18px 18px 20px; }
+  .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="hud-top">
+  <div class="hud-brand">
+    <span class="hud-badge">Ch.02</span>
+    <span>힘계 (Force Systems)</span>
+    <span style="opacity:.4">|</span>
+    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+  </div>
+  <div class="hud-controls">
+    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
+    <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
+    <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
+    <button class="hud-btn" onclick="toggleFS()">⛶ 전체화면</button>
+  </div>
+</header>
+<div class="progress-rail"><div id="progFill" class="progress-fill"></div></div>
+
+<main class="deck">
+  
+    <section class="slide active">
+      <div class="slide-inner cover-wrap">
+        <div>
+          <span class="cover-kicker">2~4주차 (Weeks 2–4) · Meriam &amp; Kraige 5th Ed.</span>
+          <h1 class="cover-h1">Ch.02.<br/>힘계 (Force Systems)</h1>
+          <div class="cover-eng">Chapter 2. Force Systems: 2D & 3D (2/1 ~ 2/9)</div>
+          <p class="s-lead">직각성분 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘-우력계, 3D 공간 벡터와 나사력계(Wrench)</p>
+          <button class="cover-btn" onclick="next()">강의 시작 →</button>
+        </div>
+        <div class="cover-card">
+          <h3>📑 교재 5판 목차 구성</h3>
+          <ul class="cover-list" style="margin-bottom:16px;"><li>Section A (2D): 2/2 Force & 2/3 Rectangular Components</li><li>2/4 Moment & Varignon's Theorem (바리농의 정리)</li><li>2/5 Couple (우력·짝힘) & 2/6 Resultants</li><li>Section B (3D): 2/7 3D Components & Direction Cosines</li><li>2/8 3D Moment (r × F, 축 모멘트) & 2/9 Wrench</li></ul>
+          <h3>🎯 핵심 학습 목표</h3>
+          <ul class="cover-list"><li>기울기 삼각형(3-4-5)과 각도를 이용해 2D/3D 힘을 직각성분으로 오차 없이 분해한다.</li><li>바리농의 정리(M = x·Fy − y·Fx)로 경사력의 모멘트를 즉시 계산한다.</li><li>우력의 자유벡터 성질과 편심하중의 등가 힘-우력계 변환을 숙달한다.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 2/2 ~ 2/4 · 2D COMPONENTS, MOMENT & VARIGNON</div>
+            <h2 class="s-title">2D 직각 분해 & 바리농의 정리 (Varignon's Theorem)</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>바리농의 정리 (모멘트의 원리)</h3>
+                <p>합력(경사력) F가 점 O에 만드는 모멘트는, F를 분해한 성분력(Fx, Fy)이 각각 점 O에 만드는 모멘트의 대수합과 같다!</p>
+                <div class="formula-bar">
+                  <span class="f-eq">M₀ = F·d = x·F<sub>y</sub> − y·F<sub>x</sub></span>
+                  <span class="f-tag">반시계(+) 규약</span>
+                </div>
+                <div class="callout tip">
+                  <strong>★ 모멘트 3대 1초 컷 원칙:</strong><br/>
+                  ① 모멘트 팔은 반드시 <strong>직각거리</strong>!<br/>
+                  ② <strong>기준점을 지나는 힘</strong>은 모멘트 = 0!<br/>
+                  ③ <strong>점(질점)</strong>은 회전(모멘트) 개념이 없다!
+                </div>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="m2R" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+                    <marker id="m2B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+                  </defs>
+                  <line x1="40" y1="210" x2="380" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+                  <line x1="65" y1="230" x2="65" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
+                  <circle cx="65" cy="210" r="6" fill="#1e3a8a"/>
+                  <text x="44" y="228" font-size="14" font-weight="900" fill="#1e3a8a">O</text>
+                  <circle cx="255" cy="110" r="5" fill="#0f172a"/>
+                  <text x="265" y="126" font-size="13" font-weight="800" fill="#0f172a">A(x, y)</text>
+                  <line x1="255" y1="110" x2="365" y2="35" stroke="#dc2626" stroke-width="3.5" marker-end="url(#m2R)"/>
+                  <text x="372" y="42" font-size="14" font-weight="900" fill="#dc2626">F</text>
+                  <line x1="255" y1="110" x2="365" y2="110" stroke="#2563eb" stroke-width="2.8" marker-end="url(#m2B)"/>
+                  <text x="325" y="130" font-size="13" font-weight="800" fill="#2563eb">Fx (시계 −)</text>
+                  <line x1="255" y1="110" x2="255" y2="35" stroke="#2563eb" stroke-width="2.8" marker-end="url(#m2B)"/>
+                  <text x="172" y="55" font-size="13" font-weight="800" fill="#2563eb">Fy (반시계 +)</text>
+                  <line x1="65" y1="110" x2="255" y2="110" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+                  <line x1="255" y1="110" x2="255" y2="210" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+                  <text x="160" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">x</text>
+                  <text x="48" y="165" font-size="13" font-weight="800" fill="#475569">y</text>
+                </svg>
+                <div class="svg-cap">그림 2.1 바리농의 정리: 수직거리 d 없이 좌표 x, y로 모멘트 즉시 계산</div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 2/5 ~ 2/6 · COUPLES & EQUIVALENT FORCE-COUPLE SYSTEMS</div>
+            <h2 class="s-title">우력(Couple, 짝힘)과 힘의 평행이동 (편심하중 → 조합하중)</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>우력(Couple)의 3가지 절대 성질</h3>
+                <ul>
+                  <li>크기 같고 방향 반대이며 거리 d만큼 떨어진 평행한 한 쌍의 힘.</li>
+                  <li><strong>합력 ΣF = 0</strong> (병진 이동 없이 오직 <strong>순수 회전 M = F·d</strong>만 유발!).</li>
+                  <li><strong>자유 벡터:</strong> 기준점을 어디로 옮겨도 <span class="math">M = F(a+d) − Fa = F·d</span>로 크기 불변!</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>등가 힘-우력계 &amp; 단일 합력</h3>
+                <ul>
+                  <li><strong>편심 이동:</strong> 편심 e에 작용하는 힘 P를 중심 O로 옮기면 → <strong>중심 힘 P + 우력 M = P·e</strong> 발생!</li>
+                  <li><strong>역변환:</strong> 합력 R과 모멘트 M₀는 R을 거리 <span class="math">d = M₀ / R</span>만큼 이동한 <strong>단일 합력 R</strong>과 등가.</li>
+                </ul>
+                <div class="callout ok"><strong>재료역학 직결:</strong> 편심 압축기둥 해석 시 중심 축력 P와 휨모멘트 M=P·e로 분해하는 원리가 바로 이것!</div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 2/7 ~ 2/9 · 3D FORCE SYSTEMS, CROSS PRODUCT & WRENCH</div>
+            <h2 class="s-title">3차원 공간 힘 벡터, 외적 모멘트 및 나사력계(Wrench)</h2>
+            
+            <div class="formula-bar">
+              <span class="f-eq"><b>F</b> = F · (<b>r</b><sub>AB</sub> / L) &nbsp;|&nbsp; <b>M</b><sub>O</sub> = <b>r</b> × <b>F</b> &nbsp;|&nbsp; M<sub>n</sub> = (<b>r</b> × <b>F</b>) · <b>n</b></span>
+              <span class="f-tag">3D 핵심 3대 공식</span>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>방향코사인 &amp; 단위벡터 (2/7)</h3>
+                <ul>
+                  <li><span class="math">cos θ<sub>x</sub> = Δx/L, cos θ<sub>y</sub> = Δy/L, cos θ<sub>z</sub> = Δz/L</span></li>
+                  <li>항등식: <span class="math">cos²θ<sub>x</sub> + cos²θ<sub>y</sub> + cos²θ<sub>z</sub> = 1</span></li>
+                  <li>좌표만 알면 각도 몰라도 3D 힘 벡터 100% 완성!</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>특정 축 모멘트 &amp; 나사력계 Wrench (2/8~2/9)</h3>
+                <ul>
+                  <li>임의의 축 n에 대한 모멘트는 스칼라 삼중적 <span class="math">M<sub>n</sub> = (<b>r</b> × <b>F</b>)·<b>n</b></span>.</li>
+                  <li><strong>나사력계(Wrench):</strong> 3D의 모든 복잡한 힘계는 최종적으로 <strong>합력 R과 R에 평행한 모멘트 M<sub>∥</sub></strong> 조합(나사 돌리기)으로 축약 가능!</li>
+                </ul>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
+            <h2 class="s-title">경사력 직각 분해 & 바리농 모멘트 실시간 실험실</h2>
+            <p class="s-lead">브래킷 끝점 A(x=4m, y=2m)에 작용하는 힘 F=100 kN의 각도 θ를 바꿔가며 Fx, Fy와 원점 O 모멘트 M₀ 변화를 확인하세요.</p>
+            <div class="lab-panel">
+              <canvas id="labCh2" class="lab-canvas" width="580" height="290"></canvas>
+              <div class="lab-ctrl">
+                
+          <label>작용 각도 θ (수평 기준) <span id="v2th">30°</span></label>
+          <input type="range" id="s2th" min="-90" max="90" value="30" oninput="drawLab2()">
+          <label>힘 크기 F <span id="v2f">100 kN</span></label>
+          <input type="range" id="s2f" min="20" max="150" value="100" oninput="drawLab2()">
+        
+                <div id="roCh2" class="lab-readout"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_1">
+            <div class="s-eyebrow">SAMPLE PROBLEM 2/1 · Meriam 5판 2D 대표</div>
+            <h2 class="s-title">L형 브래킷 경사력의 바리농 모멘트 계산</h2>
+            <div class="prob-banner">원점 O(0,0)에 고정된 브래킷의 끝점 A(x=4 m, y=2.5 m)에 F = 100 kN이 수평선 아래 30° 방향(우하향)으로 작용한다. 점 O에 대한 모멘트 M₀와 O에서 F 작용선까지의 최단 수직거리 d를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>힘 분해: <span class='math'>Fx = +100 cos30° = +86.60 kN</span>(우측, 시계 −), <span class='math'>Fy = −100 sin30° = −50.00 kN</span>(하향, 시계 −).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>바리농의 정리: <span class='math'>M₀ = −(86.60)(2.5) − (50.00)(4.0) = −216.5 − 200.0 = −416.5 kN·m</span> (시계방향).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>최단 수직 팔길이: <span class='math'>d = |M₀| / F = 416.5 / 100 = 4.165 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: M₀ = 416.5 kN·m (시계 ↻),  수직거리 d = 4.17 m</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_2">
+            <div class="s-eyebrow">SAMPLE PROBLEM 2/2 · 등가 힘-우력계</div>
+            <h2 class="s-title">다중 하중 + 집중 우력의 단일 합력 치환</h2>
+            <div class="prob-banner">길이 6 m 보의 x=2 m에 20 kN(↓), x=5 m에 30 kN(↓)과 시계방향 우력 40 kN·m이 작용한다. (1) O(x=0)에서의 등가 힘-우력계, (2) 단일 합력 R의 작용 위치 x̄를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>합력: <span class='math'>R = 20 + 30 = 50 kN (↓)</span>. (우력은 합력 ΣF에 포함 안 됨!)</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>O점 등가 모멘트: <span class='math'>M₀ = −20(2) − 30(5) − 40 = −230 kN·m</span> (시계 230 kN·m).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>단일 합력 위치: <span class='math'>R · x̄ = |M₀|</span> → <span class='math'>x̄ = 230 / 50 = 4.60 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: (1) R = 50 kN(↓), M₀ = 230 kN·m(↻)   (2) x̄ = 4.60 m</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_3">
+            <div class="s-eyebrow">SAMPLE PROBLEM 2/3 · Meriam 5판 3D 외적</div>
+            <h2 class="s-title">3차원 송전탑 지선 케이블 힘 벡터와 원점 모멘트</h2>
+            <div class="prob-banner">꼭대기 A(0, 0, 12) m에서 지면 앵커 B(3, −4, 0) m로 연결된 케이블에 장력 T = 26 kN이 작용한다. (1) 벡터 <b>T</b>, (2) 원점 O에 대한 모멘트 <b>M</b><sub>O</sub>를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>위치벡터: <span class='math'><b>r</b><sub>AB</sub> = 3<b>i</b> − 4<b>j</b> − 12<b>k</b></span>, 길이 <span class='math'>L = √(9+16+144) = 13 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>힘 벡터: <span class='math'><b>T</b> = 26 × (3<b>i</b> − 4<b>j</b> − 12<b>k</b>)/13 = 6<b>i</b> − 8<b>j</b> − 24<b>k</b> [kN]</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>외적 모멘트: <span class='math'><b>M</b><sub>O</sub> = (12<b>k</b>) × (6<b>i</b> − 8<b>j</b> − 24<b>k</b>) = 96<b>i</b> + 72<b>j</b> [kN·m]</span> (크기 120 kN·m).</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: T = 6i − 8j − 24k [kN],  M_O = 96i + 72j [kN·m]</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
+        <h2 class="s-title">Ch.02 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="quiz-grid">
+        <div class="q-card">
+          <div class="q-title">Q1. 크기 100 kN 힘이 기울기 3:4:5(가로3, 세로4)로 제1사분면 작용 시 Fy는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">60 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">75 kN</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">80 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">86.6 kN</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: 세로 비율이 4/5이므로 Fy = 100 × (4/5) = 80 kN.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q2. 우력(Couple)에 대한 설명 중 틀린 것은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">합력은 항상 0이다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">자유 벡터이다</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">기준점이 바뀌면 크기가 변한다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">순수 회전만 일으킨다</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 우력은 자유 벡터이므로 어느 기준점을 잡아도 크기 M=Fd가 동일합니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q3. 점 A(2m, 3m)에 Fx = 10 kN(→), Fy = 20 kN(↑) 작용 시 원점 모멘트 M₀는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">+10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">+70 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">−10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">+40 kN·m</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: M₀ = x·Fy − y·Fx = 2(20) − 3(10) = +10 kN·m (반시계).</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q4. 3D 힘의 방향코사인 cosθx=0.6, cosθy=0.8일 때 cosθz는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">0</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">0.5</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">0.6</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">1.0</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: 0.6² + 0.8² + cos²θz = 1 → cosθz = 0 (xy 평면 위 힘).</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
+        <h2 class="s-title">Ch.02 핵심 공식 &amp; 시험 포인트</h2>
+        <table class="ppt-tbl">
+          <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
+          <tbody><tr><td><strong>바리농의 정리</strong></td><td class='math'>M₀ = F·d = x·Fy − y·Fx</td><td>경사력 모멘트 3초 해법</td></tr><tr><td><strong>우력 & 편심 이동</strong></td><td class='math'>C = F·d,  편심(P,e) ≡ 중심 P + 우력 Pe</td><td>자유 벡터, ΣF에는 포함 안 됨</td></tr><tr><td><strong>3D 단위벡터</strong></td><td class='math'><b>F</b> = F(<b>r</b>/L),  Σcos²θ = 1</td><td>좌표 차이 Δx, Δy, Δz로 직행</td></tr><tr><td><strong>3D 외적·축 모멘트</strong></td><td class='math'><b>M</b><sub>O</sub> = <b>r</b>×<b>F</b>,  M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td><td>행렬식 전개, 부호 주의</td></tr></tbody>
+        </table>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 우력 모멘트(kN·m)를 힘 평형식(ΣFx, ΣFy)에 실수로 더하지 마세요! 우력은 오직 모멘트 식(ΣM)에만 들어갑니다.</div>
+      </div>
+    </section>
+    
+</main>
+
+<footer class="hud-bot">
+  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div id="navDots" class="nav-dots"></div>
+  <div class="nav-arrows">
+    <button class="hud-btn" onclick="prev()">◀ 이전</button>
+    <button class="hud-btn" onclick="next()">다음 ▶</button>
+  </div>
+</footer>
+
+<script>
+
+let cur = 0;
+let sfxOn = true;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+
+function playTone(freq, dur, type='sine') {
+  if (!sfxOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function buildDots() {
+  const wrap = document.getElementById('navDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === cur ? ' active' : '');
+    d.title = `Slide ${i+1}`;
+    d.onclick = () => go(i);
+    wrap.appendChild(d);
+  }
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= total) return;
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
+  playTone(520, 0.06, 'triangle');
+  if (window.onSlideEnter) window.onSlideEnter(cur);
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+
+function toggleTheme() {
+  const h = document.documentElement;
+  const nxt = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', nxt);
+  document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️ 라이트' : '🌙 다크';
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  document.getElementById('sfxBtn').textContent = sfxOn ? '🔊 효과음' : '🔇 음소거';
+}
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function revealNext(probId) {
+  const box = document.getElementById(probId);
+  const hidden = box.querySelector('.hidden-step');
+  if (hidden) {
+    hidden.classList.remove('hidden-step');
+    playTone(660, 0.08, 'sine');
+  }
+}
+function revealAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.hidden-step').forEach(el => el.classList.remove('hidden-step'));
+  playTone(780, 0.1, 'sine');
+}
+function hideAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.step-box, .ans-box').forEach(el => el.classList.add('hidden-step'));
+}
+
+function checkQ(btn, isOk, expId) {
+  const parent = btn.closest('.q-card');
+  parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (isOk) {
+    btn.classList.add('correct');
+    playTone(880, 0.12, 'sine');
+  } else {
+    btn.classList.add('wrong');
+    parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
+    playTone(220, 0.16, 'sawtooth');
+  }
+  document.getElementById(expId).classList.add('show');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(total - 1);
+});
+
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) { dx < 0 ? next() : prev(); }
+}, {passive:true});
+
+buildDots();
+go(0);
+
+
+        function drawLab2(){
+          const c = document.getElementById('labCh2'); if(!c) return;
+          const ctx = c.getContext('2d');
+          const th = +document.getElementById('s2th').value;
+          const F = +document.getElementById('s2f').value;
+          document.getElementById('v2th').textContent = th + '°';
+          document.getElementById('v2f').textContent = F + ' kN';
+          const rad = th * Math.PI / 180;
+          const Fx = F * Math.cos(rad), Fy = F * Math.sin(rad);
+          const x = 4.0, y = 2.0;
+          const Mo = x * Fy - y * Fx;
+          ctx.clearRect(0,0,580,290);
+          const ox = 90, oy = 235, ax = 330, ay = 115;
+          // L-bracket
+          ctx.strokeStyle='#1e293b'; ctx.lineWidth=10; ctx.lineJoin='round';
+          ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox,ay); ctx.lineTo(ax,ay); ctx.stroke();
+          ctx.fillStyle='#1e3a8a'; ctx.beginPath(); ctx.arc(ox,oy,7,0,7); ctx.fill();
+          ctx.font='bold 14px sans-serif'; ctx.fillText('O(0,0)', ox-22, oy+22);
+          ctx.fillText('A(4m, 2m)', ax-25, ay-14);
+          // Vector F
+          const sc = 1.1;
+          const ex = ax + Fx*sc, ey = ay - Fy*sc;
+          ctx.strokeStyle='#dc2626'; ctx.fillStyle='#dc2626'; ctx.lineWidth=4;
+          ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
+          const a = Math.atan2(ey-ay, ex-ax);
+          ctx.beginPath(); ctx.moveTo(ex,ey);
+          ctx.lineTo(ex-12*Math.cos(a-0.38), ey-12*Math.sin(a-0.38));
+          ctx.lineTo(ex-12*Math.cos(a+0.38), ey-12*Math.sin(a+0.38)); ctx.closePath(); ctx.fill();
+          // Fx, Fy dashed
+          ctx.strokeStyle='#2563eb'; ctx.lineWidth=2.5;
+          ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ay); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ax,ey); ctx.stroke();
+          ctx.fillStyle='#0f172a'; ctx.fillText('F='+F+'kN', ex+8, ey);
+          const dir = Mo >= 0 ? '반시계(↺, +)' : '시계(↻, −)';
+          document.getElementById('roCh2').innerHTML =
+            `Fx = ${Fx.toFixed(1)} kN, &nbsp; Fy = ${Fy.toFixed(1)} kN<br/>`+
+            `M₀ = x·Fy − y·Fx = 4(${Fy.toFixed(1)}) − 2(${Fx.toFixed(1)})<br/>`+
+            `<span style="color:var(--accent);font-size:17px;">M₀ = ${Mo.toFixed(1)} kN·m (${dir})</span>`;
+        }
+        window.onSlideEnter = () => drawLab2();
+        setTimeout(drawLab2, 150);
+        
+</script>
+</body>
+</html>

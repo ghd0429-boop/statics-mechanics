@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정역학 5판 (Meriam &amp; Kraige) 인터랙티브 강의 PPT 포털</title>
+<style>
+:root{--bg:#070B12;--card:rgba(15,23,38,0.9);--fg:#F8FAFC;--muted:#94A3B8;--line:rgba(255,255,255,0.14);--accent:#F97316;--blue:#38BDF8;--teal:#2DD4BF;}
+html[data-theme="light"]{--bg:#F6F8FB;--card:#FFFFFF;--fg:#0F172A;--muted:#475569;--line:rgba(15,23,42,0.14);--accent:#EA580C;--blue:#1D4ED8;--teal:#0F766E;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--fg);font-family:"Pretendard","맑은 고딕","Malgun Gothic",sans-serif;line-height:1.6;padding:34px 20px 60px;}
+.wrap{max-width:1160px;margin:0 auto;}
+.hero{background:linear-gradient(135deg,rgba(30,58,138,0.45),rgba(249,115,22,0.18));border:1px solid var(--line);border-radius:22px;padding:30px 32px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.kicker{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+h1{font-size:clamp(26px,3.2vw,38px);font-weight:900;letter-spacing:-0.02em;margin-bottom:6px;}
+.sub{color:var(--muted);font-size:15.5px;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{background:transparent;color:var(--fg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.p-card{display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--fg);transition:transform .2s,border-color .2s;}
+.p-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.p-code{background:var(--blue);color:#fff;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:6px;}
+.p-wk{font-size:12.5px;color:var(--muted);font-weight:700;}
+.p-card h3{font-size:19px;font-weight:900;margin-bottom:8px;}
+.p-card p{font-size:14px;color:var(--muted);margin-bottom:14px;}
+.p-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--teal);border-top:1px solid var(--line);padding-top:10px;}
+.p-go{color:var(--accent);}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker">Engineering Mechanics: Statics · 5th Edition</span>
+      <h1>정역학 5판 인터랙티브 강의 PPT 포털</h1>
+      <p class="sub">J.L. Meriam &amp; L.G. Kraige 5판 기준 · 장별 슬라이드 강의안 + 실시간 시뮬레이션 실험실 + 단계별 예제 풀이 + CBT 퀴즈</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="../index.html">📘 기존 도판교재·PDF 포털</a>
+      <button class="btn" id="tBtn" onclick="toggleT()">☀️ 라이트 모드</button>
+    </div>
+  </div>
+  <div class="grid">
+    
+        <a class="p-card" href="./Statics5e_Ch01_정역학서론_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.01</span><span class="p-wk">1주차 (Week 1)</span></div>
+            <h3>정역학 서론</h3>
+            <p>역학의 기본 개념, 스칼라와 벡터, 뉴턴 3법칙, SI/US 단위계, 만유인력과 공학 문제 풀이 전략</p>
+          </div>
+          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch02_힘계_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.02</span><span class="p-wk">2~4주차 (Weeks 2–4)</span></div>
+            <h3>힘계 (Force Systems)</h3>
+            <p>직각성분 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘-우력계, 3D 공간 벡터와 나사력계(Wrench)</p>
+          </div>
+          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch03_평형_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.03</span><span class="p-wk">5~7주차 (Weeks 5–7 · 중간고사 핵심)</span></div>
+            <h3>평형 (Equilibrium)</h3>
+            <p>자유물체도(FBD) 4단계, 지점 반력 모델링, 2력·3력 부재, 정정·부정정·구속 적절성 및 3D 6개 평형식</p>
+          </div>
+          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch04_구조물_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.04</span><span class="p-wk">9~10주차 (Weeks 9–10)</span></div>
+            <h3>구조물 (트러스 · 라멘 · 기계)</h3>
+            <p>평면트러스 절점법(N1~Nk 인장가정·STO/RCL), 영부재 3초 판별, 단면법(Ritter), 3D 입체트러스 및 라멘·기계 핀 분리</p>
+          </div>
+          <div class="p-foot"><span>🎬 9슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_AppA_단면2차모멘트_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">App.A</span><span class="p-wk">11주차 (Week 11 · 재료역학 핵심)</span></div>
+            <h3>단면 2차 모멘트 (Area Moments of Inertia)</h3>
+            <p>휨 강성 I = bh³/12, 평행축 정리, 조합단면(T·I·Box), 극관성모멘트 J, 회전반경 r, 관성승적과 모어원</p>
+          </div>
+          <div class="p-foot"><span>🎬 8슬라이드 · 실험실 · 2예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch05_분포력_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.05</span><span class="p-wk">12~13주차 (Weeks 12–13 · 구조역학 직결)</span></div>
+            <h3>분포력 (도심 · 보 · 케이블 · 수압)</h3>
+            <p>도심과 단면 1차 모멘트, 파푸스 정리, 보 SFD·BMD(인장측 작도), 포물선·현수선 케이블, 유체정압과 부력</p>
+          </div>
+          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch06_마찰_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.06</span><span class="p-wk">14주차 (Week 14)</span></div>
+            <h3>마찰 (Friction)</h3>
+            <p>쿨롱 건마찰, 마찰각, 미끄러짐 vs 전도, 쐐기(Wedge), 사각나사(Screw) 자립조건, 벨트 마찰 및 구름저항</p>
+          </div>
+          <div class="p-foot"><span>🎬 9슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_Ch07_가상일의원리_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">Ch.07</span><span class="p-wk">15주차 (Week 15 · 에너지법 직결)</span></div>
+            <h3>가상일의 원리 (Virtual Work)</h3>
+            <p>힘과 우력의 일, 가상일의 원리(δU=0), 자유도와 기계 효율, 포텐셜 에너지(V)와 평형 안정성 판별</p>
+          </div>
+          <div class="p-foot"><span>🎬 9슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+  </div>
+  <footer>엔지니어링 정역학 5판 (Meriam &amp; Kraige) · 구조역학 스타일 인터랙티브 강의 PPT · 키보드(←/→) 및 아이패드 스와이프 지원</footer>
+</div>
+<script>
+function toggleT(){
+  const h=document.documentElement;
+  const n=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',n);
+  document.getElementById('tBtn').textContent=n==='dark'?'☀️ 라이트 모드':'🌙 다크 모드';
+}
+</script>
+</body>
+</html>

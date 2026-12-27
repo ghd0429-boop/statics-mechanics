@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.01 정역학 서론 — 정역학 5판 인터랙티브 PPT</title>
+<style>
+:root {
+  --bg: #070B12;
+  --bg-elev: #0E1522;
+  --bg-card: rgba(15, 23, 38, 0.88);
+  --fg: #F8FAFC;
+  --fg-muted: #94A3B8;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #F97316;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --blue: #38BDF8;
+  --teal: #2DD4BF;
+  --red: #F87171;
+  --green: #4ADE80;
+  --amber: #FBBF24;
+  --shadow: 0 24px 64px rgba(0,0,0,0.55);
+  --font-sans: "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+html[data-theme="light"] {
+  --bg: #F6F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --fg: #0F172A;
+  --fg-muted: #475569;
+  --line: rgba(15, 23, 42, 0.13);
+  --line-strong: rgba(15, 23, 42, 0.28);
+  --accent: #EA580C;
+  --accent-soft: rgba(234, 88, 12, 0.11);
+  --blue: #1D4ED8;
+  --teal: #0F766E;
+  --red: #DC2626;
+  --green: #15803D;
+  --amber: #B45309;
+  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* HUD Top Bar */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7,11,18,0.88);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
+.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
+.hud-controls { display: flex; align-items: center; gap: 8px; }
+.hud-btn {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+}
+.hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+
+/* Progress Rail */
+.progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+
+/* Slide Deck */
+.deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 26px 46px 24px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+}
+.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+
+/* Typography */
+.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
+.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+
+/* Cover Slide */
+.cover-wrap {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
+  min-height: calc(100vh - 165px);
+}
+.cover-kicker {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+}
+.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
+  border: none; padding: 14px 28px; border-radius: 12px;
+  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
+}
+.cover-btn:hover { transform: translateY(-2px); }
+.cover-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
+  padding: 22px 24px; box-shadow: var(--shadow);
+}
+.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
+
+/* Content Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
+.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
+.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+
+.svg-stage {
+  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
+  padding: 14px; text-align: center;
+}
+.svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+
+.formula-bar {
+  background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
+  border: 2px solid var(--blue); border-radius: 12px;
+  padding: 13px 18px; margin: 14px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+
+.callout {
+  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+}
+.callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
+.callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
+.callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
+
+/* Tables */
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+
+/* Worked Problem Slide (Step-by-step Reveal) */
+.prob-banner {
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+}
+.step-box {
+  background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
+  transition: all .25s ease;
+}
+.step-box.hidden-step { display: none; }
+.step-num {
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
+  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+}
+.ans-box {
+  background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
+  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+}
+.ans-box.hidden-step { display: none; }
+.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.rev-btn {
+  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
+  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+
+/* Interactive Lab Box */
+.lab-panel {
+  background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
+  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+}
+.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-readout {
+  background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
+  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+}
+
+/* CBT Quiz Slide */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.q-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+}
+.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-opt {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
+}
+.q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
+.q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
+.q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
+.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp.show { display: block; }
+
+/* Bottom Nav Bar */
+.hud-bot {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; border-top: 1px solid var(--line);
+  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
+.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+.nav-arrows { display: flex; gap: 8px; }
+.math { font-family: var(--font-math); font-weight: 800; }
+
+@media (max-width: 900px) {
+  .slide { padding: 18px 18px 20px; }
+  .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="hud-top">
+  <div class="hud-brand">
+    <span class="hud-badge">Ch.01</span>
+    <span>정역학 서론</span>
+    <span style="opacity:.4">|</span>
+    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+  </div>
+  <div class="hud-controls">
+    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
+    <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
+    <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
+    <button class="hud-btn" onclick="toggleFS()">⛶ 전체화면</button>
+  </div>
+</header>
+<div class="progress-rail"><div id="progFill" class="progress-fill"></div></div>
+
+<main class="deck">
+  
+    <section class="slide active">
+      <div class="slide-inner cover-wrap">
+        <div>
+          <span class="cover-kicker">1주차 (Week 1) · Meriam &amp; Kraige 5th Ed.</span>
+          <h1 class="cover-h1">Ch.01.<br/>정역학 서론</h1>
+          <div class="cover-eng">Chapter 1. Introduction to Statics (1/1 ~ 1/8)</div>
+          <p class="s-lead">역학의 기본 개념, 스칼라와 벡터, 뉴턴 3법칙, SI/US 단위계, 만유인력과 공학 문제 풀이 전략</p>
+          <button class="cover-btn" onclick="next()">강의 시작 →</button>
+        </div>
+        <div class="cover-card">
+          <h3>📑 교재 5판 목차 구성</h3>
+          <ul class="cover-list" style="margin-bottom:16px;"><li>1/1 Mechanics & 1/2 Basic Concepts (이상화 모델)</li><li>1/3 Scalars and Vectors (평행사변형법 · 삼각형법)</li><li>1/4 Newton's Laws & 1/6 Law of Gravitation</li><li>1/5 Units (SI 국제단위계 · US 단위계 환산)</li><li>1/7 Accuracy, Limits & 1/8 Problem Solving</li></ul>
+          <h3>🎯 핵심 학습 목표</h3>
+          <ul class="cover-list"><li>강체·질점·집중하중 이상화와 수직/연직/수평 용어를 정확히 구분한다.</li><li>두 힘의 합력을 코사인·사인 법칙으로 100% 정확히 계산한다.</li><li>질량(kg)과 무게(N = mg), SI 접두어(MPa = N/mm², kN·m = 10⁶ N·mm)를 숙달한다.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 1/1 ~ 1/2 · MECHANICS & BASIC CONCEPTS</div>
+            <h2 class="s-title">정역학의 위치와 4대 기본 이상화 모델</h2>
+            
+            <div class="grid-2-wide">
+              <div class="card">
+                <h3>역학의 4가지 핵심 이상화</h3>
+                <ul>
+                  <li><strong>질점 (Particle):</strong> 크기는 무시하고 질량만 한 점에 집중. 회전(모멘트) 개념 없음.</li>
+                  <li><strong>강체 (Rigid Body):</strong> 외력을 받아도 내부 두 점 사이 거리가 변하지 않는 이상 물체 (vs 실제 <em>강재</em>는 변형 발생).</li>
+                  <li><strong>집중하중 (Concentrated Force):</strong> 좁은 접촉면적 하중을 한 점의 벡터로 이상화.</li>
+                  <li><strong>외력 · 반력 · 내력:</strong> 외력(외부 하중) → 반력(지점 저항) → 내력(부재 내부 힘, 면적 A로 나누면 <strong>응력 σ</strong>).</li>
+                </ul>
+                <div class="callout tip"><strong>★ 필수 방향 용어:</strong> <strong>수직</strong>(면에 직각) ≠ <strong>연직</strong>(중력 방향) ≠ <strong>수평</strong>(중력에 직각). <strong>종방향</strong>(길이 L) vs <strong>횡방향</strong>(폭 b, 높이 h).</div>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="130" y="12" width="160" height="36" rx="8" fill="#1e3a8a"/>
+                  <text x="210" y="35" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">공학 역학 (Mechanics)</text>
+                  <line x1="210" y1="48" x2="210" y2="74" stroke="#475569" stroke-width="2"/>
+                  <line x1="80" y1="74" x2="340" y2="74" stroke="#475569" stroke-width="2"/>
+                  <line x1="80" y1="74" x2="80" y2="96" stroke="#2563eb" stroke-width="2.5"/>
+                  <line x1="210" y1="74" x2="210" y2="96" stroke="#64748b" stroke-width="2"/>
+                  <line x1="340" y1="74" x2="340" y2="96" stroke="#64748b" stroke-width="2"/>
+                  <rect x="15" y="96" width="130" height="38" rx="8" fill="#2563eb"/>
+                  <text x="80" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">강체 역학</text>
+                  <rect x="155" y="96" width="110" height="38" rx="8" fill="#64748b"/>
+                  <text x="210" y="120" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">변형체(재료)</text>
+                  <rect x="275" y="96" width="130" height="38" rx="8" fill="#64748b"/>
+                  <text x="340" y="120" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">유체 역학</text>
+                  <line x1="80" y1="134" x2="80" y2="164" stroke="#dc2626" stroke-width="2.5"/>
+                  <rect x="15" y="164" width="175" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+                  <text x="102" y="190" text-anchor="middle" fill="#b91c1c" font-size="15" font-weight="900">정역학 (Statics)</text>
+                  <text x="102" y="212" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="800">a = 0 · ΣF = 0 · ΣM = 0</text>
+                  <rect x="215" y="164" width="185" height="62" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+                  <text x="307" y="188" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="800">동역학 (Dynamics)</text>
+                  <text x="307" y="210" text-anchor="middle" fill="#475569" font-size="12">운동학 + 운동역학 (ΣF=ma)</text>
+                </svg>
+                <div class="svg-cap">그림 1.1 공학 역학의 체계와 정역학의 역할</div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 1/3 · SCALARS AND VECTORS</div>
+            <h2 class="s-title">스칼라 vs 벡터 & 평행사변형법 / 삼각형법</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>벡터의 3가지 분류 (Meriam &amp; Kraige 1/3)</h3>
+                <ul>
+                  <li><strong>자유 벡터 (Free Vector):</strong> 공간 어디로 평행이동해도 동일 (예: <strong>우력 모멘트 C</strong>).</li>
+                  <li><strong>미끄럼 벡터 (Sliding Vector):</strong> 작용선 위를 이동해도 강체 외력 효과 동일 (<strong>힘의 전달성 원리</strong>).</li>
+                  <li><strong>고정 벡터 (Fixed Vector):</strong> 작용점이 고정되어야 함 (변형체 내부 응력 해석).</li>
+                </ul>
+                <div class="formula-bar">
+                  <span class="f-eq">R = √(F₁² + F₂² + 2F₁F₂ cos θ)</span>
+                  <span class="f-tag">코사인 법칙</span>
+                </div>
+                <div class="callout warn"><strong>✕ 부호 주의:</strong> 꼬리-꼬리 사잇각 θ는 <b>+2F₁F₂cosθ</b>, 삼각형 내각 γ = 180°−θ는 <b>−2F₁F₂cosγ</b>!</div>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="m1B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+                    <marker id="m1R" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+                    <marker id="m1O" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#d97706"/></marker>
+                  </defs>
+                  <circle cx="55" cy="200" r="5" fill="#0f172a"/>
+                  <line x1="55" y1="200" x2="275" y2="200" stroke="#2563eb" stroke-width="3.5" marker-end="url(#m1B)"/>
+                  <text x="165" y="224" font-size="14" font-weight="900" fill="#2563eb">F₁</text>
+                  <line x1="55" y1="200" x2="135" y2="65" stroke="#dc2626" stroke-width="3.5" marker-end="url(#m1R)"/>
+                  <text x="72" y="122" font-size="14" font-weight="900" fill="#dc2626">F₂</text>
+                  <line x1="275" y1="200" x2="355" y2="65" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+                  <line x1="135" y1="65" x2="355" y2="65" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+                  <line x1="55" y1="200" x2="350" y2="68" stroke="#d97706" stroke-width="4" marker-end="url(#m1O)"/>
+                  <text x="225" y="116" font-size="15" font-weight="900" fill="#b45309">R = F₁ + F₂</text>
+                  <path d="M105,200 A50,50 0 0,0 82,157" fill="none" stroke="#059669" stroke-width="2.2"/>
+                  <text x="112" y="176" font-size="14" font-weight="900" fill="#059669">θ</text>
+                </svg>
+                <div class="svg-cap">그림 1.2 평행사변형법과 사인·코사인 법칙</div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 1/4 ~ 1/6 · NEWTON'S LAWS, UNITS & GRAVITATION</div>
+            <h2 class="s-title">뉴턴 3법칙, 만유인력과 SI / US 단위계</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>뉴턴 3대 법칙 + 만유인력</h3>
+                <ul>
+                  <li><strong>제1법칙 (관성):</strong> <span class="math">ΣF = 0 ⇔ a = 0</span> → 정역학 평형의 절대 근거.</li>
+                  <li><strong>제2법칙 (가속도):</strong> <span class="math">F = ma</span> → 힘의 단위 <span class="math">1 N = 1 kg·m/s²</span> 정의.</li>
+                  <li><strong>제3법칙 (작용-반작용):</strong> 크기 같고 방향 반대, 동일 작용선 → FBD 절단면의 생명!</li>
+                  <li><strong>만유인력 &amp; 무게:</strong> <span class="math">F = G m₁m₂/r²</span> → 지표면 무게 <span class="math">W = m·g</span> (<span class="math">g = 9.81 m/s²</span>).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>SI vs US 단위계 핵심 환산표</h3>
+                <table class="ppt-tbl">
+                  <thead><tr><th>물리량</th><th>SI 단위</th><th>US 관용단위 환산</th></tr></thead>
+                  <tbody>
+                    <tr><td>길이</td><td>m, mm</td><td>1 ft = 0.3048 m, 1 in = 25.4 mm</td></tr>
+                    <tr><td>힘</td><td>N, kN</td><td>1 lb = 4.448 N, 1 kip = 4.448 kN</td></tr>
+                    <tr><td>질량</td><td>kg, Mg(t)</td><td>1 slug = 14.59 kg</td></tr>
+                    <tr><td>응력/압력</td><td>Pa, MPa</td><td><strong>1 MPa = 1 N/mm²</strong>, 1 ksi = 6.895 MPa</td></tr>
+                    <tr><td>모멘트</td><td>N·m, kN·m</td><td><strong>1 kN·m = 10⁶ N·mm</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
+            <h2 class="s-title">평행사변형 합력 R 실시간 실험실</h2>
+            <p class="s-lead">두 힘 F₁, F₂와 사잇각 θ를 조절하면서 합력 R의 크기와 방향(α) 변화를 직관적으로 확인해 보세요.</p>
+            <div class="lab-panel">
+              <canvas id="labCh1" class="lab-canvas" width="580" height="290"></canvas>
+              <div class="lab-ctrl">
+                
+          <label>힘 F₁ (수평 우측) <span id="v1f1">60 kN</span></label>
+          <input type="range" id="s1f1" min="20" max="100" value="60" oninput="drawLab1()">
+          <label>힘 F₂ (경사 방향) <span id="v1f2">50 kN</span></label>
+          <input type="range" id="s1f2" min="20" max="100" value="50" oninput="drawLab1()">
+          <label>사잇각 θ <span id="v1th">60°</span></label>
+          <input type="range" id="s1th" min="15" max="165" value="60" oninput="drawLab1()">
+        
+                <div id="roCh1" class="lab-readout"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_1">
+            <div class="s-eyebrow">SAMPLE PROBLEM 1/1 · Meriam 5판 기본</div>
+            <h2 class="s-title">크레인 훅 두 슬링 와이어의 합력 R (코사인·사인 법칙)</h2>
+            <div class="prob-banner">크레인 훅에 F₁ = 60 kN(수평 위 +30°)과 F₂ = 80 kN(수평 아래 −45°)이 동시에 작용한다. 평행사변형법으로 합력 R의 크기와 수평 기준 각도 α를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>두 힘의 꼬리-꼬리 사잇각: <span class='math'>θ = 30° + 45° = 75°</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>제2코사인 법칙: <span class='math'>R = √(60² + 80² + 2·60·80·cos75°) = √12484.7 = 111.73 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>사인 법칙(R과 F₁ 사잇각 β): <span class='math'>sinβ / 80 = sin105° / 111.73</span> → <span class='math'>β = 43.76°</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>수평축 기준 방향: <span class='math'>α = 30° − 43.76° = −13.8°</span> (수평 아래 13.8°).</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: R = 111.7 kN, 수평 아래 13.8° (α = −13.8°)</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_2">
+            <div class="s-eyebrow">SAMPLE PROBLEM 1/2 · Meriam 5판 응용</div>
+            <h2 class="s-title">경사 비직각 축(u, v)으로의 힘 분해</h2>
+            <div class="prob-banner">수직 하향 100 kN 하중이 수직선 좌우로 각각 30°(u축)와 45°(v축) 기울어진 두 경사 지주에 의해 지지된다. u축과 v축 성분력 F_u, F_v를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>힘의 삼각형을 그리면 세 내각은 30°, 45°, 그리고 <span class='math'>180° − 30° − 45° = 105°</span>이다.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>사인 법칙 적용: <span class='math'>F_u / sin45° = F_v / sin30° = 100 / sin105°</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>sin105° = 0.9659</span> → <span class='math'>F_u = 100 × 0.7071 / 0.9659 = 73.2 kN</span>, <span class='math'>F_v = 100 × 0.5 / 0.9659 = 51.8 kN</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: F_u = 73.2 kN,  F_v = 51.8 kN</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_3">
+            <div class="s-eyebrow">SAMPLE PROBLEM 1/3 · 단위 환산 & 만유인력</div>
+            <h2 class="s-title">SI/US 복합 단위 환산 및 고도별 중력 변화</h2>
+            <div class="prob-banner">(a) 미국 도면의 보 모멘트 M = 50 kip·ft를 SI 단위 [kN·m]와 [N·mm]로 변환하라. (b) 지표면(R=6,371 km) 무게가 1,000 N인 드론 위성이 고도 h = 500 km일 때 받는 중력은?</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>(a) 1 kip = 4.448 kN, 1 ft = 0.3048 m → <span class='math'>M = 50 × 4.448 × 0.3048 = 67.79 kN·m = 6.779 × 10⁷ N·mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>(b) 만유인력은 거리 제곱에 반비례: <span class='math'>W_h = W₀ · (R / (R+h))² = 1000 × (6371 / 6871)² = 859.8 N</span> (약 86.0%).</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: (a) 67.8 kN·m (6.78×10⁷ N·mm),  (b) 860 N</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
+        <h2 class="s-title">Ch.01 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="quiz-grid">
+        <div class="q-card">
+          <div class="q-title">Q1. 강체 역학에서 작용선 위를 앞뒤로 옮겨도 외부 반력이 변하지 않는 벡터는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">자유 벡터</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">미끄럼 벡터</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">고정 벡터</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">스칼라</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: 힘의 전달성 원리: 외력은 미끄럼 벡터(Sliding Vector)입니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q2. 1 MPa(메가파스칼)와 정확히 같은 SI 조합 단위는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">1 N/m²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">1 kN/mm²</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">1 N/mm²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">1 kN/m²</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 1 MPa = 10⁶ N/m² = 10⁶ N / (10⁶ mm²) = 1 N/mm²!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q3. 질량 50 kg인 콘크리트 블록의 지구 표면 무게(W)는? (g=9.81)</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">50 N</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">490.5 N</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">5.1 N</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">4905 N</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: W = m·g = 50 × 9.81 = 490.5 N.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q4. '면에 직각인 방향'을 뜻하는 공학 용어는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">연직방향</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">수평방향</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">수직방향</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">종방향</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: 수직 = 면에 직각, 연직 = 중력 방향!</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
+        <h2 class="s-title">Ch.01 핵심 공식 &amp; 시험 포인트</h2>
+        <table class="ppt-tbl">
+          <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
+          <tbody><tr><td><strong>평행사변형 합력</strong></td><td class='math'>R = √(F₁² + F₂² + 2F₁F₂ cos θ)</td><td>θ는 꼬리-꼬리 사잇각</td></tr><tr><td><strong>사인 법칙</strong></td><td class='math'>F₁/sinα = F₂/sinβ = R/sinγ</td><td>삼각형 내각 합 = 180°</td></tr><tr><td><strong>무게와 질량</strong></td><td class='math'>W = m · g (g = 9.81 m/s²)</td><td>질량(kg)은 불변, 무게(N)는 중력</td></tr><tr><td><strong>황금 SI 단위</strong></td><td class='math'>1 MPa = 1 N/mm², 1 kN·m = 10⁶ N·mm</td><td>재료역학·구조역학 공용 표준</td></tr></tbody>
+        </table>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 질량(kg)을 힘(N) 자리에 그대로 대입하거나, 계산기 각도 모드를 RAD로 두고 삼각함수를 누르는 실수를 반드시 확인하세요!</div>
+      </div>
+    </section>
+    
+</main>
+
+<footer class="hud-bot">
+  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div id="navDots" class="nav-dots"></div>
+  <div class="nav-arrows">
+    <button class="hud-btn" onclick="prev()">◀ 이전</button>
+    <button class="hud-btn" onclick="next()">다음 ▶</button>
+  </div>
+</footer>
+
+<script>
+
+let cur = 0;
+let sfxOn = true;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+
+function playTone(freq, dur, type='sine') {
+  if (!sfxOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function buildDots() {
+  const wrap = document.getElementById('navDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === cur ? ' active' : '');
+    d.title = `Slide ${i+1}`;
+    d.onclick = () => go(i);
+    wrap.appendChild(d);
+  }
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= total) return;
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
+  playTone(520, 0.06, 'triangle');
+  if (window.onSlideEnter) window.onSlideEnter(cur);
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+
+function toggleTheme() {
+  const h = document.documentElement;
+  const nxt = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', nxt);
+  document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️ 라이트' : '🌙 다크';
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  document.getElementById('sfxBtn').textContent = sfxOn ? '🔊 효과음' : '🔇 음소거';
+}
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function revealNext(probId) {
+  const box = document.getElementById(probId);
+  const hidden = box.querySelector('.hidden-step');
+  if (hidden) {
+    hidden.classList.remove('hidden-step');
+    playTone(660, 0.08, 'sine');
+  }
+}
+function revealAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.hidden-step').forEach(el => el.classList.remove('hidden-step'));
+  playTone(780, 0.1, 'sine');
+}
+function hideAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.step-box, .ans-box').forEach(el => el.classList.add('hidden-step'));
+}
+
+function checkQ(btn, isOk, expId) {
+  const parent = btn.closest('.q-card');
+  parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (isOk) {
+    btn.classList.add('correct');
+    playTone(880, 0.12, 'sine');
+  } else {
+    btn.classList.add('wrong');
+    parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
+    playTone(220, 0.16, 'sawtooth');
+  }
+  document.getElementById(expId).classList.add('show');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(total - 1);
+});
+
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) { dx < 0 ? next() : prev(); }
+}, {passive:true});
+
+buildDots();
+go(0);
+
+
+        function drawLab1(){
+          const c = document.getElementById('labCh1'); if(!c) return;
+          const ctx = c.getContext('2d');
+          const f1 = +document.getElementById('s1f1').value;
+          const f2 = +document.getElementById('s1f2').value;
+          const th = +document.getElementById('s1th').value;
+          document.getElementById('v1f1').textContent = f1 + ' kN';
+          document.getElementById('v1f2').textContent = f2 + ' kN';
+          document.getElementById('v1th').textContent = th + '°';
+          const rad = th * Math.PI / 180;
+          const rx = f1 + f2 * Math.cos(rad);
+          const ry = f2 * Math.sin(rad);
+          const R = Math.hypot(rx, ry);
+          const alp = Math.atan2(ry, rx) * 180 / Math.PI;
+          ctx.clearRect(0,0,580,290);
+          const ox = 220, oy = 235, sc = 1.65;
+          function arr(x1,y1,x2,y2,col,w){
+            ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=w;
+            ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+            const a = Math.atan2(y2-y1,x2-x1);
+            ctx.beginPath(); ctx.moveTo(x2,y2);
+            ctx.lineTo(x2-11*Math.cos(a-0.38), y2-11*Math.sin(a-0.38));
+            ctx.lineTo(x2-11*Math.cos(a+0.38), y2-11*Math.sin(a+0.38)); ctx.closePath(); ctx.fill();
+          }
+          // Grid axis
+          ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(20,oy); ctx.lineTo(560,oy); ctx.stroke();
+          const x1 = ox + f1*sc, y1 = oy;
+          const x2 = ox + f2*Math.cos(rad)*sc, y2 = oy - f2*Math.sin(rad)*sc;
+          const xr = ox + rx*sc, yr = oy - ry*sc;
+          ctx.setLineDash([6,4]); ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.5;
+          ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(xr,yr); ctx.lineTo(x2,y2); ctx.stroke();
+          ctx.setLineDash([]);
+          arr(ox,oy,x1,y1,'#2563eb',3.5);
+          arr(ox,oy,x2,y2,'#dc2626',3.5);
+          arr(ox,oy,xr,yr,'#d97706',4.2);
+          ctx.fillStyle='#0f172a'; ctx.font='bold 14px sans-serif';
+          ctx.fillText('F₁='+f1, (ox+x1)/2-15, oy+20);
+          ctx.fillText('F₂='+f2, x2-15, y2-10);
+          ctx.fillStyle='#b45309'; ctx.fillText('R='+R.toFixed(1)+' kN', xr+8, yr);
+          document.getElementById('roCh1').innerHTML =
+            `합력 크기 R = <span style="color:var(--accent)">${R.toFixed(2)} kN</span><br/>`+
+            `합력 방향 α = <span style="color:var(--blue)">${alp.toFixed(1)}°</span><br/>`+
+            `수평성분 Rx = ${rx.toFixed(1)} kN · 수직성분 Ry = ${ry.toFixed(1)} kN`;
+        }
+        window.onSlideEnter = () => drawLab1();
+        setTimeout(drawLab1, 150);
+        
+</script>
+</body>
+</html>

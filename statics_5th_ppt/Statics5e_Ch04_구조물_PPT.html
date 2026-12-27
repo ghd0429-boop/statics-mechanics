@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.04 구조물 (트러스 · 라멘 · 기계) — 정역학 5판 인터랙티브 PPT</title>
+<style>
+:root {
+  --bg: #070B12;
+  --bg-elev: #0E1522;
+  --bg-card: rgba(15, 23, 38, 0.88);
+  --fg: #F8FAFC;
+  --fg-muted: #94A3B8;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #F97316;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --blue: #38BDF8;
+  --teal: #2DD4BF;
+  --red: #F87171;
+  --green: #4ADE80;
+  --amber: #FBBF24;
+  --shadow: 0 24px 64px rgba(0,0,0,0.55);
+  --font-sans: "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+html[data-theme="light"] {
+  --bg: #F6F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --fg: #0F172A;
+  --fg-muted: #475569;
+  --line: rgba(15, 23, 42, 0.13);
+  --line-strong: rgba(15, 23, 42, 0.28);
+  --accent: #EA580C;
+  --accent-soft: rgba(234, 88, 12, 0.11);
+  --blue: #1D4ED8;
+  --teal: #0F766E;
+  --red: #DC2626;
+  --green: #15803D;
+  --amber: #B45309;
+  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* HUD Top Bar */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7,11,18,0.88);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
+.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
+.hud-controls { display: flex; align-items: center; gap: 8px; }
+.hud-btn {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+}
+.hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+
+/* Progress Rail */
+.progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+
+/* Slide Deck */
+.deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 26px 46px 24px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+}
+.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+
+/* Typography */
+.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
+.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+
+/* Cover Slide */
+.cover-wrap {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
+  min-height: calc(100vh - 165px);
+}
+.cover-kicker {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+}
+.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
+  border: none; padding: 14px 28px; border-radius: 12px;
+  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
+}
+.cover-btn:hover { transform: translateY(-2px); }
+.cover-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
+  padding: 22px 24px; box-shadow: var(--shadow);
+}
+.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
+
+/* Content Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
+.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
+.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+
+.svg-stage {
+  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
+  padding: 14px; text-align: center;
+}
+.svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+
+.formula-bar {
+  background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
+  border: 2px solid var(--blue); border-radius: 12px;
+  padding: 13px 18px; margin: 14px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+
+.callout {
+  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+}
+.callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
+.callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
+.callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
+
+/* Tables */
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+
+/* Worked Problem Slide (Step-by-step Reveal) */
+.prob-banner {
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+}
+.step-box {
+  background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
+  transition: all .25s ease;
+}
+.step-box.hidden-step { display: none; }
+.step-num {
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
+  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+}
+.ans-box {
+  background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
+  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+}
+.ans-box.hidden-step { display: none; }
+.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.rev-btn {
+  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
+  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+
+/* Interactive Lab Box */
+.lab-panel {
+  background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
+  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+}
+.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-readout {
+  background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
+  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+}
+
+/* CBT Quiz Slide */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.q-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+}
+.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-opt {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
+}
+.q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
+.q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
+.q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
+.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp.show { display: block; }
+
+/* Bottom Nav Bar */
+.hud-bot {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; border-top: 1px solid var(--line);
+  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
+.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+.nav-arrows { display: flex; gap: 8px; }
+.math { font-family: var(--font-math); font-weight: 800; }
+
+@media (max-width: 900px) {
+  .slide { padding: 18px 18px 20px; }
+  .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="hud-top">
+  <div class="hud-brand">
+    <span class="hud-badge">Ch.04</span>
+    <span>구조물 (트러스 · 라멘 · 기계)</span>
+    <span style="opacity:.4">|</span>
+    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+  </div>
+  <div class="hud-controls">
+    <span id="hudCounter" class="hud-counter">01 / 09</span>
+    <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
+    <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
+    <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
+    <button class="hud-btn" onclick="toggleFS()">⛶ 전체화면</button>
+  </div>
+</header>
+<div class="progress-rail"><div id="progFill" class="progress-fill"></div></div>
+
+<main class="deck">
+  
+    <section class="slide active">
+      <div class="slide-inner cover-wrap">
+        <div>
+          <span class="cover-kicker">9~10주차 (Weeks 9–10) · Meriam &amp; Kraige 5th Ed.</span>
+          <h1 class="cover-h1">Ch.04.<br/>구조물 (트러스 · 라멘 · 기계)</h1>
+          <div class="cover-eng">Chapter 4. Structures: Trusses, Frames & Machines (4/1 ~ 4/6)</div>
+          <p class="s-lead">평면트러스 절점법(N1~Nk 인장가정·STO/RCL), 영부재 3초 판별, 단면법(Ritter), 3D 입체트러스 및 라멘·기계 핀 분리</p>
+          <button class="cover-btn" onclick="next()">강의 시작 →</button>
+        </div>
+        <div class="cover-card">
+          <h3>📑 교재 5판 목차 구성</h3>
+          <ul class="cover-list" style="margin-bottom:16px;"><li>4/2 Plane Trusses & Simple Trusses (정정 조건 m+3=2j)</li><li>4/3 Method of Joints (교수님 N1~Nk 인장가정·STO/RCL 필살기)</li><li>Special Conditions: Zero-Force Members (영부재 2규칙)</li><li>4/4 Method of Sections (단면법 / Ritter법)</li><li>4/5 Space Trusses (m+6=3j) & 4/6 Frames and Machines</li></ul>
+          <h3>🎯 핵심 학습 목표</h3>
+          <ul class="cover-list"><li>절점법에서 모든 부재를 N1~Nk 인장(+)으로 가정하고 STO/RCL로 무오류 계산한다.</li><li>영부재 2가지 조건을 계산 없이 눈으로 3초 만에 식별한다.</li><li>단면법(Ritter법)과 라멘·기계 핀 분리(작용-반작용)를 완벽히 구사한다.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 4/2 ~ 4/3 · PLANE TRUSSES & METHOD OF JOINTS</div>
+            <h2 class="s-title">트러스 절점법 실무 필살기 (N1~Nk · 100% 인장가정 · STO/RCL)</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>★ 절대 부호 안 헷갈리는 실무 4원칙</h3>
+                <ol>
+                  <li><strong>번호 통일:</strong> 모든 부재에 <b>N₁, N₂, N₃…</b> 번호를 매긴다.</li>
+                  <li><strong>100% 인장 가정:</strong> 절점 FBD에서 모든 미지 부재력은 무조건 <strong>절점에서 바깥으로 잡아당기는 방향(인장 +)</strong>!</li>
+                  <li><strong>부호 자동 판정:</strong> 계산 결과 <strong>(+) = 인장(T)</strong>, <strong>(−) = 압축(C)</strong>! 다음 절점에도 (−) 부호 그대로 대입!</li>
+                  <li><strong>계산기 메모리:</strong> 구한 N₁, N₂를 <code style="background:#334155;color:#fff;padding:2px 6px;border-radius:4px;">STO/RCL</code>에 저장해 누적 오차 0%!</li>
+                </ol>
+              </div>
+              <div class="card">
+                <h3>영부재(Zero-Force Member) 3초 판별</h3>
+                <ul>
+                  <li><strong>규칙 1 (2부재 절점):</strong> 외력(반력) 없는 절점에 일직선 아닌 2부재만 만나면 → <strong>둘 다 0</strong>!</li>
+                  <li><strong>규칙 2 (T자형 3부재):</strong> 외력 없는 절점에 2부재가 일직선 + 1부재가 비스듬히 만나면 → <strong>그 1부재가 0</strong>!</li>
+                </ul>
+                <div class="formula-bar">
+                  <span class="f-eq">평면: m + 3 = 2j &nbsp;|&nbsp; 입체: m + 6 = 3j</span>
+                  <span class="f-tag">정정 트러스 조건</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 4/4 ~ 4/6 · SECTIONS, SPACE TRUSSES & FRAMES/MACHINES</div>
+            <h2 class="s-title">단면법(Ritter법) · 입체트러스 · 라멘과 기계 핀 분리</h2>
+            
+            <div class="grid-2">
+              <div class="card">
+                <h3>단면법 (Method of Sections, 4/4)</h3>
+                <ul>
+                  <li>구하려는 부재를 포함해 <strong>최대 3개 부재</strong>만 가상 절단!</li>
+                  <li>나머지 2개 미지 부재의 교점(<strong>Ritter점</strong>)에서 <span class="math">ΣM = 0</span> → 원하는 부재력 1줄 완성!</li>
+                  <li>사재(경사재)는 상·하현재가 수평이므로 <span class="math">ΣF<sub>y</sub> = 0</span>으로 즉시 해결!</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>라멘(Frame) &amp; 기계(Machine) (4/6)</h3>
+                <ul>
+                  <li><strong>트러스 vs 라멘:</strong> 트러스는 모든 절점이 힌지(2력 부재), 라멘·기계는 <strong>다력 부재(3곳 이상 힘 작용)</strong> 포함!</li>
+                  <li><strong>핀 분리 원칙:</strong> 다력 부재는 축방향 힘이 아니므로 핀에서 분리해 <span class="math">C<sub>x</sub>, C<sub>y</sub></span>를 두 부재에 <strong>반대 방향(작용-반작용)</strong>으로 표시!</li>
+                </ul>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
+            <h2 class="s-title">킹포스트 트러스 절점법 부재력 실시간 실험실</h2>
+            <p class="s-lead">트러스 높이 H와 중앙 하중 P를 바꿀 때 상현재(압축 C)와 하현재(인장 T)의 부재력이 어떻게 변하는지 확인하세요.</p>
+            <div class="lab-panel">
+              <canvas id="labCh4" class="lab-canvas" width="580" height="290"></canvas>
+              <div class="lab-ctrl">
+                
+          <label>트러스 높이 H (경간 8 m 고정) <span id="v4h">3.0 m</span></label>
+          <input type="range" id="s4h" min="1.5" max="6.0" step="0.5" value="3" oninput="drawLab4()">
+          <label>중앙 하중 P <span id="v4p">60 kN</span></label>
+          <input type="range" id="s4p" min="20" max="120" step="10" value="60" oninput="drawLab4()">
+        
+                <div id="roCh4" class="lab-readout"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_1">
+            <div class="s-eyebrow">SAMPLE PROBLEM 4/1 · 절점법 대표</div>
+            <h2 class="s-title">프랫(Pratt) 교량 트러스 단면법(Ritter) 중앙 3부재 해석</h2>
+            <div class="prob-banner">총 경간 12 m(4패널×3 m), 높이 4 m인 프랫 트러스 하단 절점 B(3m), C(6m), D(9m)에 각 40 kN 하향 작용. 두 번째 패널 상현재 FG, 사재 FC, 하현재 BC 부재력을 단면법으로 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>대칭 반력: <span class='math'>A_y = E_y = 120/2 = 60 kN (↑)</span>. 절단선 좌측 FBD(A_y=60↑, B=40↓), 3부재 모두 인장(+) 가정.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>① 상현재 FG (Ritter점 C, x=6m): <span class='math'>ΣM_C = 0 → −60(6) + 40(3) − N_FG(4) = 0</span> → <span class='math'>N_FG = −60.0 kN (압축 C)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>② 사재 FC (3:4:5, 수직력 평형): <span class='math'>ΣF_y = 0 → 60 − 40 − (4/5)N_FC = 0</span> → <span class='math'>N_FC = +25.0 kN (인장 T)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>③ 하현재 BC (Ritter점 F, x=3m): <span class='math'>ΣM_F = 0 → −60(3) + N_BC(4) = 0</span> → <span class='math'>N_BC = +45.0 kN (인장 T)</span>. (검산 ΣFx: −60+15+45=0 OK!)</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: N_FG = 60 kN (C),  N_FC = 25 kN (T),  N_BC = 45 kN (T)</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_2">
+            <div class="s-eyebrow">SAMPLE PROBLEM 4/2 · Meriam 5판 라멘 핀 분리</div>
+            <h2 class="s-title">3힌지 아치 라멘의 지점 반력과 내부 핀 반력</h2>
+            <div class="prob-banner">A(0,0)와 B(8,0)가 힌지이고 상단 중앙 C(4,3)에서 핀 연결된 3힌지 라멘의 좌측 부재 AC 중앙(x=2m)에 P = 80 kN이 하향 작용한다. 모든 지점 반력을 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>전체 FBD: <span class='math'>ΣM_A = 0 → 8B_y − 80(2) = 0</span> → <span class='math'>B_y = 20 kN</span>, <span class='math'>A_y = 60 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>핀 C 분리 — 우측 부재 BC만 보기: <span class='math'>ΣM_C = 0 → B_y(4) − B_x(3) = 0</span> → <span class='math'>B_x = 80/3 = 26.7 kN (←)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>전체 수평력 평형: <span class='math'>A_x = 26.7 kN (→)</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: A_x = 26.7 kN(→), A_y = 60 kN(↑), B_x = 26.7 kN(←), B_y = 20 kN(↑)</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_3">
+            <div class="s-eyebrow">SAMPLE PROBLEM 4/3 · Meriam 5판 기계 응용</div>
+            <h2 class="s-title">볼트 커터(펜치)의 절단력 증폭비와 중앙 핀 하중</h2>
+            <div class="prob-banner">펜치 손잡이(핀 O에서 150 mm)를 50 N으로 쥘 때, 핀 반대편 25 mm 지점의 철사가 받는 절단력 F와 중앙 핀 반력 R_O를 구하라.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
+            </div>
+            <div>
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>위쪽 레버 분리, 핀 O 기준 모멘트 평형: <span class='math'>F(25) − 50(150) = 0</span> → <span class='math'>F = 300 N</span> (6배 증폭!).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>위쪽 레버 수직력 평형: <span class='math'>R_O = F + P = 300 + 50 = 350 N</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 절단력 F = 300 N (6배 증폭),  핀 반력 R_O = 350 N</div>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+        
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
+        <h2 class="s-title">Ch.04 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="quiz-grid">
+        <div class="q-card">
+          <div class="q-title">Q1. 절점 수 j=7, 부재 수 m=11, 반력 3개인 평면 트러스는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">정정 트러스</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">1차 부정정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">불안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">입체 트러스</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: m + 3 = 14, 2j = 14 → 정정 트러스!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q2. 절점법에서 인장(+) 가정 후 N₃ = −45 kN이 나왔다. 의미는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">인장 45 kN</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">압축 45 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">영부재</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">전단력 45 kN</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 100% 인장 가정 시 음수(−)는 무조건 압축(C)입니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q3. 단면법(Ritter법)에서 한 번에 자를 수 있는 최대 미지 부재 수는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">2개</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">3개</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">4개</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">제한 없음</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: 2D 평형 방정식이 3개뿐이므로 최대 3개 부재까지 절단합니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title">Q4. 라멘(Frame)과 트러스(Truss)의 가장 큰 구조적 차이는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">지점 종류</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">다력 부재 포함 여부</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">재료 종류</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">자중 유무</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: 트러스는 2력 부재만, 라멘은 3곳 이상 힘이 작용하는 다력 부재를 포함합니다.</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
+        <h2 class="s-title">Ch.04 핵심 공식 &amp; 시험 포인트</h2>
+        <table class="ppt-tbl">
+          <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
+          <tbody><tr><td><strong>트러스 정정식</strong></td><td class='math'>평면 m+3 = 2j,  입체 m+6 = 3j</td><td>부재 수 m, 절점 수 j</td></tr><tr><td><strong>절점법 필살기</strong></td><td class='math'>N₁~N_k 100% 인장(+) 가정 + STO/RCL</td><td>양수(+) 인장 T, 음수(−) 압축 C</td></tr><tr><td><strong>단면법 (Ritter)</strong></td><td class='math'>≤3부재 절단 → 나머지 2부재 교점 ΣM=0</td><td>특정 부재 고속 해석</td></tr><tr><td><strong>라멘·기계 분리</strong></td><td class='math'>핀 분리 시 작용-반작용 정반대 표시</td><td>다력 부재는 축방향 힘이 아님 주의</td></tr></tbody>
+        </table>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 라멘 부재에 중간 하중이 작용하는데도 트러스처럼 부재 방향 1개 힘으로 가정하면 100% 오답입니다!</div>
+      </div>
+    </section>
+    
+</main>
+
+<footer class="hud-bot">
+  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div id="navDots" class="nav-dots"></div>
+  <div class="nav-arrows">
+    <button class="hud-btn" onclick="prev()">◀ 이전</button>
+    <button class="hud-btn" onclick="next()">다음 ▶</button>
+  </div>
+</footer>
+
+<script>
+
+let cur = 0;
+let sfxOn = true;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+
+function playTone(freq, dur, type='sine') {
+  if (!sfxOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function buildDots() {
+  const wrap = document.getElementById('navDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === cur ? ' active' : '');
+    d.title = `Slide ${i+1}`;
+    d.onclick = () => go(i);
+    wrap.appendChild(d);
+  }
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= total) return;
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
+  playTone(520, 0.06, 'triangle');
+  if (window.onSlideEnter) window.onSlideEnter(cur);
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+
+function toggleTheme() {
+  const h = document.documentElement;
+  const nxt = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', nxt);
+  document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️ 라이트' : '🌙 다크';
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  document.getElementById('sfxBtn').textContent = sfxOn ? '🔊 효과음' : '🔇 음소거';
+}
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function revealNext(probId) {
+  const box = document.getElementById(probId);
+  const hidden = box.querySelector('.hidden-step');
+  if (hidden) {
+    hidden.classList.remove('hidden-step');
+    playTone(660, 0.08, 'sine');
+  }
+}
+function revealAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.hidden-step').forEach(el => el.classList.remove('hidden-step'));
+  playTone(780, 0.1, 'sine');
+}
+function hideAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.step-box, .ans-box').forEach(el => el.classList.add('hidden-step'));
+}
+
+function checkQ(btn, isOk, expId) {
+  const parent = btn.closest('.q-card');
+  parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (isOk) {
+    btn.classList.add('correct');
+    playTone(880, 0.12, 'sine');
+  } else {
+    btn.classList.add('wrong');
+    parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
+    playTone(220, 0.16, 'sawtooth');
+  }
+  document.getElementById(expId).classList.add('show');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(total - 1);
+});
+
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) { dx < 0 ? next() : prev(); }
+}, {passive:true});
+
+buildDots();
+go(0);
+
+
+        function drawLab4(){
+          const c = document.getElementById('labCh4'); if(!c) return;
+          const ctx = c.getContext('2d');
+          const H = +document.getElementById('s4h').value;
+          const P = +document.getElementById('s4p').value;
+          document.getElementById('v4h').textContent = H.toFixed(1) + ' m';
+          document.getElementById('v4p').textContent = P + ' kN';
+          const halfL = 4.0, diag = Math.hypot(halfL, H);
+          const Ay = P / 2;
+          const N1 = -Ay * (diag / H);
+          const N2 = -N1 * (halfL / diag);
+          const N3 = P;
+          ctx.clearRect(0,0,580,290);
+          const ax=90, ay=220, cx=490, cy=220, bx=290, by=220;
+          const dy = 220 - H*28;
+          // Draw members (Red=Compression, Blue=Tension)
+          ctx.lineWidth=6; ctx.strokeStyle='#dc2626';
+          ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,dy); ctx.lineTo(cx,cy); ctx.stroke();
+          ctx.strokeStyle='#2563eb';
+          ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(cx,cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx,dy); ctx.stroke();
+          // Pins
+          [[ax,ay],[bx,by],[cx,cy],[bx,dy]].forEach(pt=>{
+            ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(pt[0],pt[1],6,0,7); ctx.fill();
+          });
+          // Load P
+          ctx.strokeStyle='#dc2626'; ctx.fillStyle='#dc2626'; ctx.lineWidth=4;
+          ctx.beginPath(); ctx.moveTo(bx,by+6); ctx.lineTo(bx,by+52); ctx.stroke();
+          ctx.font='bold 14px sans-serif';
+          ctx.fillText('P='+P+' kN', bx+10, by+48);
+          ctx.fillText('N₁='+N1.toFixed(1)+'kN (C)', 110, (ay+dy)/2 - 10);
+          ctx.fillStyle='#2563eb';
+          ctx.fillText('N₂=+'+N2.toFixed(1)+'kN (T)', 135, by+22);
+          ctx.fillText('N₃=+'+N3.toFixed(0)+'kN (T)', bx+10, (by+dy)/2);
+          document.getElementById('roCh4').innerHTML =
+            `경사 상현재 N₁ = <span style="color:var(--red)">${N1.toFixed(1)} kN (압축 C)</span><br/>`+
+            `수평 하현재 N₂ = <span style="color:var(--blue)">+${N2.toFixed(1)} kN (인장 T)</span><br/>`+
+            `중앙 수직재 N₃ = <span style="color:var(--green)">+${N3.toFixed(1)} kN (인장 T)</span><br/>`+
+            `※ 트러스 높이 H가 낮을수록 축력이 급증합니다!`;
+        }
+        window.onSlideEnter = () => drawLab4();
+        setTimeout(drawLab4, 150);
+        
+</script>
+</body>
+</html>
