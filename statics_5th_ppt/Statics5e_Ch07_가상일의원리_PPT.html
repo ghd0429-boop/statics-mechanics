@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ch.07 가상일의 원리 (Virtual Work) — 정역학 5판 인터랙티브 PPT</title>
+<title>Ch.07 가상일의 원리 (Virtual Work) — 정역학 통합 인터랙티브 PPT</title>
 <style>
 :root {
   --bg: #070B12;
   --bg-elev: #0E1522;
-  --bg-card: rgba(15, 23, 38, 0.88);
+  --bg-card: rgba(15, 23, 38, 0.90);
   --fg: #F8FAFC;
   --fg-muted: #94A3B8;
   --line: rgba(255, 255, 255, 0.14);
@@ -25,28 +25,28 @@
   --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
 }
 html[data-theme="light"] {
-  --bg: #F6F8FB;
+  --bg: #F4F7FA;
   --bg-elev: #FFFFFF;
-  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card: rgba(255, 255, 255, 0.97);
   --fg: #0F172A;
   --fg-muted: #475569;
   --line: rgba(15, 23, 42, 0.13);
-  --line-strong: rgba(15, 23, 42, 0.28);
+  --line-strong: rgba(15, 23, 42, 0.26);
   --accent: #EA580C;
-  --accent-soft: rgba(234, 88, 12, 0.11);
+  --accent-soft: rgba(234, 88, 12, 0.10);
   --blue: #1D4ED8;
   --teal: #0F766E;
   --red: #DC2626;
   --green: #15803D;
   --amber: #B45309;
-  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+  --shadow: 0 18px 44px rgba(15,23,42,0.10);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: var(--bg); color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16.5px;
   -webkit-font-smoothing: antialiased;
   transition: background .3s ease, color .3s ease;
 }
@@ -55,192 +55,232 @@ html, body {
 .hud-top {
   position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 22px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(7,11,18,0.88);
+  background: rgba(7,11,18,0.90);
   backdrop-filter: blur(12px);
 }
-html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
-.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
-.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
-.hud-controls { display: flex; align-items: center; gap: 8px; }
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.94); }
+.hud-brand { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; min-width: 0; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+.hud-sub { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.hud-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .hud-btn {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+  padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none; white-space: nowrap;
 }
 .hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+.hud-btn.accent-outline { border-color: var(--teal); color: var(--teal); }
+.hud-btn.accent-outline:hover { background: var(--teal); color: #071318; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 2px; }
 
 /* Progress Rail */
 .progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--teal), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
 
 /* Slide Deck */
 .deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
 .slide {
   position: absolute; inset: 0;
-  padding: 26px 46px 24px;
+  padding: 20px 38px 24px;
   display: flex; flex-direction: column;
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(14px);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s linear .38s;
   overflow-y: auto;
 }
 .slide.active {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateY(0);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s;
 }
-.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+.slide-inner { max-width: 1260px; width: 100%; margin: 0 auto; }
 
 /* Typography */
-.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
-.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+.s-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+.s-title { font-size: clamp(23px, 2.7vw, 34px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+.s-lead { font-size: 16.5px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
 
 /* Cover Slide */
 .cover-wrap {
-  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
-  min-height: calc(100vh - 165px);
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
+  min-height: calc(100vh - 155px);
 }
 .cover-kicker {
   display: inline-block; background: var(--accent-soft); color: var(--accent);
   border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
-  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+  font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
 }
-.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
-.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-h1 { font-size: clamp(32px, 4.1vw, 50px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; word-break: keep-all; }
+.cover-eng { font-size: 17px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+.cover-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-pill {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 5px 13px; font-size: 12.5px; font-weight: 800; color: var(--teal);
+}
 .cover-btn {
   display: inline-flex; align-items: center; gap: 10px;
   background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
-  border: none; padding: 14px 28px; border-radius: 12px;
-  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  border: none; padding: 13px 28px; border-radius: 12px;
+  font-size: 17.5px; font-weight: 900; cursor: pointer; font-family: inherit;
   box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
 }
 .cover-btn:hover { transform: translateY(-2px); }
 .cover-card {
   background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
-  padding: 22px 24px; box-shadow: var(--shadow);
+  padding: 18px 20px; box-shadow: var(--shadow);
 }
-.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
-.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-hero-svg {
+  background: #EEF6F5; border-radius: 12px; padding: 6px; margin-bottom: 14px;
+  border: 1px solid rgba(13,148,136,0.35);
+}
+.cover-hero-svg svg { width: 100%; height: auto; display: block; max-height: 220px; }
+.cover-card h3 { font-size: 14.5px; color: var(--blue); margin: 8px 0 6px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.8px; color: var(--fg); line-height: 1.45; }
 .cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
 
 /* Content Layouts */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 20px; align-items: start; }
 .card {
   background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  padding: 16px 19px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
 }
-.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
-.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
-.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+.card h3 { font-size: 17px; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.card p, .card li { font-size: 15px; line-height: 1.6; color: var(--fg); }
+.card ul, .card ol { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; }
 
 .svg-stage {
-  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
-  padding: 14px; text-align: center;
+  background: #EEF6F5; border: 2px solid #b8d3cf; border-radius: 16px;
+  padding: 10px 12px 8px; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,0.18);
 }
 .svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+.svg-cap { font-size: 12.8px; color: #0f2942; font-weight: 800; margin-top: 6px; }
 
 .formula-bar {
   background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
   border: 2px solid var(--blue); border-radius: 12px;
-  padding: 13px 18px; margin: 14px 0;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 16px; margin: 12px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
-.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
-.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.f-eq { font-family: var(--font-math); font-size: 18.5px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
 .callout {
-  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+  border-radius: 11px; padding: 11px 14px; margin-top: 10px; font-size: 14.2px; line-height: 1.55;
 }
 .callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
 .callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
 .callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
 
 /* Tables */
-table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
-table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
-table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 8px 10px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 7px 10px; border: 1px solid var(--line); line-height: 1.45; }
 
 /* Worked Problem Slide (Step-by-step Reveal) */
 .prob-banner {
-  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
-  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 13px;
+  padding: 12px 16px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.55; font-weight: 600;
+}
+.prob-hint {
+  font-size: 13.5px; color: var(--teal); font-weight: 700; margin-bottom: 8px;
 }
 .step-box {
   background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
-  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
-  transition: all .25s ease;
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14.8px; line-height: 1.55;
 }
 .step-box.hidden-step { display: none; }
 .step-num {
-  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
-  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 900;
+  padding: 2px 8px; border-radius: 5px; margin-right: 7px;
 }
 .ans-box {
   background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
-  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+  border-radius: 11px; padding: 11px 16px; font-size: 15.5px; font-weight: 900; margin-top: 8px;
 }
 .ans-box.hidden-step { display: none; }
-.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.reveal-bar { display: flex; gap: 8px; margin: 6px 0 12px; flex-wrap: wrap; }
 .rev-btn {
-  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
-  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit;
 }
 .rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+.prob-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(45,212,191,0.18); color: var(--teal); margin-left: 8px; vertical-align: middle;
+}
 
 /* Interactive Lab Box */
 .lab-panel {
   background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
-  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+  padding: 16px 20px; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 20px; align-items: center;
 }
-.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
-.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
-.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-canvas { width: 100%; height: 300px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 13px; cursor: pointer; }
 .lab-readout {
   background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
-  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+  padding: 11px 13px; font-size: 14.5px; font-weight: 800; line-height: 1.6;
 }
 
-/* CBT Quiz Slide */
-.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* CBT Quiz Slide (6 items compact 2-col) */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .q-card {
-  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
-  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 13px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 7px;
 }
-.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
-.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-title { font-size: 14px; font-weight: 800; line-height: 1.45; }
+.q-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .q-opt {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  padding: 6px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
   cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
 }
 .q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
 .q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
 .q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
-.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp { font-size: 12.6px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
 .q-exp.show { display: block; }
+
+/* Formula & Units Modal (Appendix C·D) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgba(2,6,14,0.78);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-elev); border: 1.5px solid var(--teal); border-radius: 18px;
+  max-width: 920px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 22px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { font-size: 20px; font-weight: 900; color: var(--teal); }
+.modal-close {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 /* Bottom Nav Bar */
 .hud-bot {
   position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 22px; border-top: 1px solid var(--line);
-  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+  background: rgba(7,11,18,0.90); backdrop-filter: blur(10px);
 }
-html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
-.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
-.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.94); }
+.nav-dots { display: flex; gap: 5px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 22px; border-radius: 999px; background: var(--accent); }
 .nav-arrows { display: flex; gap: 8px; }
 .math { font-family: var(--font-math); font-weight: 800; }
 
-@media (max-width: 900px) {
-  .slide { padding: 18px 18px 20px; }
+@media (max-width: 960px) {
+  .slide { padding: 14px 16px 20px; }
+  .hud-sub { display: none; }
   .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -250,11 +290,11 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
   <div class="hud-brand">
     <span class="hud-badge">Ch.07</span>
     <span>가상일의 원리 (Virtual Work)</span>
-    <span style="opacity:.4">|</span>
-    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+    <span class="hud-sub">| Meriam 5·9판 + Beer 12판 통합</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 10</span>
+    <span id="hudCounter" class="hud-counter">01 / 12</span>
+    <button class="hud-btn accent-outline" onclick="toggleFormulaModal()">📐 공식·단위표(C·D)</button>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -268,17 +308,38 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide active">
       <div class="slide-inner cover-wrap">
         <div>
-          <span class="cover-kicker">15주차 (Week 15 · 에너지법 직결) · Meriam &amp; Kraige 5th Ed.</span>
+          <span class="cover-kicker">15주차 (Week 15 · 에너지법 직결) · Meriam 5·9판 + Beer 12판 통합</span>
           <h1 class="cover-h1">Ch.07.<br/>가상일의 원리 (Virtual Work)</h1>
-          <div class="cover-eng">Chapter 7. Virtual Work & Potential Energy (7/1 ~ 7/4)</div>
-          <p class="s-lead">힘과 우력의 일, 가상일의 원리(δU=0), 자유도와 기계 효율, 포텐셜 에너지(V)와 평형 안정성 판별</p>
+          <div class="cover-eng">Chapter 7. Virtual Work & Potential Energy (Meriam 7/1~7/4 · Beer Ch.10)</div>
+          <p class="s-lead">지레·도르래·슬라이더·가위 리프트·크랭크의 구속조건 가상변위와 포텐셜 에너지 안정성 판별</p>
+          <div class="cover-stats">
+            <span class="stat-pill">📐 벡터 삽도 9장</span>
+            <span class="stat-pill">📝 상세 예제 5선</span>
+            <span class="stat-pill">✅ CBT 퀴즈 6문항</span>
+            <span class="stat-pill">🎮 실시간 실험실</span>
+          </div>
           <button class="cover-btn" onclick="next()">강의 시작 →</button>
         </div>
         <div class="cover-card">
-          <h3>📑 교재 5판 목차 구성</h3>
-          <ul class="cover-list" style="margin-bottom:16px;"><li>7/2 Work of a Force & Couple (일과 가상일)</li><li>7/3 Principle of Virtual Work (δU = 0 · 이상적 구속력 소거)</li><li>Degrees of Freedom & Mechanical Efficiency (기계 효율 e)</li><li>7/4 Potential Energy (V = V_e + V_g) & Stability of Equilibrium</li></ul>
+          <div class="cover-hero-svg"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="42" y="168" width="168" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="42" y1="168" x2="210" y2="168" stroke="#0f2942" stroke-width="2"/><line x1="68.0" y1="168.0" x2="186.0" y2="82.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><line x1="186.0" y1="168.0" x2="68.0" y2="82.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><rect x="56" y="68" width="142" height="14" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><line x1="127.0" y1="24.0" x2="127.0" y2="64.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="142.0" y="42.0" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">W</text><line x1="222.0" y1="168.0" x2="190.0" y2="168.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahB)"/><text x="206.0" y="154.0" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">P</text><line x1="246.0" y1="18.0" x2="246.0" y2="194.0" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/><path d="M266,58 Q304,158 342,58" fill="none" stroke="#059669" stroke-width="2.6"/><circle cx="304.0" cy="106.0" r="7" fill="#059669"/><text x="304.0" y="146.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">안정(V''>0)</text><path d="M358,136 Q392,36 426,136" fill="none" stroke="#dc2626" stroke-width="2.6"/><circle cx="392.0" cy="86.0" r="7" fill="#dc2626"/><text x="392.0" y="162.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">불안정(V''<0)</text><text x="344.0" y="190.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">δU = 0 · dV/dθ = 0</text></svg></div>
+          <h3>📑 단원 목차</h3>
+          <ul class="cover-list"><li>7/2~7/3 가상일의 원리 (δU=0) & 내부 구속력 자동 소거</li><li>기구 구속조건 (이동 도르래 · 가위 리프트 · 크랭크-슬라이더)</li><li>7/4 포텐셜 에너지 (V = V_e + V_g) & 평형 안정성 판별</li><li>실시간 가위형 유압 리프트 추력 실험실</li><li>상세 예제 5선 (7-E, 7/1, 7-3, Beer 7/4, 심화 7-4) + CBT 6문항</li></ul>
           <h3>🎯 핵심 학습 목표</h3>
-          <ul class="cover-list"><li>가상일의 원리(δU = 0)로 다절점 기구·가위 리프트를 핀 분리 없이 1줄로 푼다.</li><li>일을 하지 않는 이상적 구속력(내부 핀·고정 지점·롤러)이 소거되는 이유를 안다.</li><li>포텐셜 에너지의 1·2차 미분으로 평형 위치와 좌굴·안정성을 판별한다.</li></ul>
+          <ul class="cover-list"><li>내부 핀 분리 없이 가상일의 원리(δU = 0) 단 1줄로 기구 평형 하중을 구한다.</li><li>구속방정식(x² + y² = L², x_C = 2L cosθ 등)을 미분해 가상변위를 연결한다.</li><li>포텐셜 에너지의 1·2차 미분으로 평형 위치와 비틀림 스프링 안정성을 판별한다.</li></ul>
         </div>
       </div>
     </section>
@@ -286,28 +347,69 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         <section class="slide">
           <div class="slide-inner">
             <div class="s-eyebrow">§ 7/2 ~ 7/3 · PRINCIPLE OF VIRTUAL WORK</div>
-            <h2 class="s-title">가상일의 원리 (δU = 0) — 내부 핀 분해 없는 1줄 마법</h2>
+            <h2 class="s-title">가상일의 원리 (δU = 0) — 구속력 자동 소거의 마법</h2>
             
-            <div class="formula-bar">
-              <span class="f-eq">δU = Σ(<b>F</b> · δ<b>r</b>) + Σ(M · δθ) = 0</span>
-              <span class="f-tag">능동력(외력·자중·스프링)만 계산!</span>
+            <div class="grid-2-wide">
+              <div class="card">
+                <h3>왜 핀 분해가 필요 없을까?</h3>
+                <ul>
+                  <li><strong>내부 핀 반력:</strong> 작용(+F) + 반작용(−F)이 같은 δr을 이동 → 합 = 0!</li>
+                  <li><strong>고정 힌지:</strong> δr = 0 → 일 = 0!</li>
+                  <li><strong>롤러·매끄러운 면:</strong> 이동 방향에 90° 수직(cos90°=0) → 일 = 0!</li>
+                </ul>
+                <div class="callout ok"><strong>3학년 구조역학 직결:</strong> 정역학 δU=0을 변형체로 확장하면 <strong>단위하중법 · 카스틸리아노 제2정리 · 뮐러-브레슬러 영향선</strong>!</div>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><text x="220.0" y="26.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">가상일의 원리: 내부 구속력은 자동 소거!</text><rect x="30" y="54" width="180" height="122" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="120.0" y="80.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">✅ 일하는 능동력만 계산</text><text x="120.0" y="108.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2942">• 외력 P · δx</text><text x="120.0" y="132.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2942">• 부재 자중 W · δy</text><text x="120.0" y="156.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2942">• 모멘트 M · δθ · 스프링력</text><rect x="230" y="54" width="180" height="122" rx="12" fill="#fff" stroke="#059669" stroke-width="2"/><text x="320.0" y="80.0" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">🚫 자동 소거 (일 = 0)</text><text x="320.0" y="108.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">• 내부 핀 반력 (+F−F=0)</text><text x="320.0" y="132.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">• 고정 힌지 반력 (δr=0)</text><text x="320.0" y="156.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">• 매끄러운 수직항력 (90°)</text><rect x="86.0" y="195.0" width="268.0" height="26" rx="6" fill="#0f2942"/><text x="220.0" y="212.0" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">δU = Σ(F · δr) + Σ(M · δθ) = 0</text></svg><div class="svg-cap">그림 7.1 일하는 능동력 vs 자동 소거되는 구속력</div></div>
             </div>
-            <div class="grid-2">
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ 7/3 · KINEMATIC CONSTRAINTS</div>
+            <h2 class="s-title">대표 기구의 구속조건과 가상변위 미분</h2>
+            
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>왜 내부 핀 반력이 모두 사라질까?</h3>
-                <ul>
-                  <li><strong>내부 핀:</strong> 작용(+F)과 반작용(−F)이 같은 변위 δr을 움직여 합이 0!</li>
-                  <li><strong>고정 힌지:</strong> 변위 δr = 0이므로 일 = 0!</li>
-                  <li><strong>롤러 반력:</strong> 이동 방향과 90° 수직(cos90°=0)이므로 일 = 0!</li>
-                </ul>
+                <h3>실전 4단계 알고리즘</h3>
+                <ol>
+                  <li>움직이지 않는 <strong>고정 원점</strong>을 잡는다.</li>
+                  <li>능동력 작용점 좌표 x(θ), y(θ)를 자유도 θ로 쓴다.</li>
+                  <li>미분해 가상변위 <span class="math">δx, δy</span>를 구한다.</li>
+                  <li><span class="math">δU = 0</span> 식에서 공통인수 δθ를 약분!</li>
+                </ol>
+                <div class="callout tip"><strong>기계 효율 (7/3):</strong> 마찰이 있을 때 <span class="math">e = P_이상 / P_실제</span>.</div>
               </div>
-              <div class="card">
-                <h3>기계 효율 &amp; 3학년 구조역학 연계</h3>
-                <ul>
-                  <li><strong>기계 효율 (7/3):</strong> 마찰이 있을 때 <span class="math">e = (실제 출력 일) / (입력 일) = P<sub>이상</sub> / P<sub>실제</sub></span>.</li>
-                  <li><strong>3학년 에너지법 브리지:</strong> 정역학 가상일의 원리를 변형체로 확장하면 <strong>단위하중법 · 카스틸리아노 제2정리 · 뮐러-브레슬러 영향선</strong>!</li>
-                </ul>
-              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><text x="96.0" y="22.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f2942">이동 도르래 (줄 길이 일정)</text><rect x="46" y="34" width="102" height="8" fill="url(#hatch)" opacity="0.85"/><line x1="46" y1="34" x2="148" y2="34" stroke="#0f2942" stroke-width="2"/><circle cx="96.0" cy="132.0" r="18" fill="#dbeafe" stroke="#0f2942" stroke-width="2.2"/><line x1="78.0" y1="42.0" x2="78.0" y2="132.0" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="114.0" y1="42.0" x2="114.0" y2="132.0" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="114.0" y1="62.0" x2="114.0" y2="38.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="132.0" y="54.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">P</text><line x1="96.0" y1="150.0" x2="96.0" y2="198.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="96.0" y="214.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">640 N</text><line x1="182.0" y1="18.0" x2="182.0" y2="222.0" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/><text x="312.0" y="22.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f2942">크랭크-슬라이더 가상변위</text><polygon points="216,156 204,176 228,176" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><rect x="200" y="176" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="200" y1="176" x2="232" y2="176" stroke="#0f2942" stroke-width="2"/><circle cx="216.0" cy="156.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="204.0" y="146.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">A</text><line x1="216.0" y1="156.0" x2="294.0" y2="76.0" stroke="#0f2942" stroke-width="5" stroke-linecap="round"/><line x1="294.0" y1="76.0" x2="372.0" y2="156.0" stroke="#0f2942" stroke-width="5" stroke-linecap="round"/><rect x="358" y="142" width="38" height="28" rx="4" fill="#cbd5e1" stroke="#0f2942" stroke-width="2"/><line x1="418.0" y1="156.0" x2="398.0" y2="156.0" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahR)"/><text x="418.0" y="142.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">P</text><text x="294.0" y="200.0" text-anchor="middle" font-size="11" font-weight="900" fill="#0d9488">x_C = 2L cosθ → δx_C = −2L sinθ δθ</text></svg><div class="svg-cap">그림 7.2 이동 도르래 & 크랭크-슬라이더 가상변위 기하학</div></div>
             </div>
             
           </div>
@@ -316,21 +418,38 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         <section class="slide">
           <div class="slide-inner">
             <div class="s-eyebrow">§ 7/4 · POTENTIAL ENERGY & STABILITY</div>
-            <h2 class="s-title">포텐셜 에너지(V)와 평형 안정성 판별</h2>
+            <h2 class="s-title">포텐셜 에너지(V)와 3종 평형 안정성 판별</h2>
             
-            <div class="formula-bar">
-              <span class="f-eq">V = V<sub>g</sub> + V<sub>e</sub> = W·y + ½ k x² &nbsp;|&nbsp; 평형: dV/dq = 0</span>
-              <span class="f-tag">에너지 최소 = 안정!</span>
-            </div>
-            <div class="card">
-              <table class="ppt-tbl">
-                <thead><tr><th>평형 상태</th><th>2차 미분 조건</th><th>물리적 비유 (공의 위치)</th><th>구조 공학 의미</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>안정 평형 (Stable)</strong></td><td class="math">d²V/dq² &gt; 0</td><td>오목한 그릇 바닥 (V 최소)</td><td>안전한 구조물 (P &lt; P<sub>cr</sub>)</td></tr>
-                  <tr><td><strong>불안정 평형 (Unstable)</strong></td><td class="math">d²V/dq² &lt; 0</td><td>볼록한 언덕 꼭대기 (V 최대)</td><td>기둥 좌굴 붕괴 (P &gt; P<sub>cr</sub>)</td></tr>
-                  <tr><td><strong>중립 평형 (Neutral)</strong></td><td class="math">d²V/dq² = 0</td><td>평평한 바닥 (V 일정)</td><td>임계 좌굴 순간 (P = P<sub>cr</sub>)</td></tr>
-                </tbody>
-              </table>
+            <div class="grid-2-wide">
+              <div class="card">
+                <div class="formula-bar">
+                  <span class="f-eq">V = W·y + ½ k θ² &nbsp;|&nbsp; 평형 dV/dθ = 0</span>
+                  <span class="f-tag">에너지 극소 = 안정!</span>
+                </div>
+                <table class="ppt-tbl">
+                  <thead><tr><th>상태</th><th>2차 미분</th><th>구조 공학 의미</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>안정</strong></td><td class="math">V'' &gt; 0</td><td>안전 구조 (P &lt; P_cr)</td></tr>
+                    <tr><td><strong>불안정</strong></td><td class="math">V'' &lt; 0</td><td>기둥 좌굴 붕괴 (P &gt; P_cr)</td></tr>
+                    <tr><td><strong>중립</strong></td><td class="math">V'' = 0</td><td>임계 좌굴 순간 (P = P_cr)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><path d="M30,66 Q86,184 142,66" fill="none" stroke="#059669" stroke-width="3"/><circle cx="86.0" cy="124.0" r="9" fill="#059669"/><text x="86.0" y="168.0" text-anchor="middle" font-size="12" font-weight="900" fill="#059669">안정 (Stable)</text><text x="86.0" y="186.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d²V/dθ² > 0</text><path d="M168,144 Q224,26 280,144" fill="none" stroke="#dc2626" stroke-width="3"/><circle cx="224.0" cy="76.0" r="9" fill="#dc2626"/><text x="224.0" y="168.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">불안정 (Unstable)</text><text x="224.0" y="186.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d²V/dθ² < 0</text><line x1="306.0" y1="114.0" x2="412.0" y2="114.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><circle cx="359.0" cy="105.0" r="9" fill="#2563eb"/><text x="359.0" y="168.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">중립 (Neutral)</text><text x="359.0" y="186.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d²V/dθ² = 0</text><rect x="115.0" y="207.0" width="210.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="222.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">평형 위치 조건: dV / dθ = 0</text></svg><div class="svg-cap">그림 7.3 포텐셜 에너지 곡선과 안정·불안정·중립 평형</div></div>
             </div>
             
           </div>
@@ -340,9 +459,9 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
           <div class="slide-inner">
             <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
             <h2 class="s-title">가위형 유압 리프트 가상일 추력 실시간 실험실</h2>
-            <p class="s-lead">리프트 각도 θ와 상판 하중 W를 조절하며 가상일의 원리 공식 P = W cot θ의 급격한 추력 변화를 체험하세요.</p>
+            <p class="s-lead">리프트 각도 θ와 상판 하중 W를 조절하며 P = W cot θ의 급격한 추력 변화를 체험하세요.</p>
             <div class="lab-panel">
-              <canvas id="labCh7" class="lab-canvas" width="580" height="290"></canvas>
+              <canvas id="labCh7" class="lab-canvas" width="580" height="300"></canvas>
               <div class="lab-ctrl">
                 
           <label>리프트 경사각 θ <span id="v7th">30°</span></label>
@@ -358,111 +477,218 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         
         <section class="slide">
           <div class="slide-inner" id="prob_1">
-            <div class="s-eyebrow">SAMPLE PROBLEM 7/1 · 가상일 대표</div>
-            <h2 class="s-title">1단 가위형 리프트의 필요 추력 P 유도</h2>
-            <div class="prob-banner">길이 L인 두 막대가 중앙 핀으로 교차한 가위형 리프트가 각도 θ에서 상판 하중 W = 20 kN을 지지한다. 바닥 롤러를 미는 힘 P를 구하라 (θ = 30°).</div>
+            <div class="s-eyebrow">EXAMPLE 7-E (워크북 대표) <span class="prob-tag">대표 예제</span></div>
+            <h2 class="s-title">지레의 가상회전 — 고정 핀 반력 없이 P 즉시 구하기</h2>
+            <div class="prob-banner">수평 강체 막대가 고정 핀 O를 중심으로 회전한다. 왼쪽 0.60 m 지점 A에 아래로 P, 오른쪽 1.80 m 지점 B에 아래로 400 N이 작용한다. 가상일로 P를 구하라.</div>
+            <div class="prob-hint">💡 풀이 방향: 반시계 미소 회전 δθ를 가정하면 A는 내려가고 B는 올라간다.</div>
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>고정 좌단 기준 좌표: <span class='math'>y = L sinθ</span>, <span class='math'>x = L cosθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>미분: <span class='math'>δy = L cosθ δθ</span>, <span class='math'>δx = −L sinθ δθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>가상일 <span class='math'>δU = (−P)(δx) − W(δy) = (P sinθ − W cosθ)L δθ = 0</span> → <span class='math'>P = W cot 30° = 34.6 kN</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: P = W cot θ = 34.6 kN</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>반시계 미소 회전 δθ: A점 하강 <span class='math'>δy_A = 0.60 δθ</span> (P와 같은 방향 +), B점 상승 <span class='math'>δy_B = 1.80 δθ</span> (400 N과 반대 방향 −).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>가상일 방정식: <span class='math'>δU = P(0.60 δθ) − 400(1.80 δθ) = 0</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>δθ 약분: <span class='math'>0.60 P = 720 → P = 1,200 N</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: P = 1,200 N (하향)</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="60.0" y1="120.0" x2="380.0" y2="120.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><polygon points="140,123 128,143 152,143" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><rect x="124" y="143" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="124" y1="143" x2="156" y2="143" stroke="#0f2942" stroke-width="2"/><circle cx="140.0" cy="123.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="140.0" y="104.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">O</text><line x1="60.0" y1="48.0" x2="60.0" y2="114.0" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahB)"/><text x="60.0" y="36.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2563eb">P = ?</text><text x="42.0" y="124.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">A</text><line x1="380.0" y1="48.0" x2="380.0" y2="114.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="380.0" y="36.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">400 N</text><text x="398.0" y="124.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">B</text><line x1="60.0" y1="134.0" x2="380.0" y2="106.0" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="60" y1="173" x2="60" y2="183" stroke="#0d9488" stroke-width="1.3"/><line x1="140" y1="173" x2="140" y2="183" stroke="#0d9488" stroke-width="1.3"/><line x1="60" y1="178" x2="140" y2="178" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="100.0" y="194.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d9488">0.60 m</text><line x1="140" y1="173" x2="140" y2="183" stroke="#0d9488" stroke-width="1.3"/><line x1="380" y1="173" x2="380" y2="183" stroke="#0d9488" stroke-width="1.3"/><line x1="140" y1="178" x2="380" y2="178" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="260.0" y="194.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d9488">1.80 m</text><rect x="85.0" y="207.0" width="270.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="222.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">P(0.60 δθ) = 400(1.80 δθ) → P = 1,200 N</text></svg><div class="svg-cap">그림 7-E. 지레의 반시계 미소 회전 δθ</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_2">
-            <div class="s-eyebrow">SAMPLE PROBLEM 7/2 · 구조역학 영향선 연계</div>
-            <h2 class="s-title">가상일의 원리로 단순보 반력 구하기 (뮐러-브레슬러)</h2>
-            <div class="prob-banner">경간 6 m 단순보의 좌단 A에서 4 m 지점에 P = 30 kN 작용. 롤러 B 반력 B_y를 가상일의 원리로 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 7/1 (Meriam 5e) <span class="prob-tag">가위 리프트</span></div>
+            <h2 class="s-title">1단 가위형 유압 리프트의 필요 추력 P 유도</h2>
+            <div class="prob-banner">길이 L인 두 막대가 중앙 핀으로 교차한 가위형 리프트가 각도 θ=30°에서 상판 하중 W=20 kN을 지지한다. 바닥 롤러를 미는 수평 추력 P를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>롤러 B 구속을 해제하고 힌지 A 둘레로 미세각 δθ 반시계 회전.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>B점 상승 <span class='math'>6 δθ</span>, 하중점 상승 <span class='math'>4 δθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>δU = B_y(6 δθ) − 30(4 δθ) = 0 → B_y = 20.0 kN</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: B_y = 20.0 kN (↑)</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>좌표: <span class='math'>y = L sinθ, x = L cosθ</span> → 미분 <span class='math'>δy = L cosθ δθ, δx = −L sinθ δθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>δU = (−P)(δx) − W(δy) = (P sinθ − W cosθ)L δθ = 0</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>P = W cot 30° = 20 × 1.732 = 34.6 kN</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: P = W cot θ = 34.6 kN</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="56" y="192" width="328" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="56" y1="192" x2="384" y2="192" stroke="#0f2942" stroke-width="2"/><line x1="116.0" y1="192.0" x2="316.0" y2="78.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><line x1="316.0" y1="192.0" x2="116.0" y2="78.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><circle cx="216.0" cy="135.0" r="6" fill="#d97706" stroke="#0f2942" stroke-width="1.5"/><rect x="100" y="62" width="232" height="16" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><line x1="216.0" y1="18.0" x2="216.0" y2="58.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="268.0" y="36.0" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">W = 20 kN</text><line x1="382.0" y1="192.0" x2="324.0" y2="192.0" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahB)"/><text x="350.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">P = 34.6 kN</text><path d="M164.0,192.0 A48,48 0 0,0 157.6,168.0" fill="none" stroke="#0d9488" stroke-width="1.9"/><text x="177.8" y="179.4" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">θ=30°</text></svg><div class="svg-cap">그림 7/1. 1단 가위형 리프트와 수평 유압 추력 P</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_3">
-            <div class="s-eyebrow">SAMPLE PROBLEM 7/3 · 포텐셜 에너지 좌굴</div>
-            <h2 class="s-title">회전 스프링 지지 역진자 기둥의 임계 좌굴하중 P_cr</h2>
-            <div class="prob-banner">바닥 핀에 회전 스프링(강성 k_T)이 달린 길이 L 강체 기둥 꼭대기에 압축하중 P가 작용한다. 수직(θ=0) 안정 조건을 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 7-3 (워크북 응용) <span class="prob-tag">응용 · 구속방정식</span></div>
+            <h2 class="s-title">두 슬라이더 막대의 수평 지지력 P</h2>
+            <div class="prob-banner">길이 2 m 막대 양 끝 A, B가 각각 수평 바닥과 수직 벽을 따라 마찰 없이 움직인다. x=1.6 m, y=1.2 m이고 B에 아래로 300 N이 작용할 때 A를 벽 쪽으로 당길 힘 P를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>포텐셜 에너지: <span class='math'>V(θ) = P L cosθ + ½ k_T θ²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>1차 미분: <span class='math'>V' = −PL sinθ + k_T θ = 0</span> (θ=0 평형).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>2차 미분: <span class='math'>V''(0) = k_T − PL &gt; 0 → P &lt; k_T / L</span> (임계하중 P_cr = k_T/L).</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: 안정 조건: P < k_T / L  (P_cr = k_T / L)</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>피타고라스 구속식: <span class='math'>x² + y² = 2² = 4</span>. 양변 미분 → <span class='math'>2x δx + 2y δy = 0 → δy = −(x/y) δx</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>A를 벽 쪽(−x 방향)으로 δx 이동시키면 B는 위로 δy 상승.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>가상일: <span class='math'>δU = P(−δx) − 300(δy) = 0</span> → <span class='math'>P = 300(x/y) = 300 × (1.6 / 1.2) = 400 N</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: P = 400 N (벽 쪽 방향)</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="312" y="26" width="14" height="166" fill="url(#hatch)" stroke="none"/><line x1="312" y1="26" x2="312" y2="192" stroke="#0f2942" stroke-width="3"/><rect x="68" y="192" width="244" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="68" y1="192" x2="312" y2="192" stroke="#0f2942" stroke-width="2"/><line x1="140.0" y1="192.0" x2="312.0" y2="72.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><circle cx="140.0" cy="192.0" r="6" fill="#2563eb"/><text x="130.0" y="176.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">A</text><circle cx="312.0" cy="72.0" r="6" fill="#dc2626"/><text x="294.0" y="62.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">B</text><line x1="312.0" y1="18.0" x2="312.0" y2="66.0" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahR)"/><text x="344.0" y="38.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">300 N</text><line x1="146.0" y1="192.0" x2="206.0" y2="192.0" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="198.0" y="176.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">P = 400 N</text><line x1="140" y1="214" x2="140" y2="222" stroke="#0d9488" stroke-width="1.3"/><line x1="312" y1="214" x2="312" y2="222" stroke="#0d9488" stroke-width="1.3"/><line x1="140" y1="218" x2="312" y2="218" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="226.0" y="232.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">x = 1.6 m</text><line x1="336" y1="72" x2="344" y2="72" stroke="#0d9488" stroke-width="1.3"/><line x1="336" y1="192" x2="344" y2="192" stroke="#0d9488" stroke-width="1.3"/><line x1="340" y1="72" x2="340" y2="192" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="346.0" y="136.0" text-anchor="start" font-size="11" font-weight="800" fill="#0d9488">y = 1.2 m</text></svg><div class="svg-cap">그림 7-3. x² + y² = L² 구속조건을 따르는 두 슬라이더</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_4">
-            <div class="s-eyebrow">SAMPLE PROBLEM 7/4 (Beer 12e) · Beer 12판 §10.1 크랭크 기구</div>
-            <h2 class="s-title">크랭크-슬라이더 압축기 기구의 가상일 토크 M 계산</h2>
-            <div class="prob-banner">[Beer 12판 §10.1 대표] 같은 길이 L = 0.4 m인 두 링크 AB, BC가 피스톤 C에 연결되어 수평과 각도 θ = 30°를 이룬다. 피스톤 C에 좌향 압축력 P = 1,500 N이 작용할 때 평형을 유지하는 크랭크 A의 모멘트 M을 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 7/4 (Beer 12e) <span class="prob-tag">크랭크 기구</span></div>
+            <h2 class="s-title">크랭크-슬라이더 압축기의 필요 토크 M</h2>
+            <div class="prob-banner">[Beer 12판 §10.1] 길이 L=0.4 m 두 링크가 각도 θ=30°를 이루며 피스톤 C에 좌향 압축력 P=1,500 N이 작용한다. 평형을 유지하는 크랭크 A의 토크 M을 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>고정점 A 기준 피스톤 C의 수평 좌표: <span class='math'>x_C = 2 L cos θ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>미분: <span class='math'>δx_C = −2 L sin θ · δθ</span> (θ가 커지면 피스톤이 왼쪽으로 이동!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>가상일 <span class='math'>δU = M δθ − P(−δx_C) = 0 → M = 2 P L sinθ = 2(1500)(0.4) sin30° = 600 N·m</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: 필요 크랭크 토크 M = 600 N·m (시계방향 저항)</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>피스톤 좌표: <span class='math'>x_C = 2L cosθ → δx_C = −2L sinθ δθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>δU = M δθ − P(−δx_C) = 0 → M = 2PL sinθ = 2(1500)(0.4)(0.5) = 600 N·m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 필요 토크 M = 600 N·m</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="56" y="178" width="340" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="56" y1="178" x2="396" y2="178" stroke="#0f2942" stroke-width="2"/><polygon points="92,158 80,178 104,178" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><rect x="76" y="178" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="76" y1="178" x2="108" y2="178" stroke="#0f2942" stroke-width="2"/><circle cx="92.0" cy="158.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="74.0" y="152.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">A</text><line x1="92.0" y1="158.0" x2="212.0" y2="88.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><line x1="212.0" y1="88.0" x2="332.0" y2="158.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><rect x="312" y="138" width="48" height="40" rx="5" fill="#cbd5e1" stroke="#0f2942" stroke-width="2.2"/><line x1="396.0" y1="158.0" x2="362.0" y2="158.0" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahR)"/><text x="380.0" y="128.0" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">P=1500 N</text><path d="M68,142 A26,26 0 1,1 74,178" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#ahB)"/><text x="52.0" y="114.0" text-anchor="middle" font-size="11" font-weight="900" fill="#2563eb">M = 600 N·m</text><path d="M136.0,158.0 A44,44 0 0,0 130.1,136.0" fill="none" stroke="#0d9488" stroke-width="1.9"/><text x="150.0" y="146.5" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">θ=30°</text><text x="212.0" y="214.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f2942">x_C = 2L cosθ = 2(0.4)cos30°</text></svg><div class="svg-cap">그림 7/4. 크랭크-슬라이더 가상변위 δx_C</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_5">
+            <div class="s-eyebrow">EXAMPLE 7-4 (워크북 심화) <span class="prob-tag">심화 · 에너지 안정성</span></div>
+            <h2 class="s-title">비틀림 스프링 역진자의 평형과 선형 안정 조건</h2>
+            <div class="prob-banner">길이 1 m 무중량 막대 밑점을 핀 고정하고 끝에 무게 120 N을 단다. 위쪽 수직선 θ=0에서 비틀림 스프링(k=90 N·m/rad)이 풀려 있다. θ=0의 안정성과 안정 조건을 구하라.</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_5')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_5')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_5')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>포텐셜 에너지: <span class='math'>V(θ) = ½ k θ² + W L cosθ</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>1차 미분: <span class='math'>V'(θ) = k θ − W L sinθ</span> → <span class='math'>V'(0) = 0</span> (평형 성립!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>2차 미분: <span class='math'>V''(0) = k − W L = 90 − 120(1) = −30 &lt; 0</span> → <strong>불안정 평형!</strong></div><div class="step-box hidden-step"><span class="step-num">Step 4</span>선형 안정 조건: <span class='math'>V''(0) &gt; 0 ⇔ k &gt; W L (= 120 N·m/rad)</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: θ=0은 불안정 평형!  안정 조건: k > WL (120 N·m/rad 초과)</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="90" y="198" width="260" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="90" y1="198" x2="350" y2="198" stroke="#0f2942" stroke-width="2"/><line x1="220.0" y1="198.0" x2="272.0" y2="62.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><line x1="220.0" y1="198.0" x2="220.0" y2="44.0" stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5,4"/><circle cx="272.0" cy="62.0" r="14" fill="#dc2626" stroke="#0f2942" stroke-width="2"/><text x="324.0" y="54.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">W = 120 N</text><line x1="272.0" y1="76.0" x2="272.0" y2="124.0" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahR)"/><polygon points="220,198 208,218 232,218" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><rect x="204" y="218" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="204" y1="218" x2="236" y2="218" stroke="#0f2942" stroke-width="2"/><circle cx="220.0" cy="198.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="200.0" y="190.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">O</text><path d="M204,194 A18,18 0 1,1 236,194" fill="none" stroke="#0d9488" stroke-width="2.6"/><text x="150.0" y="180.0" text-anchor="middle" font-size="11" font-weight="900" fill="#0d9488">k = 90 N·m/rad</text><path d="M241.5,142.0 A60,60 0 0,0 220.0,138.0" fill="none" stroke="#d97706" stroke-width="1.9"/><text x="233.8" y="127.3" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">θ</text><rect x="280.0" y="163.0" width="132.0" height="22" rx="6" fill="#dc2626"/><text x="346.0" y="178.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">k < WL → 불안정!</text></svg><div class="svg-cap">그림 7-4. 비틀림 스프링 지지 역진자 (V'' = k − WL)</div></div></div>
             </div>
           </div>
         </section>
         
     <section class="slide">
       <div class="slide-inner">
-        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
-        <h2 class="s-title">Ch.07 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈 (6문항)</div>
+        <h2 class="s-title">Ch.07 연습문제 &amp; 개념 체크 (클릭 즉시 채점)</h2>
         <div class="quiz-grid">
         <div class="q-card">
-          <div class="q-title">Q1. 가상일의 원리(δU=0)에서 자동 소거되는 힘은?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">외력 P</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">부재 자중 W</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">마찰 없는 내부 핀 반력</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">스프링 탄성력</button></div>
-          <div id="qexp_1" class="q-exp">💡 해설: 내부 핀 반력은 작용-반작용 쌍으로 가상일의 합이 0입니다.</div>
+          <div class="q-title"><span class="q-badge">7-1</span>Q1. 이동 도르래와 하중 총무게가 640 N일 때 자유단을 당기는 힘은? (마찰 무시)</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">160 N</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">320 N</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">640 N</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">1,280 N</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: 줄 길이 일정: 자유단 2δy 이동 시 하중 δy 상승 → P(2δy)=640(δy) → P=320 N!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q2. 포텐셜 에너지 V(x) = 3x² − 18x + 4의 평형 위치와 안정성은?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">x=3, 안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">x=3, 불안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">x=6, 안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">x=0, 중립</button></div>
-          <div id="qexp_2" class="q-exp">💡 해설: V'=6x−18=0 → x=3, V''=+6 > 0이므로 안정 평형!</div>
+          <div class="q-title"><span class="q-badge">7-2</span>Q2. 길이 2 m, 300 N 균질 막대를 수평 60°로 유지할 외부 우력은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">75 N·m</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">150 N·m (↺)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">260 N·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">300 N·m</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 무게중심 높이 y=(L/2)sinθ=1·sinθ → δy=cosθ δθ. M=300 cos60°=150 N·m (반시계)!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q3. 2단 가위형 리프트(높이 y = 2L sinθ)에 필요한 수평 추력 P는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">½ W cotθ</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">W cotθ</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">2 W cotθ</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">W tanθ</button></div>
-          <div id="qexp_3" class="q-exp">💡 해설: 높이가 2배 변하므로 일의 균형상 힘도 2배(2W cotθ) 필요합니다.</div>
+          <div class="q-title"><span class="q-badge">소거</span>Q3. 가상일의 원리에서 자동 소거되는 힘은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">외력 P</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">자중 W</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">내부 핀 반력</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">스프링력</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: 내부 핀 반력은 작용-반작용 쌍으로 가상일 합이 0!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q4. 포텐셜 에너지의 2차 미분 d²V/dθ² < 0일 때의 평형 상태는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">안정 평형</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">불안정 평형</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">중립 평형</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">비평형</button></div>
-          <div id="qexp_4" class="q-exp">💡 해설: V가 극대(언덕 꼭대기)이므로 미세 교란에 붕괴하는 불안정 평형입니다.</div>
+          <div class="q-title"><span class="q-badge">리프트</span>Q4. 2단 가위형 리프트(y = 2L sinθ)에 필요한 수평 추력 P는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">½ W cotθ</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">W cotθ</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">2 W cotθ</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">W tanθ</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: 높이가 2배 변하므로 힘도 2배 필요합니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">안정</span>Q5. V(x) = 3x² − 18x + 4의 평형 위치와 안정성은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_5')">x=3, 안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">x=3, 불안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">x=6, 안정</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">x=0, 중립</button></div>
+          <div id="qexp_5" class="q-exp">💡 해설: V'=6x−18=0 → x=3, V''=+6 > 0 (안정 평형).</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">연계</span>Q6. 가상일의 원리를 단순보 반력에 적용한 원리가 확장된 구조역학 이론은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_6')">뮐러-브레슬러 영향선</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">쿨롱 마찰</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">파푸스 정리</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">호도법</button></div>
+          <div id="qexp_6" class="q-exp">💡 해설: 지점을 가상 변위시켜 반력/단면력 영향선을 그리는 원리입니다!</div>
         </div>
         </div>
       </div>
@@ -471,19 +697,34 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide">
       <div class="slide-inner">
         <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
-        <h2 class="s-title">Ch.07 핵심 공식 &amp; 시험 포인트</h2>
+        <h2 class="s-title">Ch.07 핵심 공식 &amp; 시험장 점검 항목</h2>
         <table class="ppt-tbl">
           <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
-          <tbody><tr><td><strong>가상일의 원리</strong></td><td class='math'>δU = Σ(F·δr) + Σ(M·δθ) = 0</td><td>내부 핀·고정 지점 반력 자동 소거</td></tr><tr><td><strong>포텐셜 에너지</strong></td><td class='math'>V = W·y + ½ k x²</td><td>중력 + 스프링 탄성 에너지</td></tr><tr><td><strong>안정성 판별</strong></td><td class='math'>V'=0 평형, V''>0 안정, V''<0 불안정</td><td>기둥 좌굴 임계하중 유도 핵심</td></tr></tbody>
+          <tbody><tr><td><strong>가상일의 원리</strong></td><td class='math'>δU = Σ(F·δr) + Σ(M·δθ) = 0</td><td>내부 핀·고정 지점 자동 소거</td></tr><tr><td><strong>구속조건 미분</strong></td><td class='math'>x²+y²=L² → δy=−(x/y)δx</td><td>고정 원점 기준으로 좌표 설정!</td></tr><tr><td><strong>포텐셜 에너지</strong></td><td class='math'>V = Wy + ½kθ²</td><td>V'=0 평형, V''>0 안정</td></tr><tr><td><strong>안정 임계조건</strong></td><td class='math'>k > WL (또는 P < k_T/L)</td><td>기둥 좌굴 해석의 원리</td></tr></tbody>
         </table>
-        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 가상변위 좌표 x(θ), y(θ)는 반드시 움직이지 않는 '고정 원점'에서 측정해야 부호 오류가 나지 않습니다!</div>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 가상변위 좌표 x(θ), y(θ)를 움직이는 점이 아니라 반드시 '고정된 원점'에서 측정해야 부호 실수가 없습니다!</div>
+        
       </div>
     </section>
     
 </main>
 
+<div id="formulaModal" class="modal-backdrop" onclick="if(event.target===this) toggleFormulaModal(false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📐 부록 C · D — 정역학 공식과 SI 단위표 (상시 참조)</h3>
+      <button class="modal-close" onclick="toggleFormulaModal(false)">✕ 닫기 (ESC)</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--fg-muted);margin-bottom:10px;">부호 규약: 오른쪽(+), 위쪽(+), 반시계 회전(+) · 3차원 오른손 좌표계 · 표준 중력가속도 g = 9.81 m/s²</p>
+    <table class="ppt-tbl">
+      <thead><tr><th style="width:22%">분류</th><th style="width:38%">핵심 공식</th><th style="width:40%">사용 팁 및 주의사항</th></tr></thead>
+      <tbody><tr><td><strong>벡터와 방향</strong></td><td class='math'>u = r / |r| · F = T u · 축방향 성분 = F · u</td><td>끝점−시작점 좌표를 길이로 나눈 뒤 힘 크기 곱함</td></tr><tr><td><strong>평면 모멘트</strong></td><td class='math'>M = x F<sub>y</sub> − y F<sub>x</sub></td><td>공간에서는 <b>M</b> = <b>r</b> × <b>F</b>, 축 모멘트 M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td></tr><tr><td><strong>강체의 평형</strong></td><td class='math'>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>O</sub>=0</td><td>3D에서는 3축 힘 + 3축 모멘트 (총 6개 방정식)</td></tr><tr><td><strong>분포하중 · 수압</strong></td><td class='math'>R = ∫w dx · x<sub>R</sub> = (∫xw dx)/R</td><td>정수압 p = γh (물 γ = 9.81 kN/m³), 삼각형 도심 h/3</td></tr><tr><td><strong>마찰</strong></td><td class='math'>|F| ≤ μ<sub>s</sub> N · T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup></td><td>임박 운동 시만 F=μ<sub>s</sub>N, β는 반드시 라디안(rad)!</td></tr><tr><td><strong>가상일 · 에너지</strong></td><td class='math'>Σ(<b>F</b>·δ<b>r</b>) + Σ(M δθ) = 0</td><td>보존계 평형 dV/dθ = 0, 안정 d²V/dθ² &gt; 0</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>면적 I = I<sub>G</sub> + A d² / 질량 I = I<sub>G</sub> + m d²</td><td>반드시 자체 도심축 I<sub>G</sub>에서 출발!</td></tr><tr><td><strong>도심축 기본 공식</strong></td><td class='math'>사각 bh³/12 · 원 πD⁴/64 · 가는막대 mL²/12</td><td>원판 ½mR² · 얇은 고리 mR² · 삼각형 bh³/36</td></tr><tr><td><strong>단위 환산</strong></td><td class='math'>1 kN = 1000 N · 1 MPa = 1 N/mm²</td><td>1 kN·m = 10⁶ N·mm · 1 m⁴ = 10¹² mm⁴</td></tr><tr><td><strong>삼각함수 · 각도</strong></td><td class='math'>sin 30° = 1/2 · cos 30° = √3/2 · 180° = π rad</td><td>기울기 삼각형 3:4:5, 5:12:13 즉시 분수 대입</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
 <footer class="hud-bot">
-  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div style="font-size:12px;color:var(--fg-muted)">← / → / Space 슬라이드 이동 · ESC 팝업 닫기</div>
   <div id="navDots" class="nav-dots"></div>
   <div class="nav-arrows">
     <button class="hud-btn" onclick="prev()">◀ 이전</button>
@@ -505,7 +746,7 @@ function playTone(freq, dur, type='sine') {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.setValueAtTime(0.055, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(); osc.stop(ctx.currentTime + dur);
@@ -533,7 +774,7 @@ function go(idx) {
   document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
   document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
   document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
-  playTone(520, 0.06, 'triangle');
+  playTone(520, 0.05, 'triangle');
   if (window.onSlideEnter) window.onSlideEnter(cur);
 }
 function next() { go(cur + 1); }
@@ -552,6 +793,12 @@ function toggleSfx() {
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
+}
+function toggleFormulaModal(force) {
+  const m = document.getElementById('formulaModal');
+  if (!m) return;
+  if (typeof force === 'boolean') m.classList.toggle('open', force);
+  else m.classList.toggle('open');
 }
 
 function revealNext(probId) {
@@ -577,17 +824,19 @@ function checkQ(btn, isOk, expId) {
   parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
   if (isOk) {
     btn.classList.add('correct');
-    playTone(880, 0.12, 'sine');
+    playTone(880, 0.11, 'sine');
   } else {
     btn.classList.add('wrong');
     parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
-    playTone(220, 0.16, 'sawtooth');
+    playTone(220, 0.15, 'sawtooth');
   }
   document.getElementById(expId).classList.add('show');
 }
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleFormulaModal(false); return; }
   if (e.target.tagName === 'INPUT') return;
+  if (document.getElementById('formulaModal')?.classList.contains('open')) return;
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
@@ -612,32 +861,25 @@ go(0);
           const W = +document.getElementById('s7w').value;
           document.getElementById('v7th').textContent = th + '°';
           document.getElementById('v7w').textContent = W + ' kN';
-          const rad = th * Math.PI / 180;
-          const P = W / Math.tan(rad);
-          ctx.clearRect(0,0,580,290);
-          const Lpx = 210, ax = 155, ay = 245;
-          const dx = Lpx * Math.cos(rad), dy = Lpx * Math.sin(rad);
-          const bx = ax + dx, topY = ay - dy;
+          const rad = th * Math.PI / 180, P = W / Math.tan(rad);
+          ctx.clearRect(0,0,580,300);
+          const Lpx = 210, ax = 155, ay = 248;
+          const dx = Lpx*Math.cos(rad), dy = Lpx*Math.sin(rad), bx = ax+dx, topY = ay-dy;
           ctx.strokeStyle='#334155'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(60,ay); ctx.lineTo(520,ay); ctx.stroke();
-          // Scissor bars
-          ctx.strokeStyle='#1e293b'; ctx.lineWidth=7; ctx.lineCap='round';
+          ctx.strokeStyle='#0f2942'; ctx.lineWidth=7; ctx.lineCap='round';
           ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,topY); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(bx,ay); ctx.lineTo(ax,topY); ctx.stroke();
-          // Platform
           ctx.fillStyle='#dbeafe'; ctx.strokeStyle='#1e3a8a'; ctx.lineWidth=2.5;
           ctx.fillRect(ax-15, topY-16, dx+30, 16); ctx.strokeRect(ax-15, topY-16, dx+30, 16);
-          // W load
           ctx.strokeStyle='#dc2626'; ctx.fillStyle='#dc2626'; ctx.lineWidth=4;
           ctx.beginPath(); ctx.moveTo((ax+bx)/2, topY-56); ctx.lineTo((ax+bx)/2, topY-18); ctx.stroke();
-          ctx.font='bold 14px sans-serif'; ctx.fillText('W='+W+' kN', (ax+bx)/2+10, topY-36);
-          // P force
+          ctx.font='bold 13.5px sans-serif'; ctx.fillText('W='+W+' kN', (ax+bx)/2+10, topY-36);
           ctx.strokeStyle='#2563eb'; ctx.fillStyle='#2563eb'; ctx.lineWidth=4;
           ctx.beginPath(); ctx.moveTo(bx+70, ay); ctx.lineTo(bx+8, ay); ctx.stroke();
-          ctx.fillText('P='+P.toFixed(1)+' kN', bx+20, ay-12);
+          ctx.fillText('P='+P.toFixed(1)+' kN', bx+16, ay-12);
           document.getElementById('roCh7').innerHTML =
-            `가상일 식: P·(L sinθ δθ) − W·(L cosθ δθ) = 0<br/>`+
-            `필요 유압 추력 P = W cot θ = <span style="color:var(--accent);font-size:18px;">${P.toFixed(1)} kN</span><br/>`+
-            `※ 각도 θ가 15° 이하로 낮아지면 추력이 폭증합니다!`;
+            `가상일: P(L sinθ δθ) = W(L cosθ δθ)<br/>`+
+            `P = W cot θ = <span style="color:var(--accent);font-size:18px;">${P.toFixed(1)} kN</span>`;
         }
         window.onSlideEnter = () => drawLab7();
         setTimeout(drawLab7, 150);

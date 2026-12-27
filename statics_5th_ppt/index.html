@@ -3,30 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>정역학 5판 (Meriam &amp; Kraige) 인터랙티브 강의 PPT 포털</title>
+<title>정역학 통합 인터랙티브 강의 PPT 포털 (Ch.1~7 · App.A~D)</title>
 <style>
-:root{--bg:#070B12;--card:rgba(15,23,38,0.9);--fg:#F8FAFC;--muted:#94A3B8;--line:rgba(255,255,255,0.14);--accent:#F97316;--blue:#38BDF8;--teal:#2DD4BF;}
-html[data-theme="light"]{--bg:#F6F8FB;--card:#FFFFFF;--fg:#0F172A;--muted:#475569;--line:rgba(15,23,42,0.14);--accent:#EA580C;--blue:#1D4ED8;--teal:#0F766E;}
+:root{--bg:#070B12;--card:rgba(15,23,38,0.92);--fg:#F8FAFC;--muted:#94A3B8;--line:rgba(255,255,255,0.14);--accent:#F97316;--blue:#38BDF8;--teal:#2DD4BF;}
+html[data-theme="light"]{--bg:#F4F7FA;--card:#FFFFFF;--fg:#0F172A;--muted:#475569;--line:rgba(15,23,42,0.14);--accent:#EA580C;--blue:#1D4ED8;--teal:#0F766E;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--fg);font-family:"Pretendard","맑은 고딕","Malgun Gothic",sans-serif;line-height:1.6;padding:34px 20px 60px;}
-.wrap{max-width:1160px;margin:0 auto;}
-.hero{background:linear-gradient(135deg,rgba(30,58,138,0.45),rgba(249,115,22,0.18));border:1px solid var(--line);border-radius:22px;padding:30px 32px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+body{background:var(--bg);color:var(--fg);font-family:"Pretendard","맑은 고딕","Malgun Gothic",sans-serif;line-height:1.6;padding:30px 20px 60px;}
+.wrap{max-width:1200px;margin:0 auto;}
+.hero{background:linear-gradient(135deg,rgba(15,41,66,0.75),rgba(13,148,136,0.28),rgba(249,115,22,0.18));border:1px solid var(--line);border-radius:22px;padding:28px 30px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
 .kicker{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
 h1{font-size:clamp(26px,3.2vw,38px);font-weight:900;letter-spacing:-0.02em;margin-bottom:6px;}
-.sub{color:var(--muted);font-size:15.5px;}
+.sub{color:var(--muted);font-size:15px;}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.pill{background:rgba(13,148,136,0.18);border:1px solid var(--teal);color:var(--teal);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;}
 .btn{background:transparent;color:var(--fg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
-.p-card{display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:20px 22px;text-decoration:none;color:var(--fg);transition:transform .2s,border-color .2s;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;}
+.p-card{display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--fg);transition:transform .2s,border-color .2s;}
 .p-card:hover{transform:translateY(-4px);border-color:var(--accent);}
 .p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
 .p-code{background:var(--blue);color:#fff;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:6px;}
-.p-wk{font-size:12.5px;color:var(--muted);font-weight:700;}
-.p-card h3{font-size:19px;font-weight:900;margin-bottom:8px;}
-.p-card p{font-size:14px;color:var(--muted);margin-bottom:14px;}
-.p-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--teal);border-top:1px solid var(--line);padding-top:10px;}
+.p-wk{font-size:12px;color:var(--muted);font-weight:700;}
+.p-thumb{background:#EEF6F5;border-radius:10px;padding:6px;margin-bottom:12px;border:1px solid rgba(13,148,136,0.3);}
+.p-thumb svg{width:100%;height:125px;display:block;}
+.p-card h3{font-size:18.5px;font-weight:900;margin-bottom:6px;}
+.p-card p{font-size:13.8px;color:var(--muted);margin-bottom:12px;}
+.p-foot{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--teal);border-top:1px solid var(--line);padding-top:10px;}
 .p-go{color:var(--accent);}
+.cd-box{margin-top:28px;background:var(--card);border:1.5px solid var(--teal);border-radius:18px;padding:22px 24px;}
+.cd-box h2{font-size:21px;font-weight:900;color:var(--teal);margin-bottom:6px;}
+table.cd-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;}
+table.cd-tbl th{background:rgba(13,148,136,0.22);padding:9px 11px;text-align:left;border:1px solid var(--line);font-weight:800;}
+table.cd-tbl td{padding:8px 11px;border:1px solid var(--line);}
+.math{font-family:"Cambria Math","Times New Roman",serif;font-weight:800;}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;}
 </style>
 </head>
@@ -34,9 +44,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;}
 <div class="wrap">
   <div class="hero">
     <div>
-      <span class="kicker">Engineering Mechanics: Statics · 5th Edition</span>
-      <h1>정역학 5판 인터랙티브 강의 PPT 포털</h1>
-      <p class="sub">J.L. Meriam &amp; L.G. Kraige 5판 기준 · 장별 슬라이드 강의안 + 실시간 시뮬레이션 실험실 + 단계별 예제 풀이 + CBT 퀴즈</p>
+      <span class="kicker">Engineering Mechanics: Statics · Full Vector Illustrated Edition</span>
+      <h1>정역학 통합 인터랙티브 강의 PPT 포털</h1>
+      <p class="sub">Meriam 5·9판 + Beer &amp; Johnston 12판 + 정역학 워크북(예제 9·연습 36) + 진승현T 기초 핵심 완전 통합</p>
+      <div class="stats">
+        <span class="pill">📚 총 9챕터 (Ch.1~7 · App.A~B)</span>
+        <span class="pill">🎬 106슬라이드</span>
+        <span class="pill">📐 벡터 삽도 79장 탑재</span>
+        <span class="pill">✅ 43예제 · 54 CBT</span>
+      </div>
     </div>
     <div class="btn-row">
       <a class="btn" href="../index.html">📘 기존 도판교재·PDF 포털</a>
@@ -48,84 +64,237 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;}
         <a class="p-card" href="./Statics5e_Ch01_정역학서론_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.01</span><span class="p-wk">1주차 (Week 1)</span></div>
-            <h3>정역학 서론</h3>
-            <p>역학의 기본 개념, 스칼라와 벡터, 뉴턴 3법칙, SI/US 단위계, 만유인력과 공학 문제 풀이 전략</p>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="39.0" y1="175.0" x2="250.0" y2="175.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="260.0" y="179.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">x</text><line x1="55.0" y1="191.0" x2="55.0" y2="45.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="55.0" y="37.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">y</text><line x1="80.0" y1="155.0" x2="210.0" y2="68.0" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="210.0" y1="155.0" x2="210.0" y2="68.0" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="80.0" y1="155.0" x2="210.0" y2="68.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="118.0" y="96.0" text-anchor="end" font-size="12" font-weight="800" fill="#dc2626">F = 750 N</text><line x1="80.0" y1="155.0" x2="210.0" y2="155.0" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahB)"/><text x="145.0" y="172.0" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">Fx = 600 N</text><line x1="210.0" y1="155.0" x2="210.0" y2="68.0" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahB)"/><text x="220.0" y="122.0" text-anchor="start" font-size="10.5" font-weight="800" fill="#2563eb">Fy = 450 N</text><path d="M116.0,155.0 A36,36 0 0,0 109.9,135.0" fill="none" stroke="#059669" stroke-width="1.9"/><text x="129.8" y="143.9" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">θ</text><circle cx="80.0" cy="155.0" r="4.5" fill="#0f2942"/><circle cx="210.0" cy="68.0" r="4.5" fill="#0f2942"/><rect x="302" y="34" width="124" height="58" rx="9" fill="#0f2942"/><text x="364.0" y="57.0" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">단위벡터 u</text><text x="364.0" y="78.0" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">u = r / |r|</text><rect x="302" y="108" width="124" height="62" rx="9" fill="#fff" stroke="#0d9488" stroke-width="2"/><text x="364.0" y="131.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d9488">황금 SI 환산</text><text x="364.0" y="152.0" text-anchor="middle" font-size="11" font-weight="900" fill="#0f2942">1 MPa = 1 N/mm²</text></svg></div>
+            <h3>정역학의 개요</h3>
+            <p>힘의 크기와 방향 구분, 좌표→단위벡터 변환, 뉴턴 3법칙, SI/US 단위계 및 축 투영 완전 정복</p>
           </div>
-          <div class="p-foot"><span>🎬 11슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch02_힘계_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.02</span><span class="p-wk">2~4주차 (Weeks 2–4)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="34" y="30" width="14" height="152" fill="url(#hatch)" stroke="none"/><line x1="48" y1="30" x2="48" y2="182" stroke="#0f2942" stroke-width="3"/><path d="M48,150 L215,150 L215,72" fill="none" stroke="#0f2942" stroke-width="6.5" stroke-linejoin="round"/><circle cx="48.0" cy="150.0" r="5.5" fill="#2563eb"/><text x="66.0" y="170.0" text-anchor="middle" font-size="13" font-weight="900" fill="#2563eb">O</text><circle cx="215.0" cy="72.0" r="4.5" fill="#0f2942"/><text x="215.0" y="58.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">A(3, 2)</text><line x1="215.0" y1="72.0" x2="290.0" y2="168.0" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ahR)"/><text x="274.0" y="186.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">F=(4, −6) kN</text><line x1="215.0" y1="72.0" x2="275.0" y2="72.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="286.0" y="76.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#2563eb">Fx</text><line x1="215.0" y1="72.0" x2="215.0" y2="136.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="198.0" y="126.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#2563eb">Fy</text><path d="M108,125 A40,40 0 0,1 130,175" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#ahA)"/><text x="138.0" y="114.0" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">M_O = F·d</text><rect x="308" y="34" width="118" height="136" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/><text x="367.0" y="58.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0d9488">우력 (Couple)</text><line x1="340.0" y1="128.0" x2="340.0" y2="78.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="340.0" y="72.0" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">+F</text><line x1="394.0" y1="78.0" x2="394.0" y2="128.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="394.0" y="144.0" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">−F</text><line x1="340" y1="101" x2="340" y2="109" stroke="#0f2942" stroke-width="1.3"/><line x1="394" y1="101" x2="394" y2="109" stroke="#0f2942" stroke-width="1.3"/><line x1="340" y1="105" x2="394" y2="105" stroke="#0f2942" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="367.0" y="100.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d</text><text x="367.0" y="160.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">C = F·d</text></svg></div>
             <h3>힘계 (Force Systems)</h3>
-            <p>직각성분 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘-우력계, 3D 공간 벡터와 나사력계(Wrench)</p>
+            <p>힘의 작용선 추적, 직각 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘계 및 3D 공간 모멘트·축 투영</p>
           </div>
-          <div class="p-foot"><span>🎬 11슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch03_평형_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.03</span><span class="p-wk">5~7주차 (Weeks 5–7 · 중간고사 핵심)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="58.0" y1="108.0" x2="378.0" y2="108.0" stroke="#0f2942" stroke-width="6.5" stroke-linecap="round"/><polygon points="78,111 66,131 90,131" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><rect x="62" y="131" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="62" y1="131" x2="94" y2="131" stroke="#0f2942" stroke-width="2"/><circle cx="78.0" cy="111.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="78.0" y="92.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">A</text><polygon points="268,111 257,127 279,127" fill="#fff" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/><circle cx="262.0" cy="131.0" r="3.8" fill="#fff" stroke="#0f2942" stroke-width="1.8"/><circle cx="274.0" cy="131.0" r="3.8" fill="#fff" stroke="#0f2942" stroke-width="1.8"/><rect x="252" y="135" width="32" height="7" fill="url(#hatch)" opacity="0.85"/><line x1="252" y1="135" x2="284" y2="135" stroke="#0f2942" stroke-width="2"/><circle cx="268.0" cy="111.0" r="4.2" fill="#fff" stroke="#0f2942" stroke-width="2.0"/><text x="268.0" y="92.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">B</text><line x1="173.0" y1="42.0" x2="173.0" y2="103.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="173.0" y="30.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">12 kN</text><line x1="368.0" y1="56.0" x2="368.0" y2="103.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="368.0" y="44.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">6 kN</text><line x1="78.0" y1="176.0" x2="78.0" y2="138.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahB)"/><text x="104.0" y="172.0" text-anchor="start" font-size="12" font-weight="800" fill="#2563eb">A_y</text><line x1="268.0" y1="180.0" x2="268.0" y2="142.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahB)"/><text x="292.0" y="172.0" text-anchor="start" font-size="12" font-weight="800" fill="#2563eb">B_y</text><line x1="78" y1="148" x2="78" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="173" y1="148" x2="173" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="78" y1="152" x2="173" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="125.5" y="147.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0d9488">2 m</text><line x1="173" y1="148" x2="173" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="268" y1="148" x2="268" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="173" y1="152" x2="268" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="220.5" y="147.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0d9488">2 m</text><line x1="268" y1="148" x2="268" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="368" y1="148" x2="368" y2="156" stroke="#0d9488" stroke-width="1.3"/><line x1="268" y1="152" x2="368" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="318.0" y="147.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0d9488">2 m</text><rect x="105.0" y="185.0" width="230.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="200.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">ΣFx = 0 · ΣFy = 0 · ΣM = 0</text></svg></div>
             <h3>평형 (Equilibrium)</h3>
-            <p>자유물체도(FBD) 4단계, 지점 반력 모델링, 2력·3력 부재, 정정·부정정·구속 적절성 및 3D 6개 평형식</p>
+            <p>자유물체도(FBD) 작성, 지점 반력 모델링, 돌출보·고정보·경사 케이블 보, 2·3력 부재 및 3D 공간 평형 6식</p>
           </div>
-          <div class="p-foot"><span>🎬 11슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch04_구조물_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.04</span><span class="p-wk">9~10주차 (Weeks 9–10)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="48.0" y1="162.0" x2="392.0" y2="162.0" stroke="#2563eb" stroke-width="4.0" stroke-linecap="round"/><line x1="134.0" y1="62.0" x2="306.0" y2="62.0" stroke="#dc2626" stroke-width="4.0" stroke-linecap="round"/><line x1="48.0" y1="162.0" x2="134.0" y2="62.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/><line x1="134.0" y1="62.0" x2="220.0" y2="162.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="220.0" y1="162.0" x2="306.0" y2="62.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="306.0" y1="62.0" x2="392.0" y2="162.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/><line x1="252.0" y1="26.0" x2="188.0" y2="192.0" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7,5"/><text x="262.0" y="36.0" text-anchor="start" font-size="11.5" font-weight="900" fill="#059669">단면법 a-a</text><circle cx="48.0" cy="162.0" r="5" fill="#0f2942"/><circle cx="220.0" cy="162.0" r="5" fill="#0f2942"/><circle cx="392.0" cy="162.0" r="5" fill="#0f2942"/><circle cx="134.0" cy="62.0" r="5" fill="#0f2942"/><circle cx="306.0" cy="62.0" r="5" fill="#0f2942"/><line x1="220.0" y1="166.0" x2="220.0" y2="202.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="236.0" y="196.0" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">P</text><text x="176.0" y="48.0" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">상현재: 압축(−, C)</text><text x="130.0" y="184.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">하현재: 인장(+, T)</text></svg></div>
             <h3>구조물 (트러스 · 라멘 · 기계)</h3>
-            <p>평면트러스 절점법(N1~Nk 인장가정·STO/RCL), 영부재 3초 판별, 단면법(Ritter), 3D 입체트러스 및 라멘·기계 핀 분리</p>
+            <p>트러스 절점법(N1~Nk 인장가정·STO/RCL), 영부재, 단면법(Ritter), 보 절단면 내력, 프레임 2력 부재 및 기계 핀 분리</p>
           </div>
-          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
-        </a>
-        
-
-        <a class="p-card" href="./Statics5e_AppA_단면2차모멘트_PPT.html">
-          <div>
-            <div class="p-top"><span class="p-code">App.A</span><span class="p-wk">11주차 (Week 11 · 재료역학 핵심)</span></div>
-            <h3>단면 2차 모멘트 (Area Moments of Inertia)</h3>
-            <p>휨 강성 I = bh³/12, 평행축 정리, 조합단면(T·I·Box), 극관성모멘트 J, 회전반경 r, 관성승적과 모어원</p>
-          </div>
-          <div class="p-foot"><span>🎬 9슬라이드 · 실험실 · 3예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch05_분포력_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.05</span><span class="p-wk">12~13주차 (Weeks 12–13 · 구조역학 직결)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><polygon points="48,96 296,96 296,26 48,72" fill="rgba(234,88,12,0.22)" stroke="#ea580c" stroke-width="2"/><line x1="68.0" y1="68.3" x2="68.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="108.0" y1="60.9" x2="108.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="148.0" y1="53.5" x2="148.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="188.0" y1="46.0" x2="188.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="228.0" y1="38.6" x2="228.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="268.0" y1="31.2" x2="268.0" y2="94.0" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ahR)"/><line x1="48.0" y1="100.0" x2="296.0" y2="100.0" stroke="#0f2942" stroke-width="5" stroke-linecap="round"/><path d="M48,154 Q172,218 296,154 Z" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.4"/><line x1="48.0" y1="154.0" x2="296.0" y2="154.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><text x="172.0" y="178.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">BMD (인장측 +)</text><polygon points="334,42 362,42 384,180 334,180" fill="#cbd5e1" stroke="#0f2942" stroke-width="2"/><polygon points="384,180 428,180 384,74" fill="rgba(14,165,233,0.28)" stroke="#0284c7" stroke-width="2"/><line x1="414.0" y1="145.0" x2="386.0" y2="145.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="422.0" y="148.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">R</text><text x="380.0" y="196.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">수압 p = γh</text></svg></div>
             <h3>분포력 (도심 · 보 · 케이블 · 수압)</h3>
-            <p>도심과 단면 1차 모멘트, 파푸스 정리, 보 SFD·BMD(인장측 작도), 포물선·현수선 케이블, 유체정압과 부력</p>
+            <p>면적과 1차 모멘트, 사다리꼴·포물선 적분 하중, 보 SFD·BMD(인장측 작도), 현수교 케이블 및 유체정압·부력</p>
           </div>
-          <div class="p-foot"><span>🎬 11슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch06_마찰_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.06</span><span class="p-wk">14주차 (Week 14)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="36" y="168" width="164" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="36" y1="168" x2="200" y2="168" stroke="#0f2942" stroke-width="2"/><rect x="86" y="64" width="76" height="104" fill="#dbeafe" stroke="#0f2942" stroke-width="2.4"/><line x1="34.0" y1="92.0" x2="82.0" y2="92.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="44.0" y="80.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">P</text><line x1="124.0" y1="114.0" x2="124.0" y2="152.0" stroke="#0f2942" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahN)"/><text x="136.0" y="134.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0f2942">W</text><line x1="150.0" y1="168.0" x2="100.0" y2="168.0" stroke="#059669" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahG)"/><text x="104.0" y="186.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">F</text><text x="124.0" y="34.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">미끄러짐 vs 전도</text><line x1="222.0" y1="18.0" x2="222.0" y2="192.0" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/><circle cx="330.0" cy="96.0" r="36" fill="#dbeafe" stroke="#0f2942" stroke-width="2.5"/><line x1="294.0" y1="96.0" x2="294.0" y2="166.0" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahR)"/><text x="274.0" y="152.0" text-anchor="end" font-size="12" font-weight="800" fill="#dc2626">T₂</text><line x1="366.0" y1="96.0" x2="366.0" y2="152.0" stroke="#2563eb" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahB)"/><text x="386.0" y="152.0" text-anchor="start" font-size="12" font-weight="800" fill="#2563eb">T₁</text><text x="330.0" y="100.0" text-anchor="middle" font-size="11" font-weight="900" fill="#0f2942">β (rad)</text><text x="330.0" y="190.0" text-anchor="middle" font-size="12.5" font-weight="900" fill="#059669">T₂ = T₁ · e^(μβ)</text></svg></div>
             <h3>마찰 (Friction)</h3>
-            <p>쿨롱 건마찰, 마찰각, 미끄러짐 vs 전도, 쐐기(Wedge), 사각나사(Screw) 자립조건, 벨트 마찰 및 구름저항</p>
+            <p>정지·운동 마찰 구분, 경사면 최소 지지력, 미끄러짐 vs 전도, 사다리 한계, 쐐기·사각나사·벨트 마찰</p>
           </div>
-          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
 
         <a class="p-card" href="./Statics5e_Ch07_가상일의원리_PPT.html">
           <div>
             <div class="p-top"><span class="p-code">Ch.07</span><span class="p-wk">15주차 (Week 15 · 에너지법 직결)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="42" y="168" width="168" height="10" fill="url(#hatch)" opacity="0.85"/><line x1="42" y1="168" x2="210" y2="168" stroke="#0f2942" stroke-width="2"/><line x1="68.0" y1="168.0" x2="186.0" y2="82.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><line x1="186.0" y1="168.0" x2="68.0" y2="82.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><rect x="56" y="68" width="142" height="14" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><line x1="127.0" y1="24.0" x2="127.0" y2="64.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="142.0" y="42.0" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">W</text><line x1="222.0" y1="168.0" x2="190.0" y2="168.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahB)"/><text x="206.0" y="154.0" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">P</text><line x1="246.0" y1="18.0" x2="246.0" y2="194.0" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/><path d="M266,58 Q304,158 342,58" fill="none" stroke="#059669" stroke-width="2.6"/><circle cx="304.0" cy="106.0" r="7" fill="#059669"/><text x="304.0" y="146.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">안정(V''>0)</text><path d="M358,136 Q392,36 426,136" fill="none" stroke="#dc2626" stroke-width="2.6"/><circle cx="392.0" cy="86.0" r="7" fill="#dc2626"/><text x="392.0" y="162.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">불안정(V''<0)</text><text x="344.0" y="190.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">δU = 0 · dV/dθ = 0</text></svg></div>
             <h3>가상일의 원리 (Virtual Work)</h3>
-            <p>힘과 우력의 일, 가상일의 원리(δU=0), 자유도와 기계 효율, 포텐셜 에너지(V)와 평형 안정성 판별</p>
+            <p>지레·도르래·슬라이더·가위 리프트·크랭크의 구속조건 가상변위와 포텐셜 에너지 안정성 판별</p>
           </div>
-          <div class="p-foot"><span>🎬 10슬라이드 · 실험실 · 4예제 · CBT</span><span class="p-go">강의 시작 →</span></div>
+          <div class="p-foot"><span>📐 9삽도 · 12슬라이드 · 5예제</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_AppA_단면2차모멘트_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">App.A</span><span class="p-wk">11주차 (Week 11 · 재료역학 핵심)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="52" y="28" width="44" height="114" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.4"/><line x1="32.0" y1="85.0" x2="116.0" y2="85.0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5,3"/><text x="74.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">세워 쓰기</text><text x="74.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#059669">I_x = 4배 강함!</text><rect x="148" y="63" width="114" height="44" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/><line x1="134.0" y1="85.0" x2="276.0" y2="85.0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5,3"/><text x="205.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">눕혀 쓰기</text><text x="205.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#dc2626">I_y = 1/4</text><path d="M312,30 L402,30 L402,48 L366,48 L366,122 L402,122 L402,140 L312,140 L312,122 L348,122 L348,48 L312,48 Z" fill="#d9ece9" stroke="#0f2942" stroke-width="2.2"/><text x="357.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">H형강 효율</text><text x="357.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">A·d² 극대화!</text></svg></div>
+            <h3>면적 관성모멘트 (단면 2차 모멘트)</h3>
+            <p>휨 강성 I = bh³/12, 평행축 정리, T형·중공 원형·편심 개구부 조합단면 및 관성 모어원</p>
+          </div>
+          <div class="p-foot"><span>📐 8삽도 · 11슬라이드 · 4예제</span><span class="p-go">강의 시작 →</span></div>
+        </a>
+        
+
+        <a class="p-card" href="./Statics5e_AppB_질량관성모멘트_PPT.html">
+          <div>
+            <div class="p-top"><span class="p-code">App.B</span><span class="p-wk">부록 B (동역학 핵심 브리지)</span></div>
+            <div class="p-thumb"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="76.0" y1="106.0" x2="336.0" y2="106.0" stroke="#0f2942" stroke-width="7.5" stroke-linecap="round"/><circle cx="76.0" cy="106.0" r="11" fill="#fff" stroke="#0f2942" stroke-width="3.2"/><text x="76.0" y="78.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">회전축 O</text><circle cx="336.0" cy="106.0" r="20" fill="#dc2626" stroke="#0f2942" stroke-width="2.5"/><text x="336.0" y="74.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">m₂ = 3 kg</text><text x="206.0" y="86.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">균질 막대 m₁ = 6 kg</text><line x1="76" y1="147" x2="76" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="336" y1="147" x2="336" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="76" y1="152" x2="336" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="206.0" y="168.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">L = 2.0 m</text><rect x="80.0" y="181.0" width="280.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="196.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">I_O = ⅓ m₁L² + m₂L² = 20.0 kg·m²</text></svg></div>
+            <h3>질량 관성모멘트 (Mass Moments of Inertia)</h3>
+            <p>점질량(Σmr²)과 연속 강체(∫r²dm), 대표 강체 공식, 평행축 정리(I_G+md²) 및 편심 구멍 원판 완전 정복</p>
+          </div>
+          <div class="p-foot"><span>📐 8삽도 · 11슬라이드 · 4예제</span><span class="p-go">강의 시작 →</span></div>
         </a>
         
   </div>
-  <footer>엔지니어링 정역학 5판 (Meriam &amp; Kraige) · 구조역학 스타일 인터랙티브 강의 PPT · 키보드(←/→) 및 아이패드 스와이프 지원</footer>
+  <section class="cd-box">
+    <h2>📐 부록 C · D — 공식과 SI 단위표 (전체 챕터 상시 참조)</h2>
+    <p style="font-size:13.5px;color:var(--muted);">부호 규약: 오른쪽(+), 위쪽(+), 반시계 회전(+) · 3차원 오른손 좌표계 · g = 9.81 m/s² (각 챕터 PPT 상단 <b>📐 공식·단위표(C·D)</b> 버튼으로도 팝업 열람 가능)</p>
+    <table class="cd-tbl">
+      <thead><tr><th style="width:22%">분류</th><th style="width:38%">핵심 공식</th><th style="width:40%">사용 팁 및 주의사항</th></tr></thead>
+      <tbody><tr><td><strong>벡터와 방향</strong></td><td class='math'>u = r / |r| · F = T u · 축방향 성분 = F · u</td><td>끝점−시작점 좌표를 길이로 나눈 뒤 힘 크기 곱함</td></tr><tr><td><strong>평면 모멘트</strong></td><td class='math'>M = x F<sub>y</sub> − y F<sub>x</sub></td><td>공간에서는 <b>M</b> = <b>r</b> × <b>F</b>, 축 모멘트 M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td></tr><tr><td><strong>강체의 평형</strong></td><td class='math'>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>O</sub>=0</td><td>3D에서는 3축 힘 + 3축 모멘트 (총 6개 방정식)</td></tr><tr><td><strong>분포하중 · 수압</strong></td><td class='math'>R = ∫w dx · x<sub>R</sub> = (∫xw dx)/R</td><td>정수압 p = γh (물 γ = 9.81 kN/m³), 삼각형 도심 h/3</td></tr><tr><td><strong>마찰</strong></td><td class='math'>|F| ≤ μ<sub>s</sub> N · T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup></td><td>임박 운동 시만 F=μ<sub>s</sub>N, β는 반드시 라디안(rad)!</td></tr><tr><td><strong>가상일 · 에너지</strong></td><td class='math'>Σ(<b>F</b>·δ<b>r</b>) + Σ(M δθ) = 0</td><td>보존계 평형 dV/dθ = 0, 안정 d²V/dθ² &gt; 0</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>면적 I = I<sub>G</sub> + A d² / 질량 I = I<sub>G</sub> + m d²</td><td>반드시 자체 도심축 I<sub>G</sub>에서 출발!</td></tr><tr><td><strong>도심축 기본 공식</strong></td><td class='math'>사각 bh³/12 · 원 πD⁴/64 · 가는막대 mL²/12</td><td>원판 ½mR² · 얇은 고리 mR² · 삼각형 bh³/36</td></tr><tr><td><strong>단위 환산</strong></td><td class='math'>1 kN = 1000 N · 1 MPa = 1 N/mm²</td><td>1 kN·m = 10⁶ N·mm · 1 m⁴ = 10¹² mm⁴</td></tr><tr><td><strong>삼각함수 · 각도</strong></td><td class='math'>sin 30° = 1/2 · cos 30° = √3/2 · 180° = π rad</td><td>기울기 삼각형 3:4:5, 5:12:13 즉시 분수 대입</td></tr></tbody>
+    </table>
+  </section>
+  <footer>정역학 통합 인터랙티브 PPT 포털 · 키보드(←/→/Space) · 아이패드 스와이프 · 라이트/다크 전환 지원</footer>
 </div>
 <script>
 function toggleT(){

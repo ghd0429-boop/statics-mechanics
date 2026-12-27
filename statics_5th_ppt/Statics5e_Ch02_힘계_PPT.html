@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ch.02 힘계 (Force Systems) — 정역학 5판 인터랙티브 PPT</title>
+<title>Ch.02 힘계 (Force Systems) — 정역학 통합 인터랙티브 PPT</title>
 <style>
 :root {
   --bg: #070B12;
   --bg-elev: #0E1522;
-  --bg-card: rgba(15, 23, 38, 0.88);
+  --bg-card: rgba(15, 23, 38, 0.90);
   --fg: #F8FAFC;
   --fg-muted: #94A3B8;
   --line: rgba(255, 255, 255, 0.14);
@@ -25,28 +25,28 @@
   --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
 }
 html[data-theme="light"] {
-  --bg: #F6F8FB;
+  --bg: #F4F7FA;
   --bg-elev: #FFFFFF;
-  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card: rgba(255, 255, 255, 0.97);
   --fg: #0F172A;
   --fg-muted: #475569;
   --line: rgba(15, 23, 42, 0.13);
-  --line-strong: rgba(15, 23, 42, 0.28);
+  --line-strong: rgba(15, 23, 42, 0.26);
   --accent: #EA580C;
-  --accent-soft: rgba(234, 88, 12, 0.11);
+  --accent-soft: rgba(234, 88, 12, 0.10);
   --blue: #1D4ED8;
   --teal: #0F766E;
   --red: #DC2626;
   --green: #15803D;
   --amber: #B45309;
-  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+  --shadow: 0 18px 44px rgba(15,23,42,0.10);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: var(--bg); color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16.5px;
   -webkit-font-smoothing: antialiased;
   transition: background .3s ease, color .3s ease;
 }
@@ -55,192 +55,232 @@ html, body {
 .hud-top {
   position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 22px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(7,11,18,0.88);
+  background: rgba(7,11,18,0.90);
   backdrop-filter: blur(12px);
 }
-html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
-.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
-.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
-.hud-controls { display: flex; align-items: center; gap: 8px; }
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.94); }
+.hud-brand { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; min-width: 0; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+.hud-sub { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.hud-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .hud-btn {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+  padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none; white-space: nowrap;
 }
 .hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+.hud-btn.accent-outline { border-color: var(--teal); color: var(--teal); }
+.hud-btn.accent-outline:hover { background: var(--teal); color: #071318; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 2px; }
 
 /* Progress Rail */
 .progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--teal), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
 
 /* Slide Deck */
 .deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
 .slide {
   position: absolute; inset: 0;
-  padding: 26px 46px 24px;
+  padding: 20px 38px 24px;
   display: flex; flex-direction: column;
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(14px);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s linear .38s;
   overflow-y: auto;
 }
 .slide.active {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateY(0);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s;
 }
-.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+.slide-inner { max-width: 1260px; width: 100%; margin: 0 auto; }
 
 /* Typography */
-.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
-.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+.s-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+.s-title { font-size: clamp(23px, 2.7vw, 34px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+.s-lead { font-size: 16.5px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
 
 /* Cover Slide */
 .cover-wrap {
-  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
-  min-height: calc(100vh - 165px);
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
+  min-height: calc(100vh - 155px);
 }
 .cover-kicker {
   display: inline-block; background: var(--accent-soft); color: var(--accent);
   border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
-  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+  font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
 }
-.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
-.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-h1 { font-size: clamp(32px, 4.1vw, 50px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; word-break: keep-all; }
+.cover-eng { font-size: 17px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+.cover-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-pill {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 5px 13px; font-size: 12.5px; font-weight: 800; color: var(--teal);
+}
 .cover-btn {
   display: inline-flex; align-items: center; gap: 10px;
   background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
-  border: none; padding: 14px 28px; border-radius: 12px;
-  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  border: none; padding: 13px 28px; border-radius: 12px;
+  font-size: 17.5px; font-weight: 900; cursor: pointer; font-family: inherit;
   box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
 }
 .cover-btn:hover { transform: translateY(-2px); }
 .cover-card {
   background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
-  padding: 22px 24px; box-shadow: var(--shadow);
+  padding: 18px 20px; box-shadow: var(--shadow);
 }
-.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
-.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-hero-svg {
+  background: #EEF6F5; border-radius: 12px; padding: 6px; margin-bottom: 14px;
+  border: 1px solid rgba(13,148,136,0.35);
+}
+.cover-hero-svg svg { width: 100%; height: auto; display: block; max-height: 220px; }
+.cover-card h3 { font-size: 14.5px; color: var(--blue); margin: 8px 0 6px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.8px; color: var(--fg); line-height: 1.45; }
 .cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
 
 /* Content Layouts */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 20px; align-items: start; }
 .card {
   background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  padding: 16px 19px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
 }
-.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
-.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
-.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+.card h3 { font-size: 17px; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.card p, .card li { font-size: 15px; line-height: 1.6; color: var(--fg); }
+.card ul, .card ol { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; }
 
 .svg-stage {
-  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
-  padding: 14px; text-align: center;
+  background: #EEF6F5; border: 2px solid #b8d3cf; border-radius: 16px;
+  padding: 10px 12px 8px; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,0.18);
 }
 .svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+.svg-cap { font-size: 12.8px; color: #0f2942; font-weight: 800; margin-top: 6px; }
 
 .formula-bar {
   background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
   border: 2px solid var(--blue); border-radius: 12px;
-  padding: 13px 18px; margin: 14px 0;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 16px; margin: 12px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
-.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
-.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.f-eq { font-family: var(--font-math); font-size: 18.5px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
 .callout {
-  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+  border-radius: 11px; padding: 11px 14px; margin-top: 10px; font-size: 14.2px; line-height: 1.55;
 }
 .callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
 .callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
 .callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
 
 /* Tables */
-table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
-table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
-table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 8px 10px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 7px 10px; border: 1px solid var(--line); line-height: 1.45; }
 
 /* Worked Problem Slide (Step-by-step Reveal) */
 .prob-banner {
-  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
-  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 13px;
+  padding: 12px 16px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.55; font-weight: 600;
+}
+.prob-hint {
+  font-size: 13.5px; color: var(--teal); font-weight: 700; margin-bottom: 8px;
 }
 .step-box {
   background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
-  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
-  transition: all .25s ease;
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14.8px; line-height: 1.55;
 }
 .step-box.hidden-step { display: none; }
 .step-num {
-  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
-  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 900;
+  padding: 2px 8px; border-radius: 5px; margin-right: 7px;
 }
 .ans-box {
   background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
-  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+  border-radius: 11px; padding: 11px 16px; font-size: 15.5px; font-weight: 900; margin-top: 8px;
 }
 .ans-box.hidden-step { display: none; }
-.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.reveal-bar { display: flex; gap: 8px; margin: 6px 0 12px; flex-wrap: wrap; }
 .rev-btn {
-  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
-  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit;
 }
 .rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+.prob-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(45,212,191,0.18); color: var(--teal); margin-left: 8px; vertical-align: middle;
+}
 
 /* Interactive Lab Box */
 .lab-panel {
   background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
-  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+  padding: 16px 20px; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 20px; align-items: center;
 }
-.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
-.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
-.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-canvas { width: 100%; height: 300px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 13px; cursor: pointer; }
 .lab-readout {
   background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
-  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+  padding: 11px 13px; font-size: 14.5px; font-weight: 800; line-height: 1.6;
 }
 
-/* CBT Quiz Slide */
-.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* CBT Quiz Slide (6 items compact 2-col) */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .q-card {
-  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
-  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 13px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 7px;
 }
-.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
-.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-title { font-size: 14px; font-weight: 800; line-height: 1.45; }
+.q-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .q-opt {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  padding: 6px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
   cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
 }
 .q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
 .q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
 .q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
-.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp { font-size: 12.6px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
 .q-exp.show { display: block; }
+
+/* Formula & Units Modal (Appendix C·D) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgba(2,6,14,0.78);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-elev); border: 1.5px solid var(--teal); border-radius: 18px;
+  max-width: 920px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 22px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { font-size: 20px; font-weight: 900; color: var(--teal); }
+.modal-close {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 /* Bottom Nav Bar */
 .hud-bot {
   position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 22px; border-top: 1px solid var(--line);
-  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+  background: rgba(7,11,18,0.90); backdrop-filter: blur(10px);
 }
-html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
-.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
-.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.94); }
+.nav-dots { display: flex; gap: 5px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 22px; border-radius: 999px; background: var(--accent); }
 .nav-arrows { display: flex; gap: 8px; }
 .math { font-family: var(--font-math); font-weight: 800; }
 
-@media (max-width: 900px) {
-  .slide { padding: 18px 18px 20px; }
+@media (max-width: 960px) {
+  .slide { padding: 14px 16px 20px; }
+  .hud-sub { display: none; }
   .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -250,11 +290,11 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
   <div class="hud-brand">
     <span class="hud-badge">Ch.02</span>
     <span>힘계 (Force Systems)</span>
-    <span style="opacity:.4">|</span>
-    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+    <span class="hud-sub">| Meriam 5·9판 + Beer 12판 통합</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 11</span>
+    <span id="hudCounter" class="hud-counter">01 / 12</span>
+    <button class="hud-btn accent-outline" onclick="toggleFormulaModal()">📐 공식·단위표(C·D)</button>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -268,66 +308,77 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide active">
       <div class="slide-inner cover-wrap">
         <div>
-          <span class="cover-kicker">2~4주차 (Weeks 2–4) · Meriam &amp; Kraige 5th Ed.</span>
+          <span class="cover-kicker">2~4주차 (Weeks 2–4) · Meriam 5·9판 + Beer 12판 통합</span>
           <h1 class="cover-h1">Ch.02.<br/>힘계 (Force Systems)</h1>
-          <div class="cover-eng">Chapter 2. Force Systems: 2D & 3D (2/1 ~ 2/9)</div>
-          <p class="s-lead">직각성분 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘-우력계, 3D 공간 벡터와 나사력계(Wrench)</p>
+          <div class="cover-eng">Chapter 2. Force Systems: 2D & 3D (Meriam 2/1~2/9 · Beer Ch.2~3)</div>
+          <p class="s-lead">힘의 작용선 추적, 직각 분해, 모멘트와 바리농의 정리, 우력(Couple), 등가 힘계 및 3D 공간 모멘트·축 투영</p>
+          <div class="cover-stats">
+            <span class="stat-pill">📐 벡터 삽도 9장</span>
+            <span class="stat-pill">📝 상세 예제 5선</span>
+            <span class="stat-pill">✅ CBT 퀴즈 6문항</span>
+            <span class="stat-pill">🎮 실시간 실험실</span>
+          </div>
           <button class="cover-btn" onclick="next()">강의 시작 →</button>
         </div>
         <div class="cover-card">
-          <h3>📑 교재 5판 목차 구성</h3>
-          <ul class="cover-list" style="margin-bottom:16px;"><li>Section A (2D): 2/2 Force & 2/3 Rectangular Components</li><li>2/4 Moment & Varignon's Theorem (바리농의 정리)</li><li>2/5 Couple (우력·짝힘) & 2/6 Resultants</li><li>Section B (3D): 2/7 3D Components & Direction Cosines</li><li>2/8 3D Moment (r × F, 축 모멘트) & 2/9 Wrench</li></ul>
+          <div class="cover-hero-svg"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="34" y="30" width="14" height="152" fill="url(#hatch)" stroke="none"/><line x1="48" y1="30" x2="48" y2="182" stroke="#0f2942" stroke-width="3"/><path d="M48,150 L215,150 L215,72" fill="none" stroke="#0f2942" stroke-width="6.5" stroke-linejoin="round"/><circle cx="48.0" cy="150.0" r="5.5" fill="#2563eb"/><text x="66.0" y="170.0" text-anchor="middle" font-size="13" font-weight="900" fill="#2563eb">O</text><circle cx="215.0" cy="72.0" r="4.5" fill="#0f2942"/><text x="215.0" y="58.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">A(3, 2)</text><line x1="215.0" y1="72.0" x2="290.0" y2="168.0" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ahR)"/><text x="274.0" y="186.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">F=(4, −6) kN</text><line x1="215.0" y1="72.0" x2="275.0" y2="72.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="286.0" y="76.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#2563eb">Fx</text><line x1="215.0" y1="72.0" x2="215.0" y2="136.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="198.0" y="126.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#2563eb">Fy</text><path d="M108,125 A40,40 0 0,1 130,175" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#ahA)"/><text x="138.0" y="114.0" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">M_O = F·d</text><rect x="308" y="34" width="118" height="136" rx="10" fill="#fff" stroke="#0d9488" stroke-width="2"/><text x="367.0" y="58.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0d9488">우력 (Couple)</text><line x1="340.0" y1="128.0" x2="340.0" y2="78.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="340.0" y="72.0" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">+F</text><line x1="394.0" y1="78.0" x2="394.0" y2="128.0" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahR)"/><text x="394.0" y="144.0" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">−F</text><line x1="340" y1="101" x2="340" y2="109" stroke="#0f2942" stroke-width="1.3"/><line x1="394" y1="101" x2="394" y2="109" stroke="#0f2942" stroke-width="1.3"/><line x1="340" y1="105" x2="394" y2="105" stroke="#0f2942" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="367.0" y="100.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d</text><text x="367.0" y="160.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">C = F·d</text></svg></div>
+          <h3>📑 단원 목차</h3>
+          <ul class="cover-list"><li>2/2~2/4 직각 분해, 모멘트 & 바리농의 정리 (M=xFy−yFx)</li><li>2/5~2/6 우력(Couple) & 등가 힘-우력계 (편심 하중 이동)</li><li>2/7~2/9 3D 공간 벡터, 외적 모멘트(r×F) & 축 투영(M_u)</li><li>실시간 브래킷 경사력 분해 & 바리농 모멘트 실험실</li><li>상세 예제 5선 (2-E, 2/1, 2-3, Beer 2/4, 심화 2-4) + CBT 6문항</li></ul>
           <h3>🎯 핵심 학습 목표</h3>
-          <ul class="cover-list"><li>기울기 삼각형(3-4-5)과 각도를 이용해 2D/3D 힘을 직각성분으로 오차 없이 분해한다.</li><li>바리농의 정리(M = x·Fy − y·Fx)로 경사력의 모멘트를 즉시 계산한다.</li><li>우력의 자유벡터 성질과 편심하중의 등가 힘-우력계 변환을 숙달한다.</li></ul>
+          <ul class="cover-list"><li>바리농의 정리로 수직 팔길이 d 없이 좌표 (x, y)만으로 모멘트를 3초 만에 계산한다.</li><li>우력의 자유벡터 성질과 편심하중 → 중심력 + 우력 변환을 완벽히 익힌다.</li><li>3차원 외적(M_O = r × F)과 임의 축에 대한 부호 있는 모멘트(M_u = M_O · u)를 구한다.</li></ul>
         </div>
       </div>
     </section>
     
         <section class="slide">
           <div class="slide-inner">
-            <div class="s-eyebrow">§ 2/2 ~ 2/4 · 2D COMPONENTS, MOMENT & VARIGNON</div>
-            <h2 class="s-title">2D 직각 분해 & 바리농의 정리 (Varignon's Theorem)</h2>
+            <div class="s-eyebrow">§ 2/2 ~ 2/4 · COMPONENTS, MOMENT & VARIGNON</div>
+            <h2 class="s-title">2D 직각 분해 & 바리농의 정리 (모멘트의 원리)</h2>
             
-            <div class="grid-2">
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>바리농의 정리 (모멘트의 원리)</h3>
-                <p>합력(경사력) F가 점 O에 만드는 모멘트는, F를 분해한 성분력(Fx, Fy)이 각각 점 O에 만드는 모멘트의 대수합과 같다!</p>
+                <h3>바리농의 정리 (Varignon's Theorem)</h3>
+                <p>합력 F가 점 O에 만드는 모멘트는 성분력(Fx, Fy)의 모멘트 대수합과 정확히 같다!</p>
                 <div class="formula-bar">
-                  <span class="f-eq">M₀ = F·d = x·F<sub>y</sub> − y·F<sub>x</sub></span>
+                  <span class="f-eq">M<sub>O</sub> = F·d = x·F<sub>y</sub> − y·F<sub>x</sub></span>
                   <span class="f-tag">반시계(+) 규약</span>
                 </div>
                 <div class="callout tip">
-                  <strong>★ 모멘트 3대 1초 컷 원칙:</strong><br/>
+                  <strong>★ 모멘트 3대 1초 컷 원칙 (진승현T):</strong><br/>
                   ① 모멘트 팔은 반드시 <strong>직각거리</strong>!<br/>
                   ② <strong>기준점을 지나는 힘</strong>은 모멘트 = 0!<br/>
                   ③ <strong>점(질점)</strong>은 회전(모멘트) 개념이 없다!
                 </div>
               </div>
-              <div class="svg-stage">
-                <svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <marker id="m2R" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
-                    <marker id="m2B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
-                  </defs>
-                  <line x1="40" y1="210" x2="380" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
-                  <line x1="65" y1="230" x2="65" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
-                  <circle cx="65" cy="210" r="6" fill="#1e3a8a"/>
-                  <text x="44" y="228" font-size="14" font-weight="900" fill="#1e3a8a">O</text>
-                  <circle cx="255" cy="110" r="5" fill="#0f172a"/>
-                  <text x="265" y="126" font-size="13" font-weight="800" fill="#0f172a">A(x, y)</text>
-                  <line x1="255" y1="110" x2="365" y2="35" stroke="#dc2626" stroke-width="3.5" marker-end="url(#m2R)"/>
-                  <text x="372" y="42" font-size="14" font-weight="900" fill="#dc2626">F</text>
-                  <line x1="255" y1="110" x2="365" y2="110" stroke="#2563eb" stroke-width="2.8" marker-end="url(#m2B)"/>
-                  <text x="325" y="130" font-size="13" font-weight="800" fill="#2563eb">Fx (시계 −)</text>
-                  <line x1="255" y1="110" x2="255" y2="35" stroke="#2563eb" stroke-width="2.8" marker-end="url(#m2B)"/>
-                  <text x="172" y="55" font-size="13" font-weight="800" fill="#2563eb">Fy (반시계 +)</text>
-                  <line x1="65" y1="110" x2="255" y2="110" stroke="#cbd5e1" stroke-dasharray="5,4"/>
-                  <line x1="255" y1="110" x2="255" y2="210" stroke="#cbd5e1" stroke-dasharray="5,4"/>
-                  <text x="160" y="228" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">x</text>
-                  <text x="48" y="165" font-size="13" font-weight="800" fill="#475569">y</text>
-                </svg>
-                <div class="svg-cap">그림 2.1 바리농의 정리: 수직거리 d 없이 좌표 x, y로 모멘트 즉시 계산</div>
-              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="250" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="39.0" y1="208.0" x2="385.0" y2="208.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="395.0" y="212.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">x</text><line x1="55.0" y1="224.0" x2="55.0" y2="38.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="55.0" y="30.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">y</text><circle cx="55.0" cy="208.0" r="5" fill="#2563eb"/><text x="38.0" y="224.0" text-anchor="middle" font-size="13" font-weight="900" fill="#2563eb">O</text><line x1="55.0" y1="110.0" x2="240.0" y2="110.0" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="240.0" y1="110.0" x2="240.0" y2="208.0" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5,4"/><circle cx="240.0" cy="110.0" r="5" fill="#0f2942"/><text x="248.0" y="126.0" text-anchor="start" font-size="12" font-weight="900" fill="#0f2942">A(x, y)</text><line x1="240.0" y1="110.0" x2="342.0" y2="42.0" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ahR)"/><text x="350.0" y="40.0" text-anchor="start" font-size="13.5" font-weight="800" fill="#dc2626">F</text><line x1="240.0" y1="110.0" x2="342.0" y2="110.0" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahB)"/><text x="315.0" y="128.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">Fx (시계 −)</text><line x1="240.0" y1="110.0" x2="240.0" y2="42.0" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahB)"/><text x="230.0" y="56.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#2563eb">Fy (반시계 +)</text><line x1="55" y1="219" x2="55" y2="229" stroke="#0d9488" stroke-width="1.3"/><line x1="240" y1="219" x2="240" y2="229" stroke="#0d9488" stroke-width="1.3"/><line x1="55" y1="224" x2="240" y2="224" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="147.5" y="239.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">팔길이 x</text><line x1="31" y1="110" x2="41" y2="110" stroke="#0d9488" stroke-width="1.3"/><line x1="31" y1="208" x2="41" y2="208" stroke="#0d9488" stroke-width="1.3"/><line x1="36" y1="110" x2="36" y2="208" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="26.0" y="163.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#0d9488">y</text><rect x="60.0" y="29.0" width="160.0" height="26" rx="6" fill="#0f2942"/><text x="140.0" y="46.0" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">M_O = x·Fy − y·Fx</text></svg><div class="svg-cap">그림 2.1 바리농의 정리: 좌표 x, y로 모멘트 즉시 계산</div></div>
             </div>
             
           </div>
@@ -336,25 +387,35 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         <section class="slide">
           <div class="slide-inner">
             <div class="s-eyebrow">§ 2/5 ~ 2/6 · COUPLES & EQUIVALENT FORCE-COUPLE SYSTEMS</div>
-            <h2 class="s-title">우력(Couple, 짝힘)과 힘의 평행이동 (편심하중 → 조합하중)</h2>
+            <h2 class="s-title">우력(Couple)과 등가 힘-우력계 (편심 하중 이동)</h2>
             
-            <div class="grid-2">
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>우력(Couple)의 3가지 절대 성질</h3>
+                <h3>우력의 3가지 절대 성질 &amp; 평행이동</h3>
                 <ul>
-                  <li>크기 같고 방향 반대이며 거리 d만큼 떨어진 평행한 한 쌍의 힘.</li>
-                  <li><strong>합력 ΣF = 0</strong> (병진 이동 없이 오직 <strong>순수 회전 M = F·d</strong>만 유발!).</li>
-                  <li><strong>자유 벡터:</strong> 기준점을 어디로 옮겨도 <span class="math">M = F(a+d) − Fa = F·d</span>로 크기 불변!</li>
+                  <li>크기 같고 방향 반대, 거리 d 떨어진 평행한 한 쌍의 힘.</li>
+                  <li><strong>합력 ΣF = 0</strong>, 순수 회전 <strong>C = F·d</strong>만 유발!</li>
+                  <li><strong>자유 벡터:</strong> 기준점을 어디로 옮겨도 <span class="math">M = F(a+d)−Fa = F·d</span> 불변!</li>
+                  <li><strong>편심 이동:</strong> 편심 e에 작용하는 P ≡ 중심 <strong>P + 우력 M = P·e</strong>.</li>
+                  <li><strong>단일 합력 치환:</strong> <span class="math">d = M₀ / R</span>만큼 평행이동!</li>
                 </ul>
+                <div class="callout ok"><strong>재료역학 직결:</strong> 편심 압축기둥 해석(σ = −P/A ± Pe/Z)의 직접 원리!</div>
               </div>
-              <div class="card">
-                <h3>등가 힘-우력계 &amp; 단일 합력</h3>
-                <ul>
-                  <li><strong>편심 이동:</strong> 편심 e에 작용하는 힘 P를 중심 O로 옮기면 → <strong>중심 힘 P + 우력 M = P·e</strong> 발생!</li>
-                  <li><strong>역변환:</strong> 합력 R과 모멘트 M₀는 R을 거리 <span class="math">d = M₀ / R</span>만큼 이동한 <strong>단일 합력 R</strong>과 등가.</li>
-                </ul>
-                <div class="callout ok"><strong>재료역학 직결:</strong> 편심 압축기둥 해석 시 중심 축력 P와 휨모멘트 M=P·e로 분해하는 원리가 바로 이것!</div>
-              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="250" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><text x="95.0" y="22.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f2942">편심 하중 (원래)</text><rect x="52" y="135" width="90" height="80" fill="#cbd5e1" stroke="#0f2942" stroke-width="2"/><line x1="97.0" y1="120.0" x2="97.0" y2="222.0" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="130.0" y1="46.0" x2="130.0" y2="132.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="142.0" y="74.0" text-anchor="start" font-size="13" font-weight="800" fill="#dc2626">P</text><line x1="97" y1="94" x2="97" y2="102" stroke="#0d9488" stroke-width="1.3"/><line x1="130" y1="94" x2="130" y2="102" stroke="#0d9488" stroke-width="1.3"/><line x1="97" y1="98" x2="130" y2="98" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="113.5" y="92.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">e</text><text x="176.0" y="155.0" text-anchor="middle" font-size="24" font-weight="900" fill="#d97706">≡</text><text x="262.0" y="22.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">중심 +P / −P 추가</text><rect x="218" y="135" width="90" height="80" fill="#cbd5e1" stroke="#0f2942" stroke-width="2"/><line x1="263.0" y1="46.0" x2="263.0" y2="132.0" stroke="#2563eb" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahB)"/><text x="252.0" y="74.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#2563eb">+P</text><line x1="263.0" y1="132.0" x2="263.0" y2="62.0" stroke="#059669" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahG)"/><text x="263.0" y="52.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">−P</text><line x1="296.0" y1="46.0" x2="296.0" y2="132.0" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahR)"/><text x="308.0" y="74.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">P</text><text x="326.0" y="155.0" text-anchor="middle" font-size="24" font-weight="900" fill="#d97706">≡</text><text x="386.0" y="22.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">등가 힘-우력계</text><rect x="342" y="135" width="84" height="80" fill="#cbd5e1" stroke="#0f2942" stroke-width="2"/><line x1="384.0" y1="46.0" x2="384.0" y2="132.0" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahB)"/><text x="398.0" y="74.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#2563eb">P</text><path d="M362,102 A22,22 0 1,1 404,108" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#ahA)"/><text x="384.0" y="174.0" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">M = P·e</text></svg><div class="svg-cap">그림 2.2 편심 하중을 등가 힘-우력계로 변환하는 원리</div></div>
             </div>
             
           </div>
@@ -362,29 +423,37 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         
         <section class="slide">
           <div class="slide-inner">
-            <div class="s-eyebrow">§ 2/7 ~ 2/9 · 3D FORCE SYSTEMS, CROSS PRODUCT & WRENCH</div>
-            <h2 class="s-title">3차원 공간 힘 벡터, 외적 모멘트 및 나사력계(Wrench)</h2>
+            <div class="s-eyebrow">§ 2/7 ~ 2/9 · 3D MOMENT, AXIS PROJECTION & WRENCH</div>
+            <h2 class="s-title">3차원 공간 모멘트 (r × F) & 특정 축 투영 (M_u)</h2>
             
-            <div class="formula-bar">
-              <span class="f-eq"><b>F</b> = F · (<b>r</b><sub>AB</sub> / L) &nbsp;|&nbsp; <b>M</b><sub>O</sub> = <b>r</b> × <b>F</b> &nbsp;|&nbsp; M<sub>n</sub> = (<b>r</b> × <b>F</b>) · <b>n</b></span>
-              <span class="f-tag">3D 핵심 3대 공식</span>
-            </div>
-            <div class="grid-2">
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>방향코사인 &amp; 단위벡터 (2/7)</h3>
+                <h3>3D 힘계 3대 공식 &amp; 나사력계(Wrench)</h3>
+                <div class="formula-bar">
+                  <span class="f-eq"><b>M</b><sub>O</sub> = <b>r</b> × <b>F</b> &nbsp;|&nbsp; M<sub>u</sub> = (<b>r</b> × <b>F</b>) · <b>u</b></span>
+                  <span class="f-tag">스칼라 삼중적</span>
+                </div>
                 <ul>
-                  <li><span class="math">cos θ<sub>x</sub> = Δx/L, cos θ<sub>y</sub> = Δy/L, cos θ<sub>z</sub> = Δz/L</span></li>
-                  <li>항등식: <span class="math">cos²θ<sub>x</sub> + cos²θ<sub>y</sub> + cos²θ<sub>z</sub> = 1</span></li>
-                  <li>좌표만 알면 각도 몰라도 3D 힘 벡터 100% 완성!</li>
+                  <li><strong>외적 전개:</strong> <span class="math">(r_y F_z − r_z F_y)<b>i</b> − (r_x F_z − r_z F_x)<b>j</b> + (r_x F_y − r_y F_x)<b>k</b></span>.</li>
+                  <li><strong>방향코사인:</strong> <span class="math">cos²θ_x + cos²θ_y + cos²θ_z = 1</span>.</li>
+                  <li><strong>나사력계(Wrench, 2/9):</strong> 3D의 모든 복잡한 힘계는 최종적으로 <strong>합력 R + R에 평행한 모멘트 M_∥</strong>로 축약 가능!</li>
                 </ul>
               </div>
-              <div class="card">
-                <h3>특정 축 모멘트 &amp; 나사력계 Wrench (2/8~2/9)</h3>
-                <ul>
-                  <li>임의의 축 n에 대한 모멘트는 스칼라 삼중적 <span class="math">M<sub>n</sub> = (<b>r</b> × <b>F</b>)·<b>n</b></span>.</li>
-                  <li><strong>나사력계(Wrench):</strong> 3D의 모든 복잡한 힘계는 최종적으로 <strong>합력 R과 R에 평행한 모멘트 M<sub>∥</sub></strong> 조합(나사 돌리기)으로 축약 가능!</li>
-                </ul>
-              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 250" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="250" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="165.0" y1="178.0" x2="67.5" y2="238.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="55.5" y="246.0" text-anchor="end" font-size="12.5" font-weight="800" fill="#64748b">x</text><line x1="165.0" y1="178.0" x2="325.0" y2="178.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="337.0" y="182.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">y</text><line x1="165.0" y1="178.0" x2="165.0" y2="38.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="165.0" y="29.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">z</text><circle cx="165.0" cy="178.0" r="5" fill="#0f2942"/><text x="150.0" y="198.0" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f2942">O</text><line x1="165.0" y1="178.0" x2="285.0" y2="108.0" stroke="#2563eb" stroke-width="3.0" stroke-linecap="round" marker-end="url(#ahB)"/><text x="220.0" y="130.0" text-anchor="end" font-size="13" font-weight="800" fill="#2563eb">r</text><circle cx="285.0" cy="108.0" r="4.5" fill="#0f2942"/><text x="294.0" y="120.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0f2942">A(x,y,z)</text><line x1="285.0" y1="108.0" x2="378.0" y2="70.0" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahR)"/><text x="386.0" y="68.0" text-anchor="start" font-size="13" font-weight="800" fill="#dc2626">F</text><line x1="165.0" y1="178.0" x2="240.0" y2="62.0" stroke="#d97706" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahA)"/><text x="232.0" y="46.0" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">M_O = r × F</text><line x1="165.0" y1="178.0" x2="102.0" y2="82.0" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahT)"/><text x="86.0" y="72.0" text-anchor="end" font-size="11.5" font-weight="800" fill="#0d9488">축 u</text><line x1="240.0" y1="62.0" x2="135.0" y2="132.0" stroke="#0d9488" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,4"/><rect x="236.0" y="212.0" width="168.0" height="24" rx="6" fill="#0f2942"/><text x="320.0" y="228.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">M_u = (r × F) · u</text></svg><div class="svg-cap">그림 2.3 3D 위치벡터 r, 힘 F, 모멘트 r×F 및 축 투영 M_u</div></div>
             </div>
             
           </div>
@@ -394,9 +463,9 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
           <div class="slide-inner">
             <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
             <h2 class="s-title">경사력 직각 분해 & 바리농 모멘트 실시간 실험실</h2>
-            <p class="s-lead">브래킷 끝점 A(x=4m, y=2m)에 작용하는 힘 F=100 kN의 각도 θ를 바꿔가며 Fx, Fy와 원점 O 모멘트 M₀ 변화를 확인하세요.</p>
+            <p class="s-lead">브래킷 끝점 A(x=4m, y=2m)에 작용하는 힘 F의 각도 θ를 바꿔가며 Fx, Fy와 원점 모멘트 M₀ 변화를 확인하세요.</p>
             <div class="lab-panel">
-              <canvas id="labCh2" class="lab-canvas" width="580" height="290"></canvas>
+              <canvas id="labCh2" class="lab-canvas" width="580" height="300"></canvas>
               <div class="lab-ctrl">
                 
           <label>작용 각도 θ (수평 기준) <span id="v2th">30°</span></label>
@@ -412,111 +481,218 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         
         <section class="slide">
           <div class="slide-inner" id="prob_1">
-            <div class="s-eyebrow">SAMPLE PROBLEM 2/1 · Meriam 5판 2D 대표</div>
-            <h2 class="s-title">L형 브래킷 경사력의 바리농 모멘트 계산</h2>
-            <div class="prob-banner">원점 O(0,0)에 고정된 브래킷의 끝점 A(x=4 m, y=2.5 m)에 F = 100 kN이 수평선 아래 30° 방향(우하향)으로 작용한다. 점 O에 대한 모멘트 M₀와 O에서 F 작용선까지의 최단 수직거리 d를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 2-E (워크북 대표) <span class="prob-tag">대표 예제</span></div>
+            <h2 class="s-title">브래킷의 편심 하중 — 모멘트와 작용선의 x절편</h2>
+            <div class="prob-banner">원점 O에 고정된 브래킷의 점 A(3, 2) m에 힘 F = (4, −6) kN이 작용한다. O에 대한 모멘트와 이 힘의 작용선이 x축과 만나는 위치를 구하라.</div>
+            <div class="prob-hint">💡 풀이 방향: 두 성분의 회전 효과를 각각 구한다. 작용선을 따라 옮겨도 모멘트는 보존된다.</div>
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>힘 분해: <span class='math'>Fx = +100 cos30° = +86.60 kN</span>(우측, 시계 −), <span class='math'>Fy = −100 sin30° = −50.00 kN</span>(하향, 시계 −).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>바리농의 정리: <span class='math'>M₀ = −(86.60)(2.5) − (50.00)(4.0) = −216.5 − 200.0 = −416.5 kN·m</span> (시계방향).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>최단 수직 팔길이: <span class='math'>d = |M₀| / F = 416.5 / 100 = 4.165 m</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: M₀ = 416.5 kN·m (시계 ↻),  수직거리 d = 4.17 m</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>바리농의 정리: <span class='math'>M_O = x·F_y − y·F_x = 3(−6) − 2(4) = −18 − 8 = −26 kN·m</span> (시계방향 26 kN·m).</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>작용선이 x축과 만나는 점 (x₀, 0)으로 힘을 미끄러뜨리면 F_x는 팔길이가 0이 되어 소거!</div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>M_O = x₀ · F_y = x₀(−6) = −26</span> → <span class='math'>x₀ = 26 / 6 = 4.33 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: M_O = −26.0 kN·m (시계 ↻),  x절편 = 4.33 m</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="46.0" y1="186.0" x2="392.0" y2="186.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="402.0" y="190.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">x (m)</text><line x1="62.0" y1="202.0" x2="62.0" y2="34.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="62.0" y="26.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">y (m)</text><line x1="62.0" y1="186.0" x2="200.0" y2="94.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><circle cx="62.0" cy="186.0" r="5.5" fill="#0f2942"/><text x="44.0" y="202.0" text-anchor="middle" font-size="13" font-weight="900" fill="#0f2942">O</text><circle cx="200.0" cy="94.0" r="5" fill="#0f2942"/><text x="198.0" y="78.0" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f2942">A(3, 2)</text><line x1="200.0" y1="94.0" x2="260.0" y2="184.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="272.0" y="124.0" text-anchor="start" font-size="12" font-weight="800" fill="#dc2626">F = (4, −6) kN</text><line x1="260.0" y1="184.0" x2="280.0" y2="214.0" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4,4"/><circle cx="261.0" cy="186.0" r="5" fill="#d97706" stroke="#0f2942" stroke-width="1.5"/><text x="268.0" y="212.0" text-anchor="start" font-size="11.5" font-weight="900" fill="#d97706">x절편 = 4.33 m</text><rect x="55.0" y="30.0" width="166.0" height="24" rx="6" fill="#dc2626"/><text x="138.0" y="46.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">M_O = −26 kN·m (↻)</text></svg><div class="svg-cap">그림 2-E. A(3,2) 작용력과 x축 절편 4.33 m</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_2">
-            <div class="s-eyebrow">SAMPLE PROBLEM 2/2 · 등가 힘-우력계</div>
-            <h2 class="s-title">다중 하중 + 집중 우력의 단일 합력 치환</h2>
-            <div class="prob-banner">길이 6 m 보의 x=2 m에 20 kN(↓), x=5 m에 30 kN(↓)과 시계방향 우력 40 kN·m이 작용한다. (1) O(x=0)에서의 등가 힘-우력계, (2) 단일 합력 R의 작용 위치 x̄를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 2/1 (Meriam 5e) <span class="prob-tag">기본 필수</span></div>
+            <h2 class="s-title">L형 브래킷 경사력의 바리농 모멘트와 수직 팔길이</h2>
+            <div class="prob-banner">원점 O(0,0)에 고정된 브래킷 끝점 A(4, 2.5) m에 F = 100 kN이 수평선 아래 30°(우하향) 작용한다. M_O와 최단 수직거리 d를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>합력: <span class='math'>R = 20 + 30 = 50 kN (↓)</span>. (우력은 합력 ΣF에 포함 안 됨!)</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>O점 등가 모멘트: <span class='math'>M₀ = −20(2) − 30(5) − 40 = −230 kN·m</span> (시계 230 kN·m).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>단일 합력 위치: <span class='math'>R · x̄ = |M₀|</span> → <span class='math'>x̄ = 230 / 50 = 4.60 m</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: (1) R = 50 kN(↓), M₀ = 230 kN·m(↻)   (2) x̄ = 4.60 m</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>분해: <span class='math'>Fx = +100 cos30° = +86.6 kN</span>, <span class='math'>Fy = −100 sin30° = −50.0 kN</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>모멘트: <span class='math'>M_O = 4(−50) − 2.5(86.6) = −200 − 216.5 = −416.5 kN·m</span> (시계방향).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>최단 수직 팔길이: <span class='math'>d = |M_O| / F = 416.5 / 100 = 4.17 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: M_O = 416.5 kN·m (↻),  d = 4.17 m</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="36" y="178" width="12" height="44" fill="url(#hatch)" stroke="none"/><line x1="48" y1="178" x2="48" y2="222" stroke="#0f2942" stroke-width="3"/><path d="M58,200 L58,64 L270,64" fill="none" stroke="#0f2942" stroke-width="7.5" stroke-linejoin="round"/><circle cx="58.0" cy="200.0" r="5.5" fill="#2563eb"/><text x="84.0" y="214.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">O(0,0)</text><circle cx="270.0" cy="64.0" r="5" fill="#0f2942"/><text x="270.0" y="48.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">A(4, 2.5)</text><line x1="270.0" y1="64.0" x2="382.0" y2="128.0" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahR)"/><text x="386.0" y="146.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">F = 100 kN</text><line x1="270.0" y1="64.0" x2="368.0" y2="64.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="350.0" y="52.0" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">Fx = 86.6</text><line x1="270.0" y1="64.0" x2="270.0" y2="134.0" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahB)"/><text x="262.0" y="114.0" text-anchor="end" font-size="11" font-weight="800" fill="#2563eb">Fy = 50.0</text><path d="M306.4,85.0 A42,42 0 0,0 312.0,64.0" fill="none" stroke="#059669" stroke-width="1.9"/><text x="326.0" y="83.0" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">30°</text><line x1="58" y1="27" x2="58" y2="37" stroke="#0d9488" stroke-width="1.3"/><line x1="270" y1="27" x2="270" y2="37" stroke="#0d9488" stroke-width="1.3"/><line x1="58" y1="32" x2="270" y2="32" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="164.0" y="27.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">x = 4.0 m</text><line x1="31" y1="64" x2="41" y2="64" stroke="#0d9488" stroke-width="1.3"/><line x1="31" y1="200" x2="41" y2="200" stroke="#0d9488" stroke-width="1.3"/><line x1="36" y1="64" x2="36" y2="200" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="30.0" y="136.0" text-anchor="end" font-size="11" font-weight="800" fill="#0d9488">2.5 m</text></svg><div class="svg-cap">그림 2/1. L형 브래킷의 경사력 직각 분해</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_3">
-            <div class="s-eyebrow">SAMPLE PROBLEM 2/3 · Meriam 5판 3D 외적</div>
-            <h2 class="s-title">3차원 송전탑 지선 케이블 힘 벡터와 원점 모멘트</h2>
-            <div class="prob-banner">꼭대기 A(0, 0, 12) m에서 지면 앵커 B(3, −4, 0) m로 연결된 케이블에 장력 T = 26 kN이 작용한다. (1) 벡터 <b>T</b>, (2) 원점 O에 대한 모멘트 <b>M</b><sub>O</sub>를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 2-3 (워크북 응용) <span class="prob-tag">등가 집중력</span></div>
+            <h2 class="s-title">분산된 두 힘과 우력을 하나의 등가 힘으로 치환</h2>
+            <div class="prob-banner">수평선 위 x = 1 m와 5 m에서 각각 6 kN, 10 kN이 아래로 작용한다. 반시계 방향 우력 8 kN·m도 있다. 하나의 등가 힘과 작용 위치를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>위치벡터: <span class='math'><b>r</b><sub>AB</sub> = 3<b>i</b> − 4<b>j</b> − 12<b>k</b></span>, 길이 <span class='math'>L = √(9+16+144) = 13 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>힘 벡터: <span class='math'><b>T</b> = 26 × (3<b>i</b> − 4<b>j</b> − 12<b>k</b>)/13 = 6<b>i</b> − 8<b>j</b> − 24<b>k</b> [kN]</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>외적 모멘트: <span class='math'><b>M</b><sub>O</sub> = (12<b>k</b>) × (6<b>i</b> − 8<b>j</b> − 24<b>k</b>) = 96<b>i</b> + 72<b>j</b> [kN·m]</span> (크기 120 kN·m).</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: T = 6i − 8j − 24k [kN],  M_O = 96i + 72j [kN·m]</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>합력: <span class='math'>R = 6 + 10 = 16 kN (↓)</span>. (우력은 ΣF에 들어가지 않음!)</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>원점 모멘트(반시계 +): <span class='math'>M_O = −6(1) − 10(5) + 8 = −56 + 8 = −48 kN·m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>단일 합력 위치: <span class='math'>−16 · x_R = −48 → x_R = 3.00 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 등가 합력 R = 16.0 kN (↓),  작용 위치 x = 3.00 m</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="45.0" y1="132.0" x2="395.0" y2="132.0" stroke="#0f2942" stroke-width="5.5" stroke-linecap="round"/><circle cx="65.0" cy="132.0" r="4" fill="#0f2942"/><text x="65.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#64748b">x=0</text><line x1="120.0" y1="58.0" x2="120.0" y2="128.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ahR)"/><text x="120.0" y="46.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">6 kN</text><text x="120.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d9488">1 m</text><line x1="340.0" y1="34.0" x2="340.0" y2="128.0" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ahR)"/><text x="340.0" y="24.0" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">10 kN</text><text x="340.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d9488">5 m</text><path d="M214,96 A24,24 0 1,1 214,132" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#ahA)"/><text x="235.0" y="86.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">+8 kN·m (↺)</text><line x1="230.0" y1="166.0" x2="230.0" y2="212.0" stroke="#2563eb" stroke-width="4.0" stroke-linecap="round" marker-end="url(#ahB)"/><text x="230.0" y="228.0" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">등가 R = 16 kN (x_R = 3.0 m)</text></svg><div class="svg-cap">그림 2-3. 두 하중과 우력의 등가 단일 합력 위치 x_R = 3.0 m</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_4">
-            <div class="s-eyebrow">SAMPLE PROBLEM 2/4 (Beer 12e) · Beer 12판 3D 질점 평형</div>
-            <h2 class="s-title">3차원 공간 3개 케이블로 매달린 200 kg 측정 장비의 장력</h2>
-            <div class="prob-banner">[Beer 12판 §2.5 대표] 천장 A(−3, 0, 4), B(3, 0, 4), C(0, −4, 4) m에서 원점 O(0, 0, 0)에 매달린 무게 W = 2,000 N(−z) 화물을 지지한다. 세 케이블 장력 T_OA, T_OB, T_OC를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE 2/4 (Beer 12e) <span class="prob-tag">3D 질점 평형</span></div>
+            <h2 class="s-title">3차원 공간 3개 케이블로 매달린 2,000 N 장비</h2>
+            <div class="prob-banner">[Beer 12판 §2.5] 천장 A(−3,0,4), B(3,0,4), C(0,−4,4) m에서 원점 O에 매달린 무게 W = 2,000 N 장비의 세 케이블 장력을 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>각 케이블 길이: <span class='math'>L_OA = L_OB = √(3²+4²) = 5 m</span>, <span class='math'>L_OC = √(4²+4²) = 5.657 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>x 평형(<span class='math'>ΣFx=0</span>): 대칭이므로 <span class='math'>−(3/5)T_OA + (3/5)T_OB = 0 → T_OA = T_OB</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>y 평형(<span class='math'>ΣFy=0</span>): A, B는 y=0이므로 <span class='math'>−(4/5.657)T_OC = 0 → T_OC = 0 N</span>! (화물이 AB 평면 아래 있으므로 C줄은 처짐).</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>z 평형(<span class='math'>ΣFz=0</span>): <span class='math'>(4/5)T_OA + (4/5)T_OB = 2000 → 1.6 T_OA = 2000 → T_OA = T_OB = 1,250 N</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: T_OA = T_OB = 1,250 N,  T_OC = 0 N (대칭 평면 위 하중!)</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>길이: <span class='math'>L_OA = L_OB = 5 m, L_OC = 4√2 m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>ΣFx=0</span>: 대칭이므로 <span class='math'>T_OA = T_OB</span>. <span class='math'>ΣFy=0</span>: <span class='math'>−(4/4√2)T_OC = 0 → T_OC = 0 N!</span></div><div class="step-box hidden-step"><span class="step-num">Step 3</span><span class='math'>ΣFz=0</span>: <span class='math'>(4/5)T_OA + (4/5)T_OB = 2000 → T_OA = T_OB = 1,250 N</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: T_OA = T_OB = 1,250 N,  T_OC = 0 N</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="210.0" y1="152.0" x2="124.2" y2="204.8" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="112.2" y="212.8" text-anchor="end" font-size="12.5" font-weight="800" fill="#64748b">x</text><line x1="210.0" y1="152.0" x2="340.0" y2="152.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="352.0" y="156.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">y</text><line x1="210.0" y1="152.0" x2="210.0" y2="47.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="210.0" y="38.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">z</text><circle cx="210.0" cy="152.0" r="6" fill="#0f2942"/><text x="225.0" y="166.0" text-anchor="start" font-size="11" font-weight="900" fill="#0f2942">O(0,0,0)</text><circle cx="110.0" cy="62.0" r="5" fill="#2563eb"/><text x="88.0" y="52.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">A(−3,0,4)</text><circle cx="310.0" cy="62.0" r="5" fill="#2563eb"/><text x="328.0" y="52.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">B(3,0,4)</text><circle cx="185.0" cy="92.0" r="5" fill="#059669"/><text x="185.0" y="76.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">C(0,−4,4)</text><line x1="210.0" y1="152.0" x2="110.0" y2="62.0" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/><line x1="210.0" y1="152.0" x2="310.0" y2="62.0" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/><line x1="210.0" y1="152.0" x2="185.0" y2="92.0" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5,4"/><line x1="210.0" y1="152.0" x2="210.0" y2="216.0" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ahR)"/><text x="252.0" y="214.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#dc2626">W = 2,000 N</text><rect x="294.0" y="177.0" width="104.0" height="22" rx="6" fill="#059669"/><text x="346.0" y="192.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">T_OC = 0 N!</text></svg><div class="svg-cap">그림 2/4. 3차원 대칭 케이블과 영장력 판별</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_5">
+            <div class="s-eyebrow">EXAMPLE 2-4 (워크북 심화) <span class="prob-tag">심화 · 3D 축 투영</span></div>
+            <h2 class="s-title">공간 모멘트 벡터 r×F와 지정 축에 대한 모멘트 투영</h2>
+            <div class="prob-banner">A(2, −1, 3) m에 힘 (4, 2, −5) kN이 작용한다. 원점 모멘트 벡터와 원점에서 (1, 2, 2) 방향으로 향하는 축에 대한 부호 있는 모멘트를 구하라.</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_5')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_5')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_5')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>외적 계산: <span class='math'><b>M</b>_O = (2,−1,3) × (4,2,−5)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>성분별 계산:<br/>• <span class='math'>M_x = (−1)(−5) − (3)(2) = 5 − 6 = −1</span><br/>• <span class='math'>M_y = (3)(4) − (2)(−5) = 12 + 10 = +22</span><br/>• <span class='math'>M_z = (2)(2) − (−1)(4) = 4 + 4 = +8</span> → <span class='math'><b>M</b>_O = (−1, 22, 8) kN·m</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>축 단위벡터: <span class='math'><b>u</b> = (1,2,2) / √(1+4+4) = (1/3, 2/3, 2/3)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>축 모멘트(내적): <span class='math'>M_u = <b>M</b>_O·<b>u</b> = [(−1)(1) + 22(2) + 8(2)] / 3 = 59 / 3 = +19.67 kN·m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: M_O = (−1, 22, 8) kN·m,  M_u = +19.67 kN·m</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="140.0" y1="178.0" x2="62.0" y2="226.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="50.0" y="234.0" text-anchor="end" font-size="12.5" font-weight="800" fill="#64748b">x</text><line x1="140.0" y1="178.0" x2="290.0" y2="178.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="302.0" y="182.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">y</text><line x1="140.0" y1="178.0" x2="140.0" y2="48.0" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ahS)"/><text x="140.0" y="39.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">z</text><circle cx="140.0" cy="178.0" r="5" fill="#0f2942"/><text x="124.0" y="198.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">O</text><line x1="140.0" y1="178.0" x2="286.0" y2="86.0" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahB)"/><text x="210.0" y="112.0" text-anchor="end" font-size="11" font-weight="800" fill="#2563eb">r_OA = (2,−1,3)</text><circle cx="286.0" cy="86.0" r="5" fill="#0f2942"/><text x="294.0" y="80.0" text-anchor="start" font-size="11.5" font-weight="900" fill="#0f2942">A(2,−1,3)</text><line x1="286.0" y1="86.0" x2="384.0" y2="148.0" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ahR)"/><text x="360.0" y="172.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">F=(4,2,−5) kN</text><line x1="140.0" y1="178.0" x2="252.0" y2="34.0" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ahT)"/><text x="258.0" y="24.0" text-anchor="start" font-size="11.5" font-weight="800" fill="#0d9488">축 n=(1,2,2)/3</text><rect x="208.0" y="204.0" width="220.0" height="24" rx="6" fill="#0f2942"/><text x="318.0" y="220.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">M_O = (−1, 22, 8) · M_u = +19.7</text></svg><div class="svg-cap">그림 2-4. 3D 외적 모멘트 M_O와 지정 축 u로의 내적 투영</div></div></div>
             </div>
           </div>
         </section>
         
     <section class="slide">
       <div class="slide-inner">
-        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
-        <h2 class="s-title">Ch.02 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈 (6문항)</div>
+        <h2 class="s-title">Ch.02 연습문제 &amp; 개념 체크 (클릭 즉시 채점)</h2>
         <div class="quiz-grid">
         <div class="q-card">
-          <div class="q-title">Q1. 크기 100 kN 힘이 기울기 3:4:5(가로3, 세로4)로 제1사분면 작용 시 Fy는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">60 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">75 kN</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">80 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">86.6 kN</button></div>
-          <div id="qexp_1" class="q-exp">💡 해설: 세로 비율이 4/5이므로 Fy = 100 × (4/5) = 80 kN.</div>
+          <div class="q-title"><span class="q-badge">2-1</span>Q1. 한 고리에 힘 (5, 2) kN과 (−8, 2) kN이 동시 작용 시 합력 크기와 방향각은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">5 kN, 53.1°</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">5 kN, 126.9°</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">13 kN, 126.9°</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">5 kN, −53.1°</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: R=(−3, 4) kN → 크기 √(9+16)=5 kN, 제2사분면이므로 180°−53.1° = 126.9°!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q2. 우력(Couple)에 대한 설명 중 틀린 것은?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">합력은 항상 0이다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">자유 벡터이다</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">기준점이 바뀌면 크기가 변한다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">순수 회전만 일으킨다</button></div>
-          <div id="qexp_2" class="q-exp">💡 해설: 우력은 자유 벡터이므로 어느 기준점을 잡아도 크기 M=Fd가 동일합니다.</div>
+          <div class="q-title"><span class="q-badge">2-2</span>Q2. 수평 막대 x=0에서 350 N↓, x=0.8 m에서 350 N↑ 작용 시 합력과 우력은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">700 N, 280 N·m</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">0 N, +280 N·m(↺)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">0 N, −280 N·m(↻)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">350 N, 0 N·m</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: 합력 R = −350+350 = 0. 우력 = 350×0.8 = +280 N·m (반시계 회전!).</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q3. 점 A(2m, 3m)에 Fx = 10 kN(→), Fy = 20 kN(↑) 작용 시 원점 모멘트 M₀는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">+10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">+70 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">−10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">+40 kN·m</button></div>
-          <div id="qexp_3" class="q-exp">💡 해설: M₀ = x·Fy − y·Fx = 2(20) − 3(10) = +10 kN·m (반시계).</div>
+          <div class="q-title"><span class="q-badge">분해</span>Q3. 기울기 3:4:5(가로3, 세로4)인 100 kN 힘의 y성분은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">60 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">75 kN</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">80 kN</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">86.6 kN</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: Fy = 100 × (4/5) = 80 kN.</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q4. 3D 힘의 방향코사인 cosθx=0.6, cosθy=0.8일 때 cosθz는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">0</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">0.5</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">0.6</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">1.0</button></div>
-          <div id="qexp_4" class="q-exp">💡 해설: 0.6² + 0.8² + cos²θz = 1 → cosθz = 0 (xy 평면 위 힘).</div>
+          <div class="q-title"><span class="q-badge">우력</span>Q4. 우력(Couple)의 성질 중 틀린 것은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">합력이 0이다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">자유 벡터다</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">기준점에 따라 크기가 변한다</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">순수 회전만 유발한다</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: 우력은 자유 벡터이므로 어느 점을 기준으로 잡아도 크기 M=Fd가 같습니다.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">바리농</span>Q5. A(2m, 3m)에 Fx=10 kN(→), Fy=20 kN(↑) 작용 시 M_O는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_5')">+10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">+70 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">−10 kN·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">+40 kN·m</button></div>
+          <div id="qexp_5" class="q-exp">💡 해설: M_O = xFy − yFx = 2(20) − 3(10) = +10 kN·m (반시계).</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">3D</span>Q6. cosθx=0.6, cosθy=0.8일 때 cosθz 값은?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_6')">0</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">0.5</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">0.6</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">1.0</button></div>
+          <div id="qexp_6" class="q-exp">💡 해설: 0.6² + 0.8² + cos²θz = 1 → cosθz = 0.</div>
         </div>
         </div>
       </div>
@@ -525,19 +701,34 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide">
       <div class="slide-inner">
         <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
-        <h2 class="s-title">Ch.02 핵심 공식 &amp; 시험 포인트</h2>
+        <h2 class="s-title">Ch.02 핵심 공식 &amp; 시험장 점검 항목</h2>
         <table class="ppt-tbl">
           <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
-          <tbody><tr><td><strong>바리농의 정리</strong></td><td class='math'>M₀ = F·d = x·Fy − y·Fx</td><td>경사력 모멘트 3초 해법</td></tr><tr><td><strong>우력 & 편심 이동</strong></td><td class='math'>C = F·d,  편심(P,e) ≡ 중심 P + 우력 Pe</td><td>자유 벡터, ΣF에는 포함 안 됨</td></tr><tr><td><strong>3D 단위벡터</strong></td><td class='math'><b>F</b> = F(<b>r</b>/L),  Σcos²θ = 1</td><td>좌표 차이 Δx, Δy, Δz로 직행</td></tr><tr><td><strong>3D 외적·축 모멘트</strong></td><td class='math'><b>M</b><sub>O</sub> = <b>r</b>×<b>F</b>,  M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td><td>행렬식 전개, 부호 주의</td></tr></tbody>
+          <tbody><tr><td><strong>바리농의 정리</strong></td><td class='math'>M_O = F·d = x·Fy − y·Fx</td><td>반시계(+), 시계(−) 규약</td></tr><tr><td><strong>우력 & 등가 이동</strong></td><td class='math'>C = F·d,  편심(P,e) ≡ 중심 P + 우력 Pe</td><td>우력은 ΣF에 포함 금지!</td></tr><tr><td><strong>3D 외적 모멘트</strong></td><td class='math'><b>M</b>_O = <b>r</b> × <b>F</b></td><td>부호(−j항) 실수 주의</td></tr><tr><td><strong>지정 축 모멘트</strong></td><td class='math'>M_u = (<b>r</b> × <b>F</b>) · <b>u</b></td><td>u는 반드시 크기 1인 단위벡터</td></tr></tbody>
         </table>
-        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 우력 모멘트(kN·m)를 힘 평형식(ΣFx, ΣFy)에 실수로 더하지 마세요! 우력은 오직 모멘트 식(ΣM)에만 들어갑니다.</div>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 우력(kN·m)을 힘 평형식(ΣFx, ΣFy)에 더하거나, 2-1번처럼 2사분면 각도(126.9°)를 1사분면(53.1°)으로 적지 않도록 꼭 화살표를 그려 확인하세요!</div>
+        
       </div>
     </section>
     
 </main>
 
+<div id="formulaModal" class="modal-backdrop" onclick="if(event.target===this) toggleFormulaModal(false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📐 부록 C · D — 정역학 공식과 SI 단위표 (상시 참조)</h3>
+      <button class="modal-close" onclick="toggleFormulaModal(false)">✕ 닫기 (ESC)</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--fg-muted);margin-bottom:10px;">부호 규약: 오른쪽(+), 위쪽(+), 반시계 회전(+) · 3차원 오른손 좌표계 · 표준 중력가속도 g = 9.81 m/s²</p>
+    <table class="ppt-tbl">
+      <thead><tr><th style="width:22%">분류</th><th style="width:38%">핵심 공식</th><th style="width:40%">사용 팁 및 주의사항</th></tr></thead>
+      <tbody><tr><td><strong>벡터와 방향</strong></td><td class='math'>u = r / |r| · F = T u · 축방향 성분 = F · u</td><td>끝점−시작점 좌표를 길이로 나눈 뒤 힘 크기 곱함</td></tr><tr><td><strong>평면 모멘트</strong></td><td class='math'>M = x F<sub>y</sub> − y F<sub>x</sub></td><td>공간에서는 <b>M</b> = <b>r</b> × <b>F</b>, 축 모멘트 M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td></tr><tr><td><strong>강체의 평형</strong></td><td class='math'>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>O</sub>=0</td><td>3D에서는 3축 힘 + 3축 모멘트 (총 6개 방정식)</td></tr><tr><td><strong>분포하중 · 수압</strong></td><td class='math'>R = ∫w dx · x<sub>R</sub> = (∫xw dx)/R</td><td>정수압 p = γh (물 γ = 9.81 kN/m³), 삼각형 도심 h/3</td></tr><tr><td><strong>마찰</strong></td><td class='math'>|F| ≤ μ<sub>s</sub> N · T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup></td><td>임박 운동 시만 F=μ<sub>s</sub>N, β는 반드시 라디안(rad)!</td></tr><tr><td><strong>가상일 · 에너지</strong></td><td class='math'>Σ(<b>F</b>·δ<b>r</b>) + Σ(M δθ) = 0</td><td>보존계 평형 dV/dθ = 0, 안정 d²V/dθ² &gt; 0</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>면적 I = I<sub>G</sub> + A d² / 질량 I = I<sub>G</sub> + m d²</td><td>반드시 자체 도심축 I<sub>G</sub>에서 출발!</td></tr><tr><td><strong>도심축 기본 공식</strong></td><td class='math'>사각 bh³/12 · 원 πD⁴/64 · 가는막대 mL²/12</td><td>원판 ½mR² · 얇은 고리 mR² · 삼각형 bh³/36</td></tr><tr><td><strong>단위 환산</strong></td><td class='math'>1 kN = 1000 N · 1 MPa = 1 N/mm²</td><td>1 kN·m = 10⁶ N·mm · 1 m⁴ = 10¹² mm⁴</td></tr><tr><td><strong>삼각함수 · 각도</strong></td><td class='math'>sin 30° = 1/2 · cos 30° = √3/2 · 180° = π rad</td><td>기울기 삼각형 3:4:5, 5:12:13 즉시 분수 대입</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
 <footer class="hud-bot">
-  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div style="font-size:12px;color:var(--fg-muted)">← / → / Space 슬라이드 이동 · ESC 팝업 닫기</div>
   <div id="navDots" class="nav-dots"></div>
   <div class="nav-arrows">
     <button class="hud-btn" onclick="prev()">◀ 이전</button>
@@ -559,7 +750,7 @@ function playTone(freq, dur, type='sine') {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.setValueAtTime(0.055, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(); osc.stop(ctx.currentTime + dur);
@@ -587,7 +778,7 @@ function go(idx) {
   document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
   document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
   document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
-  playTone(520, 0.06, 'triangle');
+  playTone(520, 0.05, 'triangle');
   if (window.onSlideEnter) window.onSlideEnter(cur);
 }
 function next() { go(cur + 1); }
@@ -606,6 +797,12 @@ function toggleSfx() {
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
+}
+function toggleFormulaModal(force) {
+  const m = document.getElementById('formulaModal');
+  if (!m) return;
+  if (typeof force === 'boolean') m.classList.toggle('open', force);
+  else m.classList.toggle('open');
 }
 
 function revealNext(probId) {
@@ -631,17 +828,19 @@ function checkQ(btn, isOk, expId) {
   parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
   if (isOk) {
     btn.classList.add('correct');
-    playTone(880, 0.12, 'sine');
+    playTone(880, 0.11, 'sine');
   } else {
     btn.classList.add('wrong');
     parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
-    playTone(220, 0.16, 'sawtooth');
+    playTone(220, 0.15, 'sawtooth');
   }
   document.getElementById(expId).classList.add('show');
 }
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleFormulaModal(false); return; }
   if (e.target.tagName === 'INPUT') return;
+  if (document.getElementById('formulaModal')?.classList.contains('open')) return;
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
@@ -668,34 +867,29 @@ go(0);
           document.getElementById('v2f').textContent = F + ' kN';
           const rad = th * Math.PI / 180;
           const Fx = F * Math.cos(rad), Fy = F * Math.sin(rad);
-          const x = 4.0, y = 2.0;
-          const Mo = x * Fy - y * Fx;
-          ctx.clearRect(0,0,580,290);
-          const ox = 90, oy = 235, ax = 330, ay = 115;
-          // L-bracket
-          ctx.strokeStyle='#1e293b'; ctx.lineWidth=10; ctx.lineJoin='round';
+          const Mo = 4 * Fy - 2 * Fx;
+          ctx.clearRect(0,0,580,300);
+          const ox = 90, oy = 240, ax = 330, ay = 120;
+          ctx.strokeStyle='#0f2942'; ctx.lineWidth=10; ctx.lineJoin='round';
           ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox,ay); ctx.lineTo(ax,ay); ctx.stroke();
-          ctx.fillStyle='#1e3a8a'; ctx.beginPath(); ctx.arc(ox,oy,7,0,7); ctx.fill();
+          ctx.fillStyle='#2563eb'; ctx.beginPath(); ctx.arc(ox,oy,7,0,7); ctx.fill();
           ctx.font='bold 14px sans-serif'; ctx.fillText('O(0,0)', ox-22, oy+22);
           ctx.fillText('A(4m, 2m)', ax-25, ay-14);
-          // Vector F
-          const sc = 1.1;
-          const ex = ax + Fx*sc, ey = ay - Fy*sc;
+          const sc = 1.08, ex = ax + Fx*sc, ey = ay - Fy*sc;
           ctx.strokeStyle='#dc2626'; ctx.fillStyle='#dc2626'; ctx.lineWidth=4;
           ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ey); ctx.stroke();
           const a = Math.atan2(ey-ay, ex-ax);
           ctx.beginPath(); ctx.moveTo(ex,ey);
           ctx.lineTo(ex-12*Math.cos(a-0.38), ey-12*Math.sin(a-0.38));
           ctx.lineTo(ex-12*Math.cos(a+0.38), ey-12*Math.sin(a+0.38)); ctx.closePath(); ctx.fill();
-          // Fx, Fy dashed
           ctx.strokeStyle='#2563eb'; ctx.lineWidth=2.5;
           ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ex,ay); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(ax,ey); ctx.stroke();
           ctx.fillStyle='#0f172a'; ctx.fillText('F='+F+'kN', ex+8, ey);
           const dir = Mo >= 0 ? '반시계(↺, +)' : '시계(↻, −)';
           document.getElementById('roCh2').innerHTML =
-            `Fx = ${Fx.toFixed(1)} kN, &nbsp; Fy = ${Fy.toFixed(1)} kN<br/>`+
-            `M₀ = x·Fy − y·Fx = 4(${Fy.toFixed(1)}) − 2(${Fx.toFixed(1)})<br/>`+
+            `Fx = ${Fx.toFixed(1)} kN · Fy = ${Fy.toFixed(1)} kN<br/>`+
+            `M₀ = 4(${Fy.toFixed(1)}) − 2(${Fx.toFixed(1)})<br/>`+
             `<span style="color:var(--accent);font-size:17px;">M₀ = ${Mo.toFixed(1)} kN·m (${dir})</span>`;
         }
         window.onSlideEnter = () => drawLab2();

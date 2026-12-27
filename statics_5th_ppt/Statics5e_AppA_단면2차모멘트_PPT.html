@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App.A 단면 2차 모멘트 (Area Moments of Inertia) — 정역학 5판 인터랙티브 PPT</title>
+<title>App.A 면적 관성모멘트 (단면 2차 모멘트) — 정역학 통합 인터랙티브 PPT</title>
 <style>
 :root {
   --bg: #070B12;
   --bg-elev: #0E1522;
-  --bg-card: rgba(15, 23, 38, 0.88);
+  --bg-card: rgba(15, 23, 38, 0.90);
   --fg: #F8FAFC;
   --fg-muted: #94A3B8;
   --line: rgba(255, 255, 255, 0.14);
@@ -25,28 +25,28 @@
   --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
 }
 html[data-theme="light"] {
-  --bg: #F6F8FB;
+  --bg: #F4F7FA;
   --bg-elev: #FFFFFF;
-  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card: rgba(255, 255, 255, 0.97);
   --fg: #0F172A;
   --fg-muted: #475569;
   --line: rgba(15, 23, 42, 0.13);
-  --line-strong: rgba(15, 23, 42, 0.28);
+  --line-strong: rgba(15, 23, 42, 0.26);
   --accent: #EA580C;
-  --accent-soft: rgba(234, 88, 12, 0.11);
+  --accent-soft: rgba(234, 88, 12, 0.10);
   --blue: #1D4ED8;
   --teal: #0F766E;
   --red: #DC2626;
   --green: #15803D;
   --amber: #B45309;
-  --shadow: 0 18px 44px rgba(15,23,42,0.12);
+  --shadow: 0 18px 44px rgba(15,23,42,0.10);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; height: 100%; overflow: hidden;
   background: var(--bg); color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16.5px;
   -webkit-font-smoothing: antialiased;
   transition: background .3s ease, color .3s ease;
 }
@@ -55,192 +55,232 @@ html, body {
 .hud-top {
   position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 22px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(7,11,18,0.88);
+  background: rgba(7,11,18,0.90);
   backdrop-filter: blur(12px);
 }
-html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
-.hud-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
-.hud-badge { background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 900; }
-.hud-controls { display: flex; align-items: center; gap: 8px; }
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.94); }
+.hud-brand { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; min-width: 0; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+.hud-sub { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.hud-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .hud-btn {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none;
+  padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none; white-space: nowrap;
 }
 .hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 4px; }
+.hud-btn.accent-outline { border-color: var(--teal); color: var(--teal); }
+.hud-btn.accent-outline:hover { background: var(--teal); color: #071318; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 2px; }
 
 /* Progress Rail */
 .progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--teal), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
 
 /* Slide Deck */
 .deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
 .slide {
   position: absolute; inset: 0;
-  padding: 26px 46px 24px;
+  padding: 20px 38px 24px;
   display: flex; flex-direction: column;
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(14px);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s linear .42s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s linear .38s;
   overflow-y: auto;
 }
 .slide.active {
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateY(0);
-  transition: opacity .42s ease, transform .45s cubic-bezier(.22,1,.36,1), visibility 0s;
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s;
 }
-.slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; }
+.slide-inner { max-width: 1260px; width: 100%; margin: 0 auto; }
 
 /* Typography */
-.s-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-.s-title { font-size: clamp(26px, 3vw, 38px); font-weight: 900; line-height: 1.22; margin-bottom: 14px; letter-spacing: -0.02em; }
-.s-lead { font-size: 17.5px; color: var(--fg-muted); line-height: 1.65; margin-bottom: 18px; }
+.s-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+.s-title { font-size: clamp(23px, 2.7vw, 34px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+.s-lead { font-size: 16.5px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
 
 /* Cover Slide */
 .cover-wrap {
-  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: center;
-  min-height: calc(100vh - 165px);
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
+  min-height: calc(100vh - 155px);
 }
 .cover-kicker {
   display: inline-block; background: var(--accent-soft); color: var(--accent);
   border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
-  font-size: 13px; font-weight: 800; margin-bottom: 14px;
+  font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
 }
-.cover-h1 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
-.cover-eng { font-size: 18px; color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+.cover-h1 { font-size: clamp(32px, 4.1vw, 50px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; word-break: keep-all; }
+.cover-eng { font-size: 17px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+.cover-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-pill {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 5px 13px; font-size: 12.5px; font-weight: 800; color: var(--teal);
+}
 .cover-btn {
   display: inline-flex; align-items: center; gap: 10px;
   background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
-  border: none; padding: 14px 28px; border-radius: 12px;
-  font-size: 18px; font-weight: 900; cursor: pointer; font-family: inherit;
+  border: none; padding: 13px 28px; border-radius: 12px;
+  font-size: 17.5px; font-weight: 900; cursor: pointer; font-family: inherit;
   box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
 }
 .cover-btn:hover { transform: translateY(-2px); }
 .cover-card {
   background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
-  padding: 22px 24px; box-shadow: var(--shadow);
+  padding: 18px 20px; box-shadow: var(--shadow);
 }
-.cover-card h3 { font-size: 16px; color: var(--blue); margin-bottom: 10px; font-weight: 800; }
-.cover-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg); }
+.cover-hero-svg {
+  background: #EEF6F5; border-radius: 12px; padding: 6px; margin-bottom: 14px;
+  border: 1px solid rgba(13,148,136,0.35);
+}
+.cover-hero-svg svg { width: 100%; height: auto; display: block; max-height: 220px; }
+.cover-card h3 { font-size: 14.5px; color: var(--blue); margin: 8px 0 6px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.8px; color: var(--fg); line-height: 1.45; }
 .cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
 
 /* Content Layouts */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 20px; align-items: start; }
 .card {
   background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  padding: 16px 19px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
 }
-.card h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
-.card p, .card li { font-size: 16px; line-height: 1.65; color: var(--fg); }
-.card ul, .card ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+.card h3 { font-size: 17px; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.card p, .card li { font-size: 15px; line-height: 1.6; color: var(--fg); }
+.card ul, .card ol { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; }
 
 .svg-stage {
-  background: #FFFDF8; border: 2px solid var(--line-strong); border-radius: 16px;
-  padding: 14px; text-align: center;
+  background: #EEF6F5; border: 2px solid #b8d3cf; border-radius: 16px;
+  padding: 10px 12px 8px; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,0.18);
 }
 .svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.svg-cap { font-size: 13.5px; color: #334155; font-weight: 700; margin-top: 6px; }
+.svg-cap { font-size: 12.8px; color: #0f2942; font-weight: 800; margin-top: 6px; }
 
 .formula-bar {
   background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
   border: 2px solid var(--blue); border-radius: 12px;
-  padding: 13px 18px; margin: 14px 0;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 16px; margin: 12px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
-.f-eq { font-family: var(--font-math); font-size: 21px; font-weight: 900; color: var(--fg); }
-.f-tag { background: var(--blue); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.f-eq { font-family: var(--font-math); font-size: 18.5px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
 .callout {
-  border-radius: 12px; padding: 13px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.6;
+  border-radius: 11px; padding: 11px 14px; margin-top: 10px; font-size: 14.2px; line-height: 1.55;
 }
 .callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
 .callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
 .callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
 
 /* Tables */
-table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
-table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 10px 12px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
-table.ppt-tbl td { padding: 9px 12px; border: 1px solid var(--line); line-height: 1.5; }
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 8px 10px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 7px 10px; border: 1px solid var(--line); line-height: 1.45; }
 
 /* Worked Problem Slide (Step-by-step Reveal) */
 .prob-banner {
-  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
-  padding: 14px 18px; margin-bottom: 14px; font-size: 16.5px; line-height: 1.6; font-weight: 600;
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 13px;
+  padding: 12px 16px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.55; font-weight: 600;
+}
+.prob-hint {
+  font-size: 13.5px; color: var(--teal); font-weight: 700; margin-bottom: 8px;
 }
 .step-box {
   background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
-  border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-size: 16px; line-height: 1.6;
-  transition: all .25s ease;
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14.8px; line-height: 1.55;
 }
 .step-box.hidden-step { display: none; }
 .step-num {
-  display: inline-block; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 900;
-  padding: 2px 9px; border-radius: 5px; margin-right: 8px;
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 900;
+  padding: 2px 8px; border-radius: 5px; margin-right: 7px;
 }
 .ans-box {
   background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
-  border-radius: 12px; padding: 13px 18px; font-size: 17px; font-weight: 900; margin-top: 10px;
+  border-radius: 11px; padding: 11px 16px; font-size: 15.5px; font-weight: 900; margin-top: 8px;
 }
 .ans-box.hidden-step { display: none; }
-.reveal-bar { display: flex; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+.reveal-bar { display: flex; gap: 8px; margin: 6px 0 12px; flex-wrap: wrap; }
 .rev-btn {
-  background: var(--accent); color: #fff; border: none; padding: 8px 16px;
-  border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+  background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit;
 }
 .rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+.prob-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(45,212,191,0.18); color: var(--teal); margin-left: 8px; vertical-align: middle;
+}
 
 /* Interactive Lab Box */
 .lab-panel {
   background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
-  padding: 18px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center;
+  padding: 16px 20px; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 20px; align-items: center;
 }
-.lab-canvas { width: 100%; height: 290px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
-.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 800; margin-bottom: 5px; color: var(--fg); }
-.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; cursor: pointer; }
+.lab-canvas { width: 100%; height: 300px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 13px; cursor: pointer; }
 .lab-readout {
   background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
-  padding: 12px 14px; font-size: 15.5px; font-weight: 800; line-height: 1.65;
+  padding: 11px 13px; font-size: 14.5px; font-weight: 800; line-height: 1.6;
 }
 
-/* CBT Quiz Slide */
-.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* CBT Quiz Slide (6 items compact 2-col) */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .q-card {
-  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 14px;
-  padding: 15px 17px; display: flex; flex-direction: column; gap: 9px;
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 13px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 7px;
 }
-.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.5; }
-.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.q-title { font-size: 14px; font-weight: 800; line-height: 1.45; }
+.q-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .q-opt {
   background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
-  padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  padding: 6px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
   cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
 }
 .q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
 .q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
 .q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
-.q-exp { font-size: 13.5px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp { font-size: 12.6px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
 .q-exp.show { display: block; }
+
+/* Formula & Units Modal (Appendix C·D) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgba(2,6,14,0.78);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-elev); border: 1.5px solid var(--teal); border-radius: 18px;
+  max-width: 920px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 22px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { font-size: 20px; font-weight: 900; color: var(--teal); }
+.modal-close {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); color: #fff; }
 
 /* Bottom Nav Bar */
 .hud-bot {
   position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 22px; border-top: 1px solid var(--line);
-  background: rgba(7,11,18,0.88); backdrop-filter: blur(10px);
+  background: rgba(7,11,18,0.90); backdrop-filter: blur(10px);
 }
-html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
-.nav-dots { display: flex; gap: 6px; align-items: center; overflow-x: auto; max-width: 60%; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
-.dot.active { width: 24px; border-radius: 999px; background: var(--accent); }
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.94); }
+.nav-dots { display: flex; gap: 5px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 22px; border-radius: 999px; background: var(--accent); }
 .nav-arrows { display: flex; gap: 8px; }
 .math { font-family: var(--font-math); font-weight: 800; }
 
-@media (max-width: 900px) {
-  .slide { padding: 18px 18px 20px; }
+@media (max-width: 960px) {
+  .slide { padding: 14px 16px 20px; }
+  .hud-sub { display: none; }
   .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -249,12 +289,12 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
 <header class="hud-top">
   <div class="hud-brand">
     <span class="hud-badge">App.A</span>
-    <span>단면 2차 모멘트 (Area Moments of Inertia)</span>
-    <span style="opacity:.4">|</span>
-    <span style="font-size:12.5px;color:var(--fg-muted)">Meriam &amp; Kraige 5th Ed.</span>
+    <span>면적 관성모멘트 (단면 2차 모멘트)</span>
+    <span class="hud-sub">| Meriam 5·9판 + Beer 12판 통합</span>
   </div>
   <div class="hud-controls">
-    <span id="hudCounter" class="hud-counter">01 / 09</span>
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
+    <button class="hud-btn accent-outline" onclick="toggleFormulaModal()">📐 공식·단위표(C·D)</button>
     <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
     <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
     <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
@@ -268,39 +308,77 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide active">
       <div class="slide-inner cover-wrap">
         <div>
-          <span class="cover-kicker">11주차 (Week 11 · 재료역학 핵심) · Meriam &amp; Kraige 5th Ed.</span>
-          <h1 class="cover-h1">App.A.<br/>단면 2차 모멘트 (Area Moments of Inertia)</h1>
-          <div class="cover-eng">Appendix A. Area Moments of Inertia (A/1 ~ A/4)</div>
-          <p class="s-lead">휨 강성 I = bh³/12, 평행축 정리, 조합단면(T·I·Box), 극관성모멘트 J, 회전반경 r, 관성승적과 모어원</p>
+          <span class="cover-kicker">11주차 (Week 11 · 재료역학 핵심) · Meriam 5·9판 + Beer 12판 통합</span>
+          <h1 class="cover-h1">App.A.<br/>면적 관성모멘트 (단면 2차 모멘트)</h1>
+          <div class="cover-eng">Appendix A. Area Moments of Inertia (Meriam App.A · Beer Ch.9.1~9.4)</div>
+          <p class="s-lead">휨 강성 I = bh³/12, 평행축 정리, T형·중공 원형·편심 개구부 조합단면 및 관성 모어원</p>
+          <div class="cover-stats">
+            <span class="stat-pill">📐 벡터 삽도 8장</span>
+            <span class="stat-pill">📝 상세 예제 4선</span>
+            <span class="stat-pill">✅ CBT 퀴즈 6문항</span>
+            <span class="stat-pill">🎮 실시간 실험실</span>
+          </div>
           <button class="cover-btn" onclick="next()">강의 시작 →</button>
         </div>
         <div class="cover-card">
-          <h3>📑 교재 5판 목차 구성</h3>
-          <ul class="cover-list" style="margin-bottom:16px;"><li>A/2 Rectangular & Polar Moments of Inertia (I_x, I_y, J)</li><li>Radius of Gyration (회전반경 r) & Parallel-Axis Theorem</li><li>A/3 Composite Areas (T형 · I형 · 중공 박스 단면)</li><li>A/4 Products of Inertia (I_xy), Rotation & Mohr's Circle of Inertia</li></ul>
+          <div class="cover-hero-svg"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="52" y="28" width="44" height="114" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.4"/><line x1="32.0" y1="85.0" x2="116.0" y2="85.0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5,3"/><text x="74.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">세워 쓰기</text><text x="74.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#059669">I_x = 4배 강함!</text><rect x="148" y="63" width="114" height="44" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/><line x1="134.0" y1="85.0" x2="276.0" y2="85.0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5,3"/><text x="205.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">눕혀 쓰기</text><text x="205.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#dc2626">I_y = 1/4</text><path d="M312,30 L402,30 L402,48 L366,48 L366,122 L402,122 L402,140 L312,140 L312,122 L348,122 L348,48 L312,48 Z" fill="#d9ece9" stroke="#0f2942" stroke-width="2.2"/><text x="357.0" y="162.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">H형강 효율</text><text x="357.0" y="180.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">A·d² 극대화!</text></svg></div>
+          <h3>📑 단원 목차</h3>
+          <ul class="cover-list"><li>A/2 기본 도형(직사각·삼각·원) I, 극관성 J & 회전반경 r</li><li>A/3 평행축 정리(I = I_G + Ad²) & 조합단면·개구부 뺄셈법</li><li>A/4 관성승적(I_xy), 주축 & 관성 모어원 (Beer Ch.9.4)</li><li>실시간 보 폭·높이 & 90° 회전 휨 강성 실험실</li><li>상세 예제 4선 (A-E, A-3, 심화 A-4, Beer A/3) + CBT 6문항</li></ul>
           <h3>🎯 핵심 학습 목표</h3>
-          <ul class="cover-list"><li>재료 특성(E)과 단면 특성(A, I, Z, r)을 구분하고 기본 도형 I를 암기한다.</li><li>평행축 정리(I = Ī + Ad²)로 T형·I형·박스 조합단면의 I_x를 무오류 계산한다.</li><li>관성승적(I_xy)과 주축(Principal Axes) 및 모어원 변환을 이해한다.</li></ul>
+          <ul class="cover-list"><li>재료 특성(E)과 단면 특성(A, I, Z, r)을 명확히 구분하고 기본 공식 I를 암기한다.</li><li>T형 단면·중공 원형·편심 개구부 단면의 도심과 도심축 I_x를 무오류로 계산한다.</li><li>모어원(Mohr's Circle of Inertia)으로 비대칭 단면의 주축 I_max, I_min을 구한다.</li></ul>
         </div>
       </div>
     </section>
     
         <section class="slide">
           <div class="slide-inner">
-            <div class="s-eyebrow">§ A/2 · DEFINITIONS & PARALLEL-AXIS THEOREM</div>
-            <h2 class="s-title">단면 2차 모멘트(I) · 평행축 정리 · J와 r</h2>
+            <div class="s-eyebrow">§ A/2 · STANDARD SHAPES, J & RADIUS OF GYRATION</div>
+            <h2 class="s-title">기본 도형 도심축 단면 2차 모멘트 & J, r</h2>
             
-            <div class="formula-bar">
-              <span class="f-eq">I<sub>x</sub> = Ī<sub>x</sub> + A d<sub>y</sub>² &nbsp;|&nbsp; J = I<sub>x</sub> + I<sub>y</sub> &nbsp;|&nbsp; r = √(I / A)</span>
-              <span class="f-tag">반드시 자체 도심축 Ī에서 출발!</span>
-            </div>
-            <div class="card">
-              <table class="ppt-tbl">
-                <thead><tr><th>기본 도형</th><th>면적 A</th><th>도심축 I<sub>x</sub></th><th>밑변축 I<sub>base</sub></th><th>핵심 특징</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>직사각형 (b×h)</strong></td><td>bh</td><td class="math">bh³ / 12</td><td class="math">bh³ / 3</td><td>높이 h를 2배 키우면 I는 <strong>8배</strong>!</td></tr>
-                  <tr><td><strong>삼각형 (b×h)</strong></td><td>½bh</td><td class="math">bh³ / 36</td><td class="math">bh³ / 12</td><td>도심은 밑변 위 h/3</td></tr>
-                  <tr><td><strong>원형 (지름 d)</strong></td><td>πd²/4</td><td class="math">πd⁴ / 64</td><td>—</td><td>극관성모멘트 J = πd⁴/32, r = d/4</td></tr>
-                </tbody>
-              </table>
+            <div class="grid-2-wide">
+              <div class="card">
+                <div class="formula-bar">
+                  <span class="f-eq">J = I<sub>x</sub> + I<sub>y</sub> &nbsp;|&nbsp; r = √(I / A)</span>
+                  <span class="f-tag">비틀림(J) · 좌굴(r)</span>
+                </div>
+                <table class="ppt-tbl">
+                  <thead><tr><th>도형</th><th>도심 I<sub>x</sub></th><th>밑변축</th><th>핵심</th></tr></thead>
+                  <tbody>
+                    <tr><td>직사각형(b×h)</td><td class="math">bh³/12</td><td class="math">bh³/3</td><td>h 2배 → I <strong>8배!</strong></td></tr>
+                    <tr><td>삼각형(b×h)</td><td class="math">bh³/36</td><td class="math">bh³/12</td><td>도심: 밑변 위 h/3</td></tr>
+                    <tr><td>원형(D)</td><td class="math">πD⁴/64</td><td>—</td><td>J=πD⁴/32, r=D/4</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="34" y="48" width="68" height="108" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><line x1="18.0" y1="102.0" x2="118.0" y2="102.0" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,3"/><text x="68.0" y="182.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">직사각형</text><text x="68.0" y="200.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">bh³ / 12</text><polygon points="154,156 266,156 210,48" fill="#d9ece9" stroke="#0f2942" stroke-width="2.2"/><line x1="144.0" y1="120.0" x2="276.0" y2="120.0" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,3"/><text x="210.0" y="182.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">삼각형</text><text x="210.0" y="200.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0d9488">bh³ / 36</text><circle cx="356.0" cy="102.0" r="52" fill="#fef3c7" stroke="#0f2942" stroke-width="2.2"/><line x1="290.0" y1="102.0" x2="422.0" y2="102.0" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4,3"/><text x="356.0" y="182.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">원형 (d)</text><text x="356.0" y="200.0" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">πd⁴ / 64</text><rect x="86.0" y="214.0" width="268.0" height="20" rx="6" fill="#0f2942"/><text x="220.0" y="228.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">모든 도형의 I는 항상 양수(+), 단위 mm⁴</text></svg><div class="svg-cap">그림 A.1 기본 도형 도심축 단면 2차 모멘트 비교</div></div>
             </div>
             
           </div>
@@ -308,27 +386,71 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         
         <section class="slide">
           <div class="slide-inner">
-            <div class="s-eyebrow">§ A/3 ~ A/4 · COMPOSITE AREAS, I_xy & MOHR'S CIRCLE</div>
-            <h2 class="s-title">조합단면 4단계 & 관성승적(I_xy) · 주축 모어원</h2>
+            <div class="s-eyebrow">§ A/3 · PARALLEL-AXIS THEOREM & COMPOSITE AREAS</div>
+            <h2 class="s-title">평행축 정리 (슈타이너 정리) & 조합단면 4단계</h2>
             
-            <div class="grid-2">
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>조합단면 I 계산 4단계</h3>
+                <div class="formula-bar">
+                  <span class="f-eq">I<sub>x</sub> = Ī<sub>G</sub> + A · d²</span>
+                  <span class="f-tag">항상 자체 도심 Ī_G 기준!</span>
+                </div>
                 <ol>
-                  <li>기본 도형으로 분할하고 바닥 기준선(y=0) 설정.</li>
+                  <li>겹치지 않게 기본 도형으로 나누고 바닥 기준선(y=0) 설정.</li>
                   <li>전체 도심 <span class="math">ȳ = Σ(A_i y_i) / ΣA_i</span> 계산.</li>
-                  <li>편심 거리 <span class="math">d_i = |y_i − ȳ|</span> 계산.</li>
-                  <li><span class="math">I_x = Σ(Ī_i + A_i d_i²)</span> 합산 (구멍은 뺄셈!).</li>
+                  <li>각 도심 거리 <span class="math">d_i = |y_i − ȳ|</span> 계산.</li>
+                  <li><span class="math">I_x = Σ(Ī_i + A_i d_i²)</span> 합산 (구멍은 빼기!).</li>
                 </ol>
               </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="128" y="42" width="184" height="68" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.4"/><line x1="78.0" y1="76.0" x2="362.0" y2="76.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5,3"/><text x="370.0" y="80.0" text-anchor="start" font-size="11" font-weight="900" fill="#dc2626">도심축 x_G (Ī)</text><line x1="78.0" y1="178.0" x2="362.0" y2="178.0" stroke="#0f2942" stroke-width="2.8" stroke-linecap="round"/><text x="370.0" y="182.0" text-anchor="start" font-size="11" font-weight="900" fill="#0f2942">기준축 x</text><line x1="99" y1="76" x2="109" y2="76" stroke="#0d9488" stroke-width="1.3"/><line x1="99" y1="178" x2="109" y2="178" stroke="#0d9488" stroke-width="1.3"/><line x1="104" y1="76" x2="104" y2="178" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="94.0" y="131.0" text-anchor="end" font-size="13" font-weight="800" fill="#0d9488">d</text><circle cx="220.0" cy="76.0" r="5" fill="#dc2626"/><text x="220.0" y="62.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">면적 A</text><rect x="99.0" y="202.0" width="242.0" height="24" rx="6" fill="#0f2942"/><text x="220.0" y="218.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">평행축 정리: I_x = Ī_G + A · d²</text></svg><div class="svg-cap">그림 A.2 자체 도심축에서 임의축으로의 평행축 이동</div></div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ A/4 · PRODUCT OF INERTIA & MOHR'S CIRCLE (BEER 9.4)</div>
+            <h2 class="s-title">관성승적(I_xy)과 관성 모어원 (Mohr's Circle of Inertia)</h2>
+            
+            <div class="grid-2-wide">
               <div class="card">
-                <h3>관성승적 I_xy &amp; 주축 (A/4)</h3>
                 <ul>
-                  <li><span class="math">I<sub>xy</sub> = Ī<sub>xy</sub> + A d<sub>x</sub> d<sub>y</sub></span> (대칭축 하나라도 있으면 <strong>I_xy = 0</strong>!).</li>
-                  <li>주축 회전각: <span class="math">tan 2θ<sub>p</sub> = −2 I<sub>xy</sub> / (I<sub>x</sub> − I<sub>y</sub>)</span>.</li>
-                  <li><strong>모어원(Mohr's Circle of Inertia):</strong> 중심 <span class="math">(I_x+I_y)/2</span>, 반지름 <span class="math">R = √[((I_x−I_y)/2)² + I_xy²]</span> → 2-2 재료역학 응력 모어원과 100% 동일 수학 구조!</li>
+                  <li><strong>관성승적:</strong> <span class="math">I_xy = Ī_xy + A d_x d_y</span>. 대칭축이 하나라도 있으면 <strong>I_xy = 0!</strong></li>
+                  <li><strong>모어원 중심·반지름:</strong> <span class="math">C = (I_x+I_y)/2</span>, <span class="math">R = √[((I_x−I_y)/2)² + I_xy²]</span>.</li>
+                  <li><strong>주단면 2차 모멘트:</strong> <span class="math">I_max,min = C ± R</span>, 주축각 <span class="math">tan2θ_p = −2I_xy/(I_x−I_y)</span>.</li>
                 </ul>
+                <div class="callout ok"><strong>2-2 재료역학 직결:</strong> 응력 모어원(σ_x, σ_y, τ_xy)과 수학적으로 100% 동일한 구조!</div>
               </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="32.0" y1="122.0" x2="392.0" y2="122.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="402.0" y="126.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">I</text><line x1="48.0" y1="138.0" x2="48.0" y2="26.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="48.0" y="18.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">I_xy</text><circle cx="228.0" cy="122.0" r="76" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2.6"/><line x1="182.0" y1="62.0" x2="274.0" y2="182.0" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><circle cx="228.0" cy="122.0" r="5" fill="#0f2942"/><text x="248.0" y="112.0" text-anchor="start" font-size="10.5" font-weight="900" fill="#0f2942">C (I_avg)</text><circle cx="182.0" cy="62.0" r="5" fill="#dc2626"/><text x="166.0" y="52.0" text-anchor="end" font-size="10.5" font-weight="900" fill="#dc2626">X(I_x, I_xy)</text><circle cx="274.0" cy="182.0" r="5" fill="#2563eb"/><text x="282.0" y="194.0" text-anchor="start" font-size="10.5" font-weight="900" fill="#2563eb">Y(I_y, −I_xy)</text><circle cx="304.0" cy="122.0" r="5" fill="#059669"/><text x="324.0" y="108.0" text-anchor="middle" font-size="11" font-weight="900" fill="#059669">I_max</text><circle cx="152.0" cy="122.0" r="5" fill="#059669"/><text x="124.0" y="108.0" text-anchor="middle" font-size="11" font-weight="900" fill="#059669">I_min</text><rect x="230.0" y="23.0" width="184.0" height="22" rx="6" fill="#0f2942"/><text x="322.0" y="38.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">관성 모어원 (Mohr's Circle)</text></svg><div class="svg-cap">그림 A.3 관성 모어원 작도법 (C, R, I_max, I_min)</div></div>
             </div>
             
           </div>
@@ -338,16 +460,16 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
           <div class="slide-inner">
             <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
             <h2 class="s-title">직사각형 보 폭(b) · 높이(h) & 90° 회전 휨 강성 실험실</h2>
-            <p class="s-lead">폭 b와 높이 h를 바꾸거나 90° 회전시켰을 때 단면 2차 모멘트 I = bh³/12가 얼마나 극적으로 변하는지 확인하세요.</p>
+            <p class="s-lead">폭과 높이를 조절하거나 🔄 90° 회전 버튼으로 단면 2차 모멘트 변화를 즉시 확인하세요.</p>
             <div class="lab-panel">
-              <canvas id="labAppA" class="lab-canvas" width="580" height="290"></canvas>
+              <canvas id="labAppA" class="lab-canvas" width="580" height="300"></canvas>
               <div class="lab-ctrl">
                 
           <label>폭 b <span id="vab">100 mm</span></label>
           <input type="range" id="sab" min="40" max="240" step="10" value="100" oninput="drawLabA()">
           <label>높이 h <span id="vah">200 mm</span></label>
           <input type="range" id="sah" min="40" max="240" step="10" value="200" oninput="drawLabA()">
-          <button class="rev-btn" style="width:100%;margin-bottom:12px;" onclick="swapBH()">🔄 90° 회전 (b ↔ h 맞바꾸기)</button>
+          <button class="rev-btn" style="width:100%;margin-bottom:10px;" onclick="swapBH()">🔄 90° 회전 (b ↔ h 맞바꾸기)</button>
         
                 <div id="roAppA" class="lab-readout"></div>
               </div>
@@ -357,91 +479,183 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
         
         <section class="slide">
           <div class="slide-inner" id="prob_1">
-            <div class="s-eyebrow">SAMPLE PROBLEM A/1 · 조합단면 최빈출</div>
-            <h2 class="s-title">T형 교량 거더 단면의 도심과 단면 2차 모멘트 I_x</h2>
-            <div class="prob-banner">상부 플랜지(200×40 mm) + 하부 복부(40×160 mm) T형 단면의 바닥 기준 도심 ȳ와 도심축 I_x를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE A-E (워크북 대표) <span class="prob-tag">대표 예제</span></div>
+            <h2 class="s-title">T형 단면의 도심 높이와 수평 도심축 I_x</h2>
+            <div class="prob-banner">아래쪽 폭 20 mm, 높이 100 mm인 웨브와 그 위의 폭 120 mm, 두께 20 mm인 플랜지로 구성된 대칭 T형 단면의 밑면 기준 도심 높이 ȳ와 I_x를 구하라.</div>
+            <div class="prob-hint">💡 풀이 방향: 두 직사각형이 겹치지 않게 나눈 뒤 각 도심과 전체 도심 사이 거리를 구한다.</div>
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>조각1(복부): A₁=6400, y₁=80 mm. 조각2(플랜지): A₂=8000, y₂=180 mm.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>도심: <span class='math'>ȳ = (6400×80 + 8000×180) / 14400 = 135.56 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>편심: <span class='math'>d₁ = 55.56 mm, d₂ = 44.44 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>합산: <span class='math'>I_x = (40·160³/12 + 6400·55.56²) + (200·40³/12 + 8000·44.44²) = 50.28 × 10⁶ mm⁴</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: ȳ = 135.6 mm,  I_x = 50.28 × 10⁶ mm⁴</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>분할:<br/>• 웨브(1): <span class='math'>A₁ = 20×100 = 2,000 mm², y₁ = 50 mm</span>.<br/>• 플랜지(2): <span class='math'>A₂ = 120×20 = 2,400 mm², y₂ = 110 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>전체 도심: <span class='math'>ȳ = (2000×50 + 2400×110) / 4400 = 364,000 / 4,400 = 82.73 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>편심 거리: <span class='math'>d₁ = |50 − 82.73| = 32.73 mm</span>, <span class='math'>d₂ = |110 − 82.73| = 27.27 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>평행축 정리 합산:<br/>• <span class='math'>I₁ = 20·100³/12 + 2000(32.73)² = 1.667×10⁶ + 2.142×10⁶ = 3.809×10⁶</span><br/>• <span class='math'>I₂ = 120·20³/12 + 2400(27.27)² = 0.080×10⁶ + 1.785×10⁶ = 1.865×10⁶</span><br/>• <span class='math'>I_x = 5.674 × 10⁶ mm⁴</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 도심 ȳ = 82.7 mm,  I_x = 5.67 × 10⁶ mm⁴</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="130" y="42" width="180" height="30" fill="#0f2942"/><rect x="205" y="72" width="30" height="140" fill="#0d9488"/><line x1="100.0" y1="96.0" x2="340.0" y2="96.0" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="6,4"/><text x="348.0" y="100.0" text-anchor="start" font-size="11" font-weight="900" fill="#dc2626">ȳ=82.7</text><line x1="130" y1="22" x2="130" y2="30" stroke="#0d9488" stroke-width="1.3"/><line x1="310" y1="22" x2="310" y2="30" stroke="#0d9488" stroke-width="1.3"/><line x1="130" y1="26" x2="310" y2="26" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="220.0" y="21.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">120 mm</text><line x1="320" y1="42" x2="328" y2="42" stroke="#0d9488" stroke-width="1.3"/><line x1="320" y1="72" x2="328" y2="72" stroke="#0d9488" stroke-width="1.3"/><line x1="324" y1="42" x2="324" y2="72" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="329.0" y="61.0" text-anchor="start" font-size="11" font-weight="800" fill="#0d9488">20</text><line x1="184" y1="72" x2="192" y2="72" stroke="#0d9488" stroke-width="1.3"/><line x1="184" y1="212" x2="192" y2="212" stroke="#0d9488" stroke-width="1.3"/><line x1="188" y1="72" x2="188" y2="212" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="180.0" y="146.0" text-anchor="end" font-size="11" font-weight="800" fill="#0d9488">100 mm</text><line x1="205" y1="220" x2="205" y2="228" stroke="#0d9488" stroke-width="1.3"/><line x1="235" y1="220" x2="235" y2="228" stroke="#0d9488" stroke-width="1.3"/><line x1="205" y1="224" x2="235" y2="224" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="220.0" y="236.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0d9488">20</text></svg><div class="svg-cap">그림 A-E. T형 단면(웨브 20×100 + 플랜지 120×20)</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_2">
-            <div class="s-eyebrow">SAMPLE PROBLEM A/2 · 뺄셈법 실무</div>
-            <h2 class="s-title">대칭 중공(Box) 거더 단면의 I_x와 단면계수 Z_x</h2>
-            <div class="prob-banner">외부 300×400 mm, 내부 빈 공간 240×320 mm인 대칭 박스 단면의 I_x와 단면계수 Z_x를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE A-3 (워크북 응용) <span class="prob-tag">중공 원형 단면</span></div>
+            <h2 class="s-title">동심 원환의 지름축 I와 중심 극관성모멘트 J</h2>
+            <div class="prob-banner">바깥지름 100 mm, 안지름 60 mm인 동심 원환의 지름축 면적 관성모멘트 I와 중심 극관성모멘트 J를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>외부와 내부 도심 일치 → 뺄셈법: <span class='math'>I_x = (300·400³ − 240·320³) / 12</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>I_x = (1600 − 655.36) × 10⁶ = 944.64 × 10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>단면계수: <span class='math'>Z_x = I_x / (h/2) = 944.64×10⁶ / 200 = 4.723 × 10⁶ mm³</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: I_x = 944.6 × 10⁶ mm⁴,  Z_x = 4.72 × 10⁶ mm³</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>도심 일치 → 뺄셈법: <span class='math'>I = π(D⁴ − d⁴)/64 = π(100⁴ − 60⁴)/64 = π(87.04×10⁶)/64 = 4.273 × 10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>극관성모멘트: <span class='math'>J = 2I = π(D⁴ − d⁴)/32 = 8.545 × 10⁶ mm⁴</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: I = 4.27 × 10⁶ mm⁴,  J = 8.55 × 10⁶ mm⁴</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><circle cx="180.0" cy="120.0" r="82" fill="#dbeafe" stroke="#0f2942" stroke-width="2.6"/><circle cx="180.0" cy="120.0" r="49" fill="#eef6f5" stroke="#0f2942" stroke-width="2.4"/><line x1="80.0" y1="120.0" x2="280.0" y2="120.0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5,3"/><line x1="98" y1="212" x2="98" y2="220" stroke="#0d9488" stroke-width="1.3"/><line x1="262" y1="212" x2="262" y2="220" stroke="#0d9488" stroke-width="1.3"/><line x1="98" y1="216" x2="262" y2="216" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="180.0" y="230.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">외경 D = 100 mm</text><line x1="131" y1="116" x2="131" y2="124" stroke="#0f2942" stroke-width="1.3"/><line x1="229" y1="116" x2="229" y2="124" stroke="#0f2942" stroke-width="1.3"/><line x1="131" y1="120" x2="229" y2="120" stroke="#0f2942" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="180.0" y="114.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">d = 60</text><rect x="278.0" y="86.0" width="136.0" height="24" rx="6" fill="#0f2942"/><text x="346.0" y="102.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">I = π(D⁴−d⁴)/64</text><rect x="278.0" y="122.0" width="136.0" height="24" rx="6" fill="#2563eb"/><text x="346.0" y="138.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">J = 2I = 8.55×10⁶</text></svg><div class="svg-cap">그림 A-3. 중공 원형 단면 (D=100, d=60 mm)</div></div></div>
             </div>
           </div>
         </section>
         
         <section class="slide">
           <div class="slide-inner" id="prob_3">
-            <div class="s-eyebrow">SAMPLE PROBLEM A/3 (Beer 12e) · Beer 12판 §9.4 관성 모어원</div>
-            <h2 class="s-title">모어원(Mohr's Circle)으로 비대칭 단면의 주축 I_max, I_min 구하기</h2>
-            <div class="prob-banner">[Beer 12판 §9.4 대표] 어떤 비대칭 ㄱ형강 단면의 도심축 단면 2차 모멘트가 I_x = 10×10⁶ mm⁴, I_y = 4×10⁶ mm⁴, 관성승적 I_xy = −4×10⁶ mm⁴이다. 모어원으로 주단면 2차 모멘트 I_max, I_min과 주축 각도 θ_p를 구하라.</div>
+            <div class="s-eyebrow">EXAMPLE A-4 (워크북 심화) <span class="prob-tag">심화 · 편심 개구부</span></div>
+            <h2 class="s-title">편심 구멍이 뚫린 직사각형 판의 도심과 I_x</h2>
+            <div class="prob-banner">폭 100 mm, 높이 120 mm 직사각형에 폭 40 mm, 높이 60 mm 구멍(중심 밑면 위 80 mm, 좌우 중앙)을 뚫었다. 잔여 단면의 도심 ȳ와 I_x를 구하라.</div>
+            
             <div class="reveal-bar">
               <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
               <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
               <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
             </div>
-            <div>
+            <div class="grid-2-wide">
               <div>
-                <div class="step-box hidden-step"><span class="step-num">Step 1</span>모어원 중심 C: <span class='math'>I_avg = (10 + 4)/2 = 7.0 × 10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>모어원 반지름 R: <span class='math'>R = √[((10−4)/2)² + (−4)²] = √(3² + 4²) = 5.0 × 10⁶ mm⁴</span> (3-4-5 삼각형!).</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>주단면 2차 모멘트: <span class='math'>I_max = 7 + 5 = 12.0×10⁶ mm⁴</span>, <span class='math'>I_min = 7 − 5 = 2.0×10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>주축 회전각: <span class='math'>tan 2θ_p = −2(−4)/(10−4) = +4/3 → 2θ_p = 53.1° → θ_p = 26.6°</span>.</div>
-                <div class="ans-box hidden-step">✅ 최종 정답: I_max = 12.0×10⁶ mm⁴,  I_min = 2.0×10⁶ mm⁴,  주축각 θ_p = 26.6°</div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>전체 판: <span class='math'>A₁ = 12,000 mm², y₁ = 60 mm</span>. 구멍: <span class='math'>A₂ = −2,400 mm², y₂ = 80 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>잔여 도심: <span class='math'>ȳ = (12000×60 − 2400×80) / 9600 = 528,000 / 9,600 = 55.0 mm</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>전체 판 I(d₁=5): <span class='math'>100·120³/12 + 12000(5)² = 14.40×10⁶ + 0.30×10⁶ = 14.70×10⁶</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>구멍 I(d₂=25): <span class='math'>40·60³/12 + 2400(25)² = 0.72×10⁶ + 1.50×10⁶ = 2.22×10⁶</span> → <span class='math'>I_x = 14.70 − 2.22 = 12.48×10⁶ mm⁴</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 잔여 도심 ȳ = 55.0 mm,  I_x = 12.48 × 10⁶ mm⁴</div>
               </div>
-              
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="145" y="34" width="130" height="156" fill="#dbeafe" stroke="#0f2942" stroke-width="2.4"/><rect x="184" y="47" width="52" height="78" fill="#eef6f5" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/><line x1="115.0" y1="118.0" x2="305.0" y2="118.0" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6,3"/><text x="312.0" y="122.0" text-anchor="start" font-size="11" font-weight="900" fill="#059669">ȳ = 55</text><line x1="145" y1="202" x2="145" y2="210" stroke="#0d9488" stroke-width="1.3"/><line x1="275" y1="202" x2="275" y2="210" stroke="#0d9488" stroke-width="1.3"/><line x1="145" y1="206" x2="275" y2="206" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="210.0" y="220.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">100 mm</text><line x1="122" y1="34" x2="130" y2="34" stroke="#0d9488" stroke-width="1.3"/><line x1="122" y1="190" x2="130" y2="190" stroke="#0d9488" stroke-width="1.3"/><line x1="126" y1="34" x2="126" y2="190" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="120.0" y="116.0" text-anchor="end" font-size="11" font-weight="800" fill="#0d9488">120</text><text x="210.0" y="90.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">구멍 40×60</text></svg><div class="svg-cap">그림 A-4. 100×120 판에서 편심 구멍 40×60 차감</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">EXAMPLE A/3 (Beer 12e) <span class="prob-tag">관성 모어원</span></div>
+            <h2 class="s-title">모어원으로 비대칭 단면의 주단면 2차 모멘트 구하기</h2>
+            <div class="prob-banner">[Beer 12판 §9.4] I_x=10×10⁶, I_y=4×10⁶, I_xy=−4×10⁶ mm⁴인 비대칭 단면의 주단면 2차 모멘트 I_max, I_min과 주축각 θ_p를 구하라.</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>중심: <span class='math'>C = (10+4)/2 = 7.0×10⁶ mm⁴</span>. 반지름: <span class='math'>R = √(3² + (−4)²) = 5.0×10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>주단면 2차 모멘트: <span class='math'>I_max = 12.0×10⁶, I_min = 2.0×10⁶ mm⁴</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>주축각: <span class='math'>tan2θ_p = −2(−4)/(10−4) = 4/3 → θ_p = 26.6°</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: I_max = 12.0×10⁶, I_min = 2.0×10⁶ mm⁴,  θ_p = 26.6°</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="36.0" y1="124.0" x2="360.0" y2="124.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="370.0" y="128.0" text-anchor="start" font-size="12.5" font-weight="800" fill="#64748b">I (×10⁶)</text><line x1="52.0" y1="140.0" x2="52.0" y2="30.0" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ahS)"/><text x="52.0" y="22.0" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748b">I_xy</text><circle cx="220.0" cy="124.0" r="70" fill="rgba(234,88,12,0.14)" stroke="#d97706" stroke-width="2.6"/><line x1="262.0" y1="68.0" x2="178.0" y2="180.0" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><circle cx="220.0" cy="124.0" r="5" fill="#0f2942"/><text x="232.0" y="138.0" text-anchor="start" font-size="10.5" font-weight="900" fill="#0f2942">C(7,0)</text><circle cx="262.0" cy="68.0" r="5" fill="#dc2626"/><text x="274.0" y="62.0" text-anchor="start" font-size="10.5" font-weight="900" fill="#dc2626">X(10,−4)</text><circle cx="290.0" cy="124.0" r="5" fill="#059669"/><text x="318.0" y="116.0" text-anchor="middle" font-size="11" font-weight="900" fill="#059669">I_max=12</text><circle cx="150.0" cy="124.0" r="5" fill="#059669"/><text x="118.0" y="116.0" text-anchor="middle" font-size="11" font-weight="900" fill="#059669">I_min=2</text><path d="M248.0,124.0 A28,28 0 0,0 236.9,101.6" fill="none" stroke="#2563eb" stroke-width="1.9"/><text x="259.4" y="108.4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">2θp</text><rect x="285.0" y="185.0" width="122.0" height="22" rx="6" fill="#0f2942"/><text x="346.0" y="200.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">R = √(3²+4²) = 5</text></svg><div class="svg-cap">그림 A/3. 중심 C(7,0), 반지름 R=5 관성 모어원</div></div></div>
             </div>
           </div>
         </section>
         
     <section class="slide">
       <div class="slide-inner">
-        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈</div>
-        <h2 class="s-title">App.A 핵심 문제 실전 체크 (클릭 즉시 채점)</h2>
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈 (6문항)</div>
+        <h2 class="s-title">App.A 연습문제 &amp; 개념 체크 (클릭 즉시 채점)</h2>
         <div class="quiz-grid">
         <div class="q-card">
-          <div class="q-title">Q1. 직사각형 보의 높이 h를 2배로 늘리면 도심축 단면 2차 모멘트 I_x는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">2배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">4배</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">8배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">16배</button></div>
-          <div id="qexp_1" class="q-exp">💡 해설: I_x = bh³/12이므로 높이 h의 세제곱(2³ = 8배)으로 증가합니다!</div>
+          <div class="q-title"><span class="q-badge">A-1</span>Q1. 폭 40 mm, 높이 80 mm 사각형의 I_x/I_y 비는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">2배</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">4배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">8배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">16배</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: I_x/I_y = (h/b)² = (80/40)² = 4배! (I_x=1.71×10⁶, I_y=0.427×10⁶ mm⁴)</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q2. 지름 d인 원형 단면의 극단면 2차 모멘트 J는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">πd⁴/64</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">πd⁴/32</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">πd⁴/16</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">πd³/32</button></div>
-          <div id="qexp_2" class="q-exp">💡 해설: J = I_x + I_y = πd⁴/64 + πd⁴/64 = πd⁴/32.</div>
+          <div class="q-title"><span class="q-badge">A-2</span>Q2. 폭 60 mm, 높이 90 mm 사각형의 밑변축 관성모멘트는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">3.65×10⁶</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">7.29×10⁶</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">14.58×10⁶</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">21.87×10⁶</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: I_base = bh³/3 = 60×90³/3 = 14.58×10⁶ mm⁴ (= bh³/12 + A(h/2)²)!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q3. 단면에 대칭축이 하나라도 존재할 때 관성승적 I_xy의 값은?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">항상 0</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">항상 양수</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">bh³/12</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">무한대</button></div>
-          <div id="qexp_3" class="q-exp">💡 해설: 대칭축 기준 좌우(또는 상하) xy 부호가 상쇄되어 I_xy = 0입니다.</div>
+          <div class="q-title"><span class="q-badge">강성</span>Q3. 직사각형 보의 높이 h를 2배로 키우면 I_x는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">2배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">4배</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">8배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">16배</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: I_x = bh³/12 → 2³ = 8배!</div>
         </div>
         
         <div class="q-card">
-          <div class="q-title">Q4. 기둥 좌굴 세장비(λ = KL/r)에 쓰이는 회전반경 r의 정의는?</div>
-          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">I / A</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">√(I / A)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">A / I</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">I · A</button></div>
-          <div id="qexp_4" class="q-exp">💡 해설: r = √(I / A), 단위는 길이 [mm]입니다.</div>
+          <div class="q-title"><span class="q-badge">극관성</span>Q4. 지름 D인 원형 단면의 극관성모멘트 J는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">πD⁴/64</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">πD⁴/32</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">πD⁴/16</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">πD³/32</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: J = I_x + I_y = πD⁴/32.</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">대칭</span>Q5. 대칭축이 하나라도 존재하는 단면의 I_xy는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_5')">0</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">항상 양수</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">bh³/12</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">∞</button></div>
+          <div id="qexp_5" class="q-exp">💡 해설: 좌우/상하 xy 부호가 상쇄되어 I_xy = 0!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">회전반경</span>Q6. 기둥 좌굴 세장비(KL/r)의 회전반경 r 정의는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">I/A</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_6')">√(I/A)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">A/I</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">I·A</button></div>
+          <div id="qexp_6" class="q-exp">💡 해설: r = √(I/A) [mm].</div>
         </div>
         </div>
       </div>
@@ -450,19 +664,34 @@ html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.92); }
     <section class="slide">
       <div class="slide-inner">
         <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
-        <h2 class="s-title">App.A 핵심 공식 &amp; 시험 포인트</h2>
+        <h2 class="s-title">App.A 핵심 공식 &amp; 시험장 점검 항목</h2>
         <table class="ppt-tbl">
           <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
-          <tbody><tr><td><strong>기본 도형 I</strong></td><td class='math'>직사각 bh³/12, 삼각 bh³/36, 원 πd⁴/64</td><td>휨축 수직 치수를 세제곱!</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>I = Ī + A d²</td><td>반드시 자체 도심축 Ī 기준!</td></tr><tr><td><strong>극관성 · 회전반경</strong></td><td class='math'>J = I_x + I_y,  r = √(I/A)</td><td>비틀림(J) 및 기둥 좌굴(r)</td></tr><tr><td><strong>관성승적 · 모어원</strong></td><td class='math'>I_xy = Ī_xy + A d_x d_y</td><td>대칭축 존재 시 I_xy = 0 (주축)</td></tr></tbody>
+          <tbody><tr><td><strong>기본 도형 I</strong></td><td class='math'>사각 bh³/12 · 삼각 bh³/36 · 원 πD⁴/64</td><td>휨축 수직 치수 세제곱!</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>I = Ī_G + A d²</td><td>자체 도심축 출발 필수</td></tr><tr><td><strong>극관성 · 반경</strong></td><td class='math'>J = I_x+I_y,  r = √(I/A)</td><td>비틀림 & 좌굴 설계</td></tr><tr><td><strong>관성 모어원</strong></td><td class='math'>C=(I_x+I_y)/2,  R=√[((I_x−I_y)/2)²+I_xy²]</td><td>재료역학 응력 모어원 직결</td></tr></tbody>
         </table>
-        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 조합단면에서 평행축 거리 d에 조각의 바닥 좌표 y_i를 그대로 넣지 말고, 반드시 |y_i − ȳ|를 대입하세요!</div>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 조합단면에서 평행축 거리 d에 바닥 좌표 y_i를 넣지 말고 반드시 |y_i − ȳ|를 대입하세요!</div>
+        
       </div>
     </section>
     
 </main>
 
+<div id="formulaModal" class="modal-backdrop" onclick="if(event.target===this) toggleFormulaModal(false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📐 부록 C · D — 정역학 공식과 SI 단위표 (상시 참조)</h3>
+      <button class="modal-close" onclick="toggleFormulaModal(false)">✕ 닫기 (ESC)</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--fg-muted);margin-bottom:10px;">부호 규약: 오른쪽(+), 위쪽(+), 반시계 회전(+) · 3차원 오른손 좌표계 · 표준 중력가속도 g = 9.81 m/s²</p>
+    <table class="ppt-tbl">
+      <thead><tr><th style="width:22%">분류</th><th style="width:38%">핵심 공식</th><th style="width:40%">사용 팁 및 주의사항</th></tr></thead>
+      <tbody><tr><td><strong>벡터와 방향</strong></td><td class='math'>u = r / |r| · F = T u · 축방향 성분 = F · u</td><td>끝점−시작점 좌표를 길이로 나눈 뒤 힘 크기 곱함</td></tr><tr><td><strong>평면 모멘트</strong></td><td class='math'>M = x F<sub>y</sub> − y F<sub>x</sub></td><td>공간에서는 <b>M</b> = <b>r</b> × <b>F</b>, 축 모멘트 M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td></tr><tr><td><strong>강체의 평형</strong></td><td class='math'>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>O</sub>=0</td><td>3D에서는 3축 힘 + 3축 모멘트 (총 6개 방정식)</td></tr><tr><td><strong>분포하중 · 수압</strong></td><td class='math'>R = ∫w dx · x<sub>R</sub> = (∫xw dx)/R</td><td>정수압 p = γh (물 γ = 9.81 kN/m³), 삼각형 도심 h/3</td></tr><tr><td><strong>마찰</strong></td><td class='math'>|F| ≤ μ<sub>s</sub> N · T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup></td><td>임박 운동 시만 F=μ<sub>s</sub>N, β는 반드시 라디안(rad)!</td></tr><tr><td><strong>가상일 · 에너지</strong></td><td class='math'>Σ(<b>F</b>·δ<b>r</b>) + Σ(M δθ) = 0</td><td>보존계 평형 dV/dθ = 0, 안정 d²V/dθ² &gt; 0</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>면적 I = I<sub>G</sub> + A d² / 질량 I = I<sub>G</sub> + m d²</td><td>반드시 자체 도심축 I<sub>G</sub>에서 출발!</td></tr><tr><td><strong>도심축 기본 공식</strong></td><td class='math'>사각 bh³/12 · 원 πD⁴/64 · 가는막대 mL²/12</td><td>원판 ½mR² · 얇은 고리 mR² · 삼각형 bh³/36</td></tr><tr><td><strong>단위 환산</strong></td><td class='math'>1 kN = 1000 N · 1 MPa = 1 N/mm²</td><td>1 kN·m = 10⁶ N·mm · 1 m⁴ = 10¹² mm⁴</td></tr><tr><td><strong>삼각함수 · 각도</strong></td><td class='math'>sin 30° = 1/2 · cos 30° = √3/2 · 180° = π rad</td><td>기울기 삼각형 3:4:5, 5:12:13 즉시 분수 대입</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
 <footer class="hud-bot">
-  <div style="font-size:12.5px;color:var(--fg-muted)">← / → / Space 키로 슬라이드 이동</div>
+  <div style="font-size:12px;color:var(--fg-muted)">← / → / Space 슬라이드 이동 · ESC 팝업 닫기</div>
   <div id="navDots" class="nav-dots"></div>
   <div class="nav-arrows">
     <button class="hud-btn" onclick="prev()">◀ 이전</button>
@@ -484,7 +713,7 @@ function playTone(freq, dur, type='sine') {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = type; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.setValueAtTime(0.055, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
     osc.connect(gain); gain.connect(ctx.destination);
     osc.start(); osc.stop(ctx.currentTime + dur);
@@ -512,7 +741,7 @@ function go(idx) {
   document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
   document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
   document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
-  playTone(520, 0.06, 'triangle');
+  playTone(520, 0.05, 'triangle');
   if (window.onSlideEnter) window.onSlideEnter(cur);
 }
 function next() { go(cur + 1); }
@@ -531,6 +760,12 @@ function toggleSfx() {
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
+}
+function toggleFormulaModal(force) {
+  const m = document.getElementById('formulaModal');
+  if (!m) return;
+  if (typeof force === 'boolean') m.classList.toggle('open', force);
+  else m.classList.toggle('open');
 }
 
 function revealNext(probId) {
@@ -556,17 +791,19 @@ function checkQ(btn, isOk, expId) {
   parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
   if (isOk) {
     btn.classList.add('correct');
-    playTone(880, 0.12, 'sine');
+    playTone(880, 0.11, 'sine');
   } else {
     btn.classList.add('wrong');
     parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
-    playTone(220, 0.16, 'sawtooth');
+    playTone(220, 0.15, 'sawtooth');
   }
   document.getElementById(expId).classList.add('show');
 }
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleFormulaModal(false); return; }
   if (e.target.tagName === 'INPUT') return;
+  if (document.getElementById('formulaModal')?.classList.contains('open')) return;
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
@@ -591,29 +828,25 @@ go(0);
         function drawLabA(){
           const c = document.getElementById('labAppA'); if(!c) return;
           const ctx = c.getContext('2d');
-          const b = +document.getElementById('sab').value;
-          const h = +document.getElementById('sah').value;
+          const b = +document.getElementById('sab').value, h = +document.getElementById('sah').value;
           document.getElementById('vab').textContent = b + ' mm';
           document.getElementById('vah').textContent = h + ' mm';
-          const Ix = b * Math.pow(h,3) / 12;
-          const Iy = h * Math.pow(b,3) / 12;
-          const A = b * h, rx = Math.sqrt(Ix/A);
-          ctx.clearRect(0,0,580,290);
-          const cx=290, cy=145, sc=0.85;
-          const rw=b*sc, rh=h*sc;
+          const Ix = b*Math.pow(h,3)/12, Iy = h*Math.pow(b,3)/12, A = b*h, rx = Math.sqrt(Ix/A);
+          ctx.clearRect(0,0,580,300);
+          const cx=290, cy=150, sc=0.86, rw=b*sc, rh=h*sc;
           ctx.fillStyle = h>=b ? '#dbeafe' : '#fef3c7';
           ctx.strokeStyle = h>=b ? '#1e3a8a' : '#b45309'; ctx.lineWidth=3;
           ctx.fillRect(cx-rw/2, cy-rh/2, rw, rh); ctx.strokeRect(cx-rw/2, cy-rh/2, rw, rh);
           ctx.setLineDash([6,4]); ctx.strokeStyle='#dc2626'; ctx.lineWidth=2;
-          ctx.beginPath(); ctx.moveTo(cx-rw/2-35, cy); ctx.lineTo(cx+rw/2+35, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx-rw/2-36, cy); ctx.lineTo(cx+rw/2+36, cy); ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle='#dc2626'; ctx.font='bold 13px sans-serif'; ctx.fillText('도심축 x', cx+rw/2+40, cy+5);
-          ctx.fillStyle='#0f172a'; ctx.fillText('b='+b+'mm', cx-25, cy+rh/2+18);
+          ctx.fillStyle='#0f172a'; ctx.fillText('b='+b+'mm', cx-28, cy+rh/2+18);
           ctx.fillText('h='+h+'mm', cx-rw/2-68, cy+4);
           document.getElementById('roAppA').innerHTML =
-            `도심축 I_x = bh³/12 = <span style="color:var(--accent);font-size:17px;">${(Ix/1e6).toFixed(2)} × 10⁶ mm⁴</span><br/>`+
-            `약축/직교 I_y = ${(Iy/1e6).toFixed(2)} × 10⁶ mm⁴ &nbsp;(강성비 ${(Ix/Iy).toFixed(2)}배)<br/>`+
-            `단면적 A = ${A.toLocaleString()} mm² · 회전반경 r_x = ${rx.toFixed(1)} mm`;
+            `I_x = bh³/12 = <span style="color:var(--accent);font-size:17px;">${(Ix/1e6).toFixed(2)} × 10⁶ mm⁴</span><br/>`+
+            `I_y = ${(Iy/1e6).toFixed(2)} × 10⁶ mm⁴ (비 ${(Ix/Iy).toFixed(2)}배)<br/>`+
+            `A = ${A.toLocaleString()} mm² · r_x = ${rx.toFixed(1)} mm`;
         }
         window.onSlideEnter = () => drawLabA();
         setTimeout(drawLabA, 150);

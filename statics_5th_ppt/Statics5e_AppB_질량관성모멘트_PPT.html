@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App.B 질량 관성모멘트 (Mass Moments of Inertia) — 정역학 통합 인터랙티브 PPT</title>
+<style>
+:root {
+  --bg: #070B12;
+  --bg-elev: #0E1522;
+  --bg-card: rgba(15, 23, 38, 0.90);
+  --fg: #F8FAFC;
+  --fg-muted: #94A3B8;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #F97316;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --blue: #38BDF8;
+  --teal: #2DD4BF;
+  --red: #F87171;
+  --green: #4ADE80;
+  --amber: #FBBF24;
+  --shadow: 0 24px 64px rgba(0,0,0,0.55);
+  --font-sans: "Pretendard", "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+html[data-theme="light"] {
+  --bg: #F4F7FA;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.97);
+  --fg: #0F172A;
+  --fg-muted: #475569;
+  --line: rgba(15, 23, 42, 0.13);
+  --line-strong: rgba(15, 23, 42, 0.26);
+  --accent: #EA580C;
+  --accent-soft: rgba(234, 88, 12, 0.10);
+  --blue: #1D4ED8;
+  --teal: #0F766E;
+  --red: #DC2626;
+  --green: #15803D;
+  --amber: #B45309;
+  --shadow: 0 18px 44px rgba(15,23,42,0.10);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* HUD Top Bar */
+.hud-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 54px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7,11,18,0.90);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.94); }
+.hud-brand { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; min-width: 0; }
+.hud-badge { background: var(--accent); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+.hud-sub { font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.hud-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.hud-btn {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; transition: all .2s; font-family: inherit; text-decoration: none; white-space: nowrap;
+}
+.hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hud-btn.accent-outline { border-color: var(--teal); color: var(--teal); }
+.hud-btn.accent-outline:hover { background: var(--teal); color: #071318; }
+.hud-counter { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; color: var(--blue); margin-right: 2px; }
+
+/* Progress Rail */
+.progress-rail { position: fixed; top: 54px; left: 0; right: 0; height: 3px; z-index: 61; background: var(--line); }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--teal), var(--accent)); transition: width .4s cubic-bezier(.22,1,.36,1); }
+
+/* Slide Deck */
+.deck { position: fixed; inset: 57px 0 46px 0; overflow: hidden; }
+.slide {
+  position: absolute; inset: 0;
+  padding: 20px 38px 24px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s linear .38s;
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .38s ease, transform .42s cubic-bezier(.22,1,.36,1), visibility 0s;
+}
+.slide-inner { max-width: 1260px; width: 100%; margin: 0 auto; }
+
+/* Typography */
+.s-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
+.s-title { font-size: clamp(23px, 2.7vw, 34px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+.s-lead { font-size: 16.5px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
+
+/* Cover Slide */
+.cover-wrap {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
+  min-height: calc(100vh - 155px);
+}
+.cover-kicker {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent); padding: 5px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
+}
+.cover-h1 { font-size: clamp(32px, 4.1vw, 50px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; word-break: keep-all; }
+.cover-eng { font-size: 17px; color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+.cover-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-pill {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 5px 13px; font-size: 12.5px; font-weight: 800; color: var(--teal);
+}
+.cover-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #F97316, #EA580C); color: #fff;
+  border: none; padding: 13px 28px; border-radius: 12px;
+  font-size: 17.5px; font-weight: 900; cursor: pointer; font-family: inherit;
+  box-shadow: 0 12px 30px rgba(249,115,22,0.35); transition: transform .2s;
+}
+.cover-btn:hover { transform: translateY(-2px); }
+.cover-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 18px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.cover-hero-svg {
+  background: #EEF6F5; border-radius: 12px; padding: 6px; margin-bottom: 14px;
+  border: 1px solid rgba(13,148,136,0.35);
+}
+.cover-hero-svg svg { width: 100%; height: auto; display: block; max-height: 220px; }
+.cover-card h3 { font-size: 14.5px; color: var(--blue); margin: 8px 0 6px; font-weight: 800; }
+.cover-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.8px; color: var(--fg); line-height: 1.45; }
+.cover-list li::before { content: "▸ "; color: var(--accent); font-weight: 900; }
+
+/* Content Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.grid-2-wide { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 20px; align-items: start; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 19px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+.card h3 { font-size: 17px; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.card p, .card li { font-size: 15px; line-height: 1.6; color: var(--fg); }
+.card ul, .card ol { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; }
+
+.svg-stage {
+  background: #EEF6F5; border: 2px solid #b8d3cf; border-radius: 16px;
+  padding: 10px 12px 8px; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+}
+.svg-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.svg-cap { font-size: 12.8px; color: #0f2942; font-weight: 800; margin-top: 6px; }
+
+.formula-bar {
+  background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(249,115,22,0.12));
+  border: 2px solid var(--blue); border-radius: 12px;
+  padding: 11px 16px; margin: 12px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.f-eq { font-family: var(--font-math); font-size: 18.5px; font-weight: 900; color: var(--fg); }
+.f-tag { background: var(--blue); color: #fff; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+
+.callout {
+  border-radius: 11px; padding: 11px 14px; margin-top: 10px; font-size: 14.2px; line-height: 1.55;
+}
+.callout.tip { background: rgba(56,189,248,0.12); border-left: 4px solid var(--blue); }
+.callout.warn { background: rgba(248,113,113,0.14); border-left: 4px solid var(--red); }
+.callout.ok { background: rgba(74,222,128,0.12); border-left: 4px solid var(--green); }
+
+/* Tables */
+table.ppt-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+table.ppt-tbl th { background: rgba(56,189,248,0.2); color: var(--fg); padding: 8px 10px; text-align: left; border: 1px solid var(--line-strong); font-weight: 800; }
+table.ppt-tbl td { padding: 7px 10px; border: 1px solid var(--line); line-height: 1.45; }
+
+/* Worked Problem Slide (Step-by-step Reveal) */
+.prob-banner {
+  background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 13px;
+  padding: 12px 16px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.55; font-weight: 600;
+}
+.prob-hint {
+  font-size: 13.5px; color: var(--teal); font-weight: 700; margin-bottom: 8px;
+}
+.step-box {
+  background: var(--bg-card); border: 1px solid var(--line); border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14.8px; line-height: 1.55;
+}
+.step-box.hidden-step { display: none; }
+.step-num {
+  display: inline-block; background: var(--blue); color: #fff; font-size: 12px; font-weight: 900;
+  padding: 2px 8px; border-radius: 5px; margin-right: 7px;
+}
+.ans-box {
+  background: linear-gradient(90deg, #1E3A8A, #2563EB); color: #fff;
+  border-radius: 11px; padding: 11px 16px; font-size: 15.5px; font-weight: 900; margin-top: 8px;
+}
+.ans-box.hidden-step { display: none; }
+.reveal-bar { display: flex; gap: 8px; margin: 6px 0 12px; flex-wrap: wrap; }
+.rev-btn {
+  background: var(--accent); color: #fff; border: none; padding: 7px 14px;
+  border-radius: 8px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.rev-btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+.prob-tag {
+  display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(45,212,191,0.18); color: var(--teal); margin-left: 8px; vertical-align: middle;
+}
+
+/* Interactive Lab Box */
+.lab-panel {
+  background: var(--bg-card); border: 2px solid var(--teal); border-radius: 16px;
+  padding: 16px 20px; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 20px; align-items: center;
+}
+.lab-canvas { width: 100%; height: 300px; background: #FFFDF8; border-radius: 12px; border: 1.5px solid var(--line-strong); display: block; }
+.lab-ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--fg); }
+.lab-ctrl input[type=range] { width: 100%; accent-color: var(--accent); margin-bottom: 13px; cursor: pointer; }
+.lab-readout {
+  background: rgba(45,212,191,0.14); border: 1px solid var(--teal); border-radius: 10px;
+  padding: 11px 13px; font-size: 14.5px; font-weight: 800; line-height: 1.6;
+}
+
+/* CBT Quiz Slide (6 items compact 2-col) */
+.quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.q-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 13px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 7px;
+}
+.q-title { font-size: 14px; font-weight: 800; line-height: 1.45; }
+.q-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.q-opt {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  padding: 6px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-align: left; font-family: inherit; transition: all .15s;
+}
+.q-opt:hover { border-color: var(--blue); background: rgba(56,189,248,0.12); }
+.q-opt.correct { background: rgba(74,222,128,0.22); border-color: var(--green); color: var(--green); }
+.q-opt.wrong { background: rgba(248,113,113,0.22); border-color: var(--red); color: var(--red); }
+.q-exp { font-size: 12.6px; color: var(--teal); font-weight: 700; display: none; line-height: 1.45; }
+.q-exp.show { display: block; }
+
+/* Formula & Units Modal (Appendix C·D) */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgba(2,6,14,0.78);
+  backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--bg-elev); border: 1.5px solid var(--teal); border-radius: 18px;
+  max-width: 920px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 22px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-head h3 { font-size: 20px; font-weight: 900; color: var(--teal); }
+.modal-close {
+  background: transparent; color: var(--fg); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Bottom Nav Bar */
+.hud-bot {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; border-top: 1px solid var(--line);
+  background: rgba(7,11,18,0.90); backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .hud-bot { background: rgba(255,255,255,0.94); }
+.nav-dots { display: flex; gap: 5px; align-items: center; overflow-x: auto; max-width: 60%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.dot.active { width: 22px; border-radius: 999px; background: var(--accent); }
+.nav-arrows { display: flex; gap: 8px; }
+.math { font-family: var(--font-math); font-weight: 800; }
+
+@media (max-width: 960px) {
+  .slide { padding: 14px 16px 20px; }
+  .hud-sub { display: none; }
+  .cover-wrap, .grid-2, .grid-2-wide, .lab-panel, .quiz-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="hud-top">
+  <div class="hud-brand">
+    <span class="hud-badge">App.B</span>
+    <span>질량 관성모멘트 (Mass Moments of Inertia)</span>
+    <span class="hud-sub">| Meriam 5·9판 + Beer 12판 통합</span>
+  </div>
+  <div class="hud-controls">
+    <span id="hudCounter" class="hud-counter">01 / 11</span>
+    <button class="hud-btn accent-outline" onclick="toggleFormulaModal()">📐 공식·단위표(C·D)</button>
+    <a class="hud-btn" href="./00_정역학5판_PPT포털.html">🏠 포털</a>
+    <button id="themeBtn" class="hud-btn" onclick="toggleTheme()">☀️ 라이트</button>
+    <button id="sfxBtn" class="hud-btn" onclick="toggleSfx()">🔊 효과음</button>
+    <button class="hud-btn" onclick="toggleFS()">⛶ 전체화면</button>
+  </div>
+</header>
+<div class="progress-rail"><div id="progFill" class="progress-fill"></div></div>
+
+<main class="deck">
+  
+    <section class="slide active">
+      <div class="slide-inner cover-wrap">
+        <div>
+          <span class="cover-kicker">부록 B (동역학 핵심 브리지) · Meriam 5·9판 + Beer 12판 통합</span>
+          <h1 class="cover-h1">App.B.<br/>질량 관성모멘트 (Mass Moments of Inertia)</h1>
+          <div class="cover-eng">Appendix B. Mass Moments of Inertia (Meriam App.B · Beer Ch.9.5~9.6)</div>
+          <p class="s-lead">점질량(Σmr²)과 연속 강체(∫r²dm), 대표 강체 공식, 평행축 정리(I_G+md²) 및 편심 구멍 원판 완전 정복</p>
+          <div class="cover-stats">
+            <span class="stat-pill">📐 벡터 삽도 8장</span>
+            <span class="stat-pill">📝 상세 예제 4선</span>
+            <span class="stat-pill">✅ CBT 퀴즈 6문항</span>
+            <span class="stat-pill">🎮 실시간 실험실</span>
+          </div>
+          <button class="cover-btn" onclick="next()">강의 시작 →</button>
+        </div>
+        <div class="cover-card">
+          <div class="cover-hero-svg"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="76.0" y1="106.0" x2="336.0" y2="106.0" stroke="#0f2942" stroke-width="7.5" stroke-linecap="round"/><circle cx="76.0" cy="106.0" r="11" fill="#fff" stroke="#0f2942" stroke-width="3.2"/><text x="76.0" y="78.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">회전축 O</text><circle cx="336.0" cy="106.0" r="20" fill="#dc2626" stroke="#0f2942" stroke-width="2.5"/><text x="336.0" y="74.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">m₂ = 3 kg</text><text x="206.0" y="86.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">균질 막대 m₁ = 6 kg</text><line x1="76" y1="147" x2="76" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="336" y1="147" x2="336" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="76" y1="152" x2="336" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="206.0" y="168.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">L = 2.0 m</text><rect x="80.0" y="181.0" width="280.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="196.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">I_O = ⅓ m₁L² + m₂L² = 20.0 kg·m²</text></svg></div>
+          <h3>📑 단원 목차</h3>
+          <ul class="cover-list"><li>B/1 점질량(Σmr²) vs 연속 강체(∫r²dm) & 회전반경 k</li><li>B/2 대표 강체 공식 (가는 막대 · 원판 · 얇은 고리 · 문짝)</li><li>B/3 질량 평행축 정리 (I_O = I_G + md²) & 구멍 차감법</li><li>실시간 막대 + 끝점 질량 I_O · k_O 시뮬레이션 실험실</li><li>상세 예제 4선 (B-E, B-2, B-3, 심화 B-4) + CBT 6문항</li></ul>
+          <h3>🎯 핵심 학습 목표</h3>
+          <ul class="cover-list"><li>면적 관성모멘트[mm⁴]와 질량 관성모멘트[kg·m²]의 물리적·단위적 차이를 구분한다.</li><li>가는 막대(mL²/12, mL²/3), 원판(½mR²), 얇은 고리(mR²), 직사각판 공식을 정확히 적용한다.</li><li>편심 구멍이 뚫린 원판의 도심 이동과 질량 평행축 정리를 무오류로 수행한다.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ B/1 · DEFINITION & RADIUS OF GYRATION</div>
+            <h2 class="s-title">질량 관성모멘트의 정의: 회전 저항의 척도</h2>
+            
+            <div class="grid-2-wide">
+              <div class="card">
+                <div class="formula-bar">
+                  <span class="f-eq">I = Σ m<sub>i</sub> r<sub>i</sub>² = ∫ r² dm &nbsp;|&nbsp; k = √(I / m)</span>
+                  <span class="f-tag">단위: kg·m²</span>
+                </div>
+                <ul>
+                  <li><strong>직선 운동</strong>에서 질량 m이 관성이듯, <strong>회전 운동(τ = I·α)</strong>에서는 질량 관성모멘트 I가 회전 관성이다!</li>
+                  <li><strong>점질량:</strong> 회전축까지의 수직거리 r의 제곱에 비례 (멀수록 돌리기 엄청 힘듦!).</li>
+                  <li><strong>회전반경 k:</strong> 전체 질량 m을 한 점에 모아도 같은 I를 갖는 거리.</li>
+                </ul>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><text x="106.0" y="24.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">(a) 점질량 (Point Mass)</text><line x1="56.0" y1="38.0" x2="56.0" y2="178.0" stroke="#0f2942" stroke-width="3.0" stroke-linecap="round"/><text x="56.0" y="196.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0f2942">회전축</text><line x1="56.0" y1="84.0" x2="156.0" y2="84.0" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,3"/><circle cx="156.0" cy="84.0" r="10" fill="#dc2626"/><text x="156.0" y="66.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">m₁</text><line x1="56.0" y1="144.0" x2="184.0" y2="144.0" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,3"/><circle cx="184.0" cy="144.0" r="12" fill="#2563eb"/><text x="184.0" y="124.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">m₂</text><text x="110.0" y="220.0" text-anchor="middle" font-size="12" font-weight="900" fill="#2563eb">I = Σ m_i r_i² [kg·m²]</text><line x1="222.0" y1="16.0" x2="222.0" y2="226.0" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round"/><text x="330.0" y="24.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">(b) 연속 강체 (Integral)</text><ellipse cx="332" cy="112" rx="68" ry="44" fill="#dbeafe" stroke="#0f2942" stroke-width="2.2"/><circle cx="292.0" cy="112.0" r="5" fill="#0f2942"/><line x1="292.0" y1="112.0" x2="358.0" y2="92.0" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/><rect x="352" y="84" width="14" height="14" fill="#dc2626"/><text x="358.0" y="76.0" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">dm</text><text x="328.0" y="98.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">r</text><text x="330.0" y="220.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">I = ∫ r² dm · k = √(I/m)</text></svg><div class="svg-cap">그림 B.1 점질량 vs 연속 강체 적분 정의</div></div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ B/2 · STANDARD RIGID BODY FORMULAS</div>
+            <h2 class="s-title">시험장 필수 암기 — 대표 강체 질량 관성모멘트</h2>
+            
+            <div class="grid-2-wide">
+              <div class="card">
+                <table class="ppt-tbl">
+                  <thead><tr><th>강체 &amp; 회전축</th><th>질량 I</th><th>비고</th></tr></thead>
+                  <tbody>
+                    <tr><td>가는 막대 (중심 횡축)</td><td class="math">mL² / 12</td><td>끝축은 <strong>mL²/3 (4배!)</strong></td></tr>
+                    <tr><td>균질 원판 (중심 수직축)</td><td class="math">½ mR²</td><td>바퀴·플라이휠</td></tr>
+                    <tr><td>얇은 원형 고리 (중심축)</td><td class="math">mR²</td><td>같은 질량 원판의 <strong>2배!</strong></td></tr>
+                    <tr><td>직사각판 (폭 a 모서리축)</td><td class="math">⅓ m a²</td><td>문짝 경첩축</td></tr>
+                  </tbody>
+                </table>
+                <div class="callout tip"><strong>꿀팁:</strong> 질량이 회전축에서 먼 테두리에 몰린 <strong>고리</strong>가 속이 꽉 찬 <strong>원판</strong>보다 정확히 2배 돌리기 어렵다!</div>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="36.0" y1="78.0" x2="122.0" y2="78.0" stroke="#0f2942" stroke-width="6" stroke-linecap="round"/><line x1="79.0" y1="44.0" x2="79.0" y2="112.0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4,3"/><text x="79.0" y="134.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f2942">가는 막대(중심)</text><text x="79.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#dc2626">mL² / 12</text><circle cx="192.0" cy="78.0" r="34" fill="#dbeafe" stroke="#0f2942" stroke-width="2.2"/><circle cx="192.0" cy="78.0" r="4" fill="#dc2626"/><text x="192.0" y="134.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f2942">균질 원판</text><text x="192.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">½ mR²</text><circle cx="294.0" cy="78.0" r="34" fill="#eef6f5" stroke="#0f2942" stroke-width="7"/><circle cx="294.0" cy="78.0" r="4" fill="#dc2626"/><text x="294.0" y="134.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f2942">얇은 원형 고리</text><text x="294.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#059669">mR² (2배!)</text><rect x="358" y="48" width="56" height="60" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><text x="386.0" y="134.0" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f2942">직사각판(모서리)</text><text x="386.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">⅓ ma²</text><rect x="54.0" y="190.0" width="332.0" height="24" rx="6" fill="#0f2942"/><text x="220.0" y="206.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">면적 I [mm⁴] vs 질량 I [kg·m²] 단위 절대 구분!</text></svg><div class="svg-cap">그림 B.2 대표 강체 4종의 질량 관성모멘트 공식</div></div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">§ B/3 · PARALLEL-AXIS THEOREM FOR MASS</div>
+            <h2 class="s-title">질량 평행축 정리 (I_O = I_G + m d²)</h2>
+            
+            <div class="grid-2-wide">
+              <div class="card">
+                <div class="formula-bar">
+                  <span class="f-eq">I<sub>O</sub> = I<sub>G</sub> + m · d²</span>
+                  <span class="f-tag">반드시 G축 출발!</span>
+                </div>
+                <ul>
+                  <li>항상 <strong>질량중심축 G</strong>에서 구한 I_G에 <strong>m·d²</strong>를 더해야 한다!</li>
+                  <li><strong>편심 구멍 차감법:</strong> 먼저 원판 중심 O 기준으로 전체−구멍을 계산한 뒤, <span class="math">I_G = I_O − m_남음·x̄²</span>로 거꾸로 빼주면 실수 0%!</li>
+                </ul>
+              </div>
+              <div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><ellipse cx="220" cy="108" rx="92" ry="54" fill="#d9ece9" stroke="#0f2942" stroke-width="2.4"/><line x1="220.0" y1="34.0" x2="220.0" y2="178.0" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5,3"/><text x="220.0" y="24.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#dc2626">질량중심축 G (I_G)</text><line x1="112.0" y1="34.0" x2="112.0" y2="178.0" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><text x="106.0" y="24.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">임의축 O</text><line x1="112" y1="107" x2="112" y2="117" stroke="#0d9488" stroke-width="1.3"/><line x1="220" y1="107" x2="220" y2="117" stroke="#0d9488" stroke-width="1.3"/><line x1="112" y1="112" x2="220" y2="112" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="166.0" y="106.0" text-anchor="middle" font-size="13" font-weight="800" fill="#0d9488">d</text><circle cx="220.0" cy="108.0" r="5" fill="#dc2626"/><rect x="86.0" y="195.0" width="268.0" height="26" rx="6" fill="#0f2942"/><text x="220.0" y="212.0" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">질량 평행축 정리: I_O = I_G + m · d²</text></svg><div class="svg-cap">그림 B.3 질량중심축 G와 평행한 임의축 O의 이동</div></div>
+            </div>
+            
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner">
+            <div class="s-eyebrow">INTERACTIVE MINI-LAB · 실시간 시뮬레이션</div>
+            <h2 class="s-title">막대 + 끝점 질량 회전 관성모멘트(I_O, k_O) 실험실</h2>
+            <p class="s-lead">막대 길이 L과 끝점 질량 m₂를 바꾸며 전체 질량 관성모멘트 I_O와 회전반경 k_O 변화를 확인하세요.</p>
+            <div class="lab-panel">
+              <canvas id="labAppB" class="lab-canvas" width="580" height="300"></canvas>
+              <div class="lab-ctrl">
+                
+          <label>막대 길이 L (막대 m₁=6 kg) <span id="vbl">2.0 m</span></label>
+          <input type="range" id="sbl" min="1.0" max="4.0" step="0.2" value="2.0" oninput="drawLabB()">
+          <label>끝점 질량 m₂ <span id="vbm">3.0 kg</span></label>
+          <input type="range" id="sbm" min="0" max="10" step="1" value="3" oninput="drawLabB()">
+        
+                <div id="roAppB" class="lab-readout"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_1">
+            <div class="s-eyebrow">EXAMPLE B-E (워크북 대표) <span class="prob-tag">대표 예제</span></div>
+            <h2 class="s-title">가는 막대와 끝점 질량의 전체 관성모멘트 및 회전반경</h2>
+            <div class="prob-banner">길이 2 m, 질량 6 kg인 균질 막대의 한쪽 끝 O에 회전축이 있다. 반대쪽 끝에 점질량 3 kg을 붙인다. 전체 I_O와 회전반경 k_O를 구하라.</div>
+            <div class="prob-hint">💡 풀이 방향: 막대는 분포질량(mL²/3), 끝점 물체는 점질량(mL²)으로 구분한다.</div>
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_1')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_1')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_1')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>막대(끝축): <span class='math'>I_막대 = m₁L²/3 = 6(2²)/3 = 8.0 kg·m²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>끝점 질량: <span class='math'>I_점 = m₂L² = 3(2²) = 12.0 kg·m²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>전체 관성모멘트: <span class='math'>I_O = 8.0 + 12.0 = 20.0 kg·m²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>회전반경: <span class='math'>k_O = √(I_O / m_총) = √(20.0 / 9.0) = 1.49 m</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: I_O = 20.0 kg·m²,  회전반경 k_O = 1.49 m</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="210" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><line x1="76.0" y1="106.0" x2="336.0" y2="106.0" stroke="#0f2942" stroke-width="7.5" stroke-linecap="round"/><circle cx="76.0" cy="106.0" r="11" fill="#fff" stroke="#0f2942" stroke-width="3.2"/><text x="76.0" y="78.0" text-anchor="middle" font-size="12" font-weight="900" fill="#0f2942">회전축 O</text><circle cx="336.0" cy="106.0" r="20" fill="#dc2626" stroke="#0f2942" stroke-width="2.5"/><text x="336.0" y="74.0" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">m₂ = 3 kg</text><text x="206.0" y="86.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">균질 막대 m₁ = 6 kg</text><line x1="76" y1="147" x2="76" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="336" y1="147" x2="336" y2="157" stroke="#0d9488" stroke-width="1.3"/><line x1="76" y1="152" x2="336" y2="152" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="206.0" y="168.0" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">L = 2.0 m</text><rect x="80.0" y="181.0" width="280.0" height="22" rx="6" fill="#0f2942"/><text x="220.0" y="196.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">I_O = ⅓ m₁L² + m₂L² = 20.0 kg·m²</text></svg><div class="svg-cap">그림 B-E. 끝축 O 기준 막대(6 kg) + 끝점 질량(3 kg)</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_2">
+            <div class="s-eyebrow">EXAMPLE B-2 (워크북 기본) <span class="prob-tag">비교 필수</span></div>
+            <h2 class="s-title">균질 원판 vs 얇은 원형 고리의 관성모멘트 비교</h2>
+            <div class="prob-banner">질량 8 kg, 반지름 0.30 m인 균질 원판과 같은 질량·반지름인 얇은 원형 고리가 있다. 중심 수직축에 대한 관성모멘트를 각각 구하라.</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_2')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_2')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_2')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>균질 원판: <span class='math'>I_원판 = ½ m R² = ½(8)(0.30²) = 0.36 kg·m²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>얇은 원형 고리: <span class='math'>I_고리 = m R² = 8(0.30²) = 0.72 kg·m²</span> (원판의 정확히 2배!).</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: 원판 0.36 kg·m²,  얇은 고리 0.72 kg·m²</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><circle cx="124.0" cy="108.0" r="62" fill="#dbeafe" stroke="#0f2942" stroke-width="2.4"/><circle cx="124.0" cy="108.0" r="5" fill="#dc2626"/><text x="124.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">원판 (8 kg, R=0.3m)</text><rect x="42.0" y="207.0" width="164.0" height="22" rx="6" fill="#2563eb"/><text x="124.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">I = ½mR² = 0.36 kg·m²</text><circle cx="316.0" cy="108.0" r="62" fill="#eef6f5" stroke="#0f2942" stroke-width="10"/><circle cx="316.0" cy="108.0" r="5" fill="#dc2626"/><text x="316.0" y="192.0" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f2942">얇은 고리 (8 kg, R=0.3m)</text><rect x="224.0" y="207.0" width="184.0" height="22" rx="6" fill="#dc2626"/><text x="316.0" y="222.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">I = mR² = 0.72 kg·m² (2배!)</text></svg><div class="svg-cap">그림 B-2. 같은 질량·반지름이어도 고리가 원판의 2배!</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_3">
+            <div class="s-eyebrow">EXAMPLE B-3 (워크북 응용) <span class="prob-tag">문짝 경첩축</span></div>
+            <h2 class="s-title">직사각형 문짝의 경첩축 질량 관성모멘트</h2>
+            <div class="prob-banner">폭 0.90 m, 높이 2.10 m, 질량 24 kg인 균질 문짝의 왼쪽 세로 모서리(경첩축)에 대한 질량 관성모멘트를 구하라. (두께 무시)</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_3')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_3')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_3')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>경첩축에 평행한 높이(2.10 m)는 회전 반경 r에 영향을 주지 않으므로 가는 막대 공식과 동일!</div><div class="step-box hidden-step"><span class="step-num">Step 2</span><span class='math'>I = m a² / 3 = 24 × (0.90²) / 3 = 8 × 0.81 = 6.48 kg·m²</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: I = 6.48 kg·m²</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><rect x="160" y="34" width="96" height="170" fill="#fef3c7" stroke="#0f2942" stroke-width="2.4"/><line x1="160.0" y1="22.0" x2="160.0" y2="216.0" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/><text x="146.0" y="28.0" text-anchor="end" font-size="11.5" font-weight="900" fill="#dc2626">경첩축</text><circle cx="208.0" cy="119.0" r="5" fill="#0f2942"/><text x="218.0" y="122.0" text-anchor="start" font-size="11.5" font-weight="900" fill="#0f2942">G</text><line x1="160" y1="216" x2="160" y2="224" stroke="#0d9488" stroke-width="1.3"/><line x1="256" y1="216" x2="256" y2="224" stroke="#0d9488" stroke-width="1.3"/><line x1="160" y1="220" x2="256" y2="220" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="208.0" y="234.0" text-anchor="middle" font-size="11" font-weight="800" fill="#0d9488">폭 a = 0.90 m</text><line x1="274" y1="34" x2="282" y2="34" stroke="#0d9488" stroke-width="1.3"/><line x1="274" y1="204" x2="282" y2="204" stroke="#0d9488" stroke-width="1.3"/><line x1="278" y1="34" x2="278" y2="204" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="284.0" y="123.0" text-anchor="start" font-size="11" font-weight="800" fill="#0d9488">높이 2.10 m</text><rect x="311.0" y="81.0" width="94.0" height="22" rx="6" fill="#0f2942"/><text x="358.0" y="96.0" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">m = 24 kg</text><rect x="300.0" y="115.0" width="116.0" height="22" rx="6" fill="#2563eb"/><text x="358.0" y="130.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">I = 6.48 kg·m²</text></svg><div class="svg-cap">그림 B-3. 높이 2.10 m는 축과 평행하므로 식에서 소거!</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="slide">
+          <div class="slide-inner" id="prob_4">
+            <div class="s-eyebrow">EXAMPLE B-4 (워크북 심화) <span class="prob-tag">심화 · 편심 구멍 원판</span></div>
+            <h2 class="s-title">편심 구멍이 뚫린 원판의 도심 x̄와 도심축 I_G</h2>
+            <div class="prob-banner">반지름 0.40 m, 절삭 전 질량 20 kg인 원판에 반지름 0.10 m 원형 구멍(중심 오른쪽 0.20 m)을 뚫었다. 남은 판의 도심 x̄와 도심 수직축 I_G를 구하라.</div>
+            
+            <div class="reveal-bar">
+              <button class="rev-btn" onclick="revealNext('prob_4')">▶ 다음 풀이 단계 보기</button>
+              <button class="rev-btn sec" onclick="revealAll('prob_4')">전체 풀이 펼치기</button>
+              <button class="rev-btn sec" onclick="hideAll('prob_4')">숨기기 (질문용)</button>
+            </div>
+            <div class="grid-2-wide">
+              <div>
+                <div class="step-box hidden-step"><span class="step-num">Step 1</span>구멍 질량(면적비 r²/R² = 1/16): <span class='math'>m_h = 20 / 16 = 1.25 kg</span>, 남은 질량 <span class='math'>m = 18.75 kg</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 2</span>남은 도심 x̄: <span class='math'>x̄ = (0 − 1.25×0.20) / 18.75 = −0.01333 m (= −13.3 mm)</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 3</span>원판 중심 O 기준 관성모멘트: <span class='math'>I_O = ½(20)(0.40²) − [½(1.25)(0.10²) + 1.25(0.20²)] = 1.600 − 0.05625 = 1.54375 kg·m²</span>.</div><div class="step-box hidden-step"><span class="step-num">Step 4</span>평행축 역이동(O→G): <span class='math'>I_G = I_O − m·x̄² = 1.54375 − 18.75(0.01333)² = 1.540 kg·m²</span>.</div>
+                <div class="ans-box hidden-step">✅ 최종 정답: x̄ = −13.3 mm (왼쪽),  I_G = 1.540 kg·m²</div>
+              </div>
+              <div><div class="svg-stage"><svg viewBox="0 0 440 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Pretendard','Malgun Gothic',sans-serif;">
+<defs>
+  <marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#dc2626"/></marker>
+  <marker id="ahB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#d97706"/></marker>
+  <marker id="ahG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#059669"/></marker>
+  <marker id="ahT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0d9488"/></marker>
+  <marker id="ahN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#0f2942"/></marker>
+  <marker id="ahS" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="#64748b"/></marker>
+  <marker id="ahTs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M9.5,1 L0.5,5 L9.5,9 z" fill="#0d9488"/></marker>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.6"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="440" height="240" rx="12" fill="#eef6f5" stroke="#cfe0de" stroke-width="1.2"/><circle cx="200.0" cy="118.0" r="86" fill="#dbeafe" stroke="#0f2942" stroke-width="2.4"/><circle cx="243.0" cy="118.0" r="22" fill="#eef6f5" stroke="#dc2626" stroke-width="2.2"/><circle cx="200.0" cy="118.0" r="4.5" fill="#0f2942"/><text x="200.0" y="102.0" text-anchor="middle" font-size="11" font-weight="900" fill="#0f2942">O</text><circle cx="186.0" cy="118.0" r="4.5" fill="#059669"/><text x="168.0" y="136.0" text-anchor="middle" font-size="10" font-weight="900" fill="#059669">G(−13.3mm)</text><line x1="200" y1="156" x2="200" y2="164" stroke="#0d9488" stroke-width="1.3"/><line x1="243" y1="156" x2="243" y2="164" stroke="#0d9488" stroke-width="1.3"/><line x1="200" y1="160" x2="243" y2="160" stroke="#0d9488" stroke-width="1.4" marker-start="url(#ahTs)" marker-end="url(#ahT)"/><text x="221.5" y="174.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0d9488">0.20 m</text><rect x="295.0" y="75.0" width="114.0" height="22" rx="6" fill="#0f2942"/><text x="352.0" y="90.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">R=0.4m, 20kg</text><rect x="295.0" y="107.0" width="114.0" height="22" rx="6" fill="#dc2626"/><text x="352.0" y="122.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">구멍 r=0.1m</text><rect x="295.0" y="139.0" width="114.0" height="22" rx="6" fill="#059669"/><text x="352.0" y="154.0" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">I_G=1.54 kg·m²</text></svg><div class="svg-cap">그림 B-4. 편심 구멍 원판(20 kg − 1.25 kg)</div></div></div>
+            </div>
+          </div>
+        </section>
+        
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER PROBLEMS · 인터랙티브 CBT 퀴즈 (6문항)</div>
+        <h2 class="s-title">App.B 연습문제 &amp; 개념 체크 (클릭 즉시 채점)</h2>
+        <div class="quiz-grid">
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">B-1</span>Q1. 고정축에서 0.2 m에 5 kg, 0.5 m에 2 kg 점질량이 있을 때 I는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">0.35 kg·m²</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_1')">0.70 kg·m²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">1.40 kg·m²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_1')">2.00 kg·m²</button></div>
+          <div id="qexp_1" class="q-exp">💡 해설: I = 5(0.2²) + 2(0.5²) = 0.20 + 0.50 = 0.70 kg·m²!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">막대</span>Q2. 가는 균질 막대의 끝축 I는 중심축 I의 몇 배인가?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">2배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">3배</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_2')">4배</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_2')">6배</button></div>
+          <div id="qexp_2" class="q-exp">💡 해설: (mL²/3) / (mL²/12) = 4배!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">비교</span>Q3. 질량과 반지름이 같을 때 더 돌리기 어려운(I가 큰) 물체는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">균질 원판</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_3')">얇은 원형 고리</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">구(Sphere)</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_3')">모두 같다</button></div>
+          <div id="qexp_3" class="q-exp">💡 해설: 고리(mR²)는 질량이 바깥에 몰려 원판(½mR²)의 2배입니다!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">평행축</span>Q4. 질량 평행축 정리 I_O = I_G + md²에서 반드시 I_G여야 하는 이유는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">계산이 빨라서</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_4')">1차 모멘트가 0인 축이 G축뿐</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">단위를 맞추려고</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_4')">상관없음</button></div>
+          <div id="qexp_4" class="q-exp">💡 해설: ∫r dm = 0이 성립하는 유일한 기준점이 질량중심 G이기 때문입니다!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">반경</span>Q5. 질량 4 kg인 강체의 I = 16 kg·m²일 때 회전반경 k는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">1 m</button><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_5')">2 m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">4 m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_5')">8 m</button></div>
+          <div id="qexp_5" class="q-exp">💡 해설: k = √(I/m) = √(16/4) = 2.0 m!</div>
+        </div>
+        
+        <div class="q-card">
+          <div class="q-title"><span class="q-badge">단위</span>Q6. 면적 관성모멘트와 질량 관성모멘트의 SI 단위는?</div>
+          <div class="q-opts"><button class="q-opt" data-ok="1" onclick="checkQ(this, true, 'qexp_6')">m⁴ / kg·m²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">m² / kg·m</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">m³ / kg·m²</button><button class="q-opt" data-ok="0" onclick="checkQ(this, false, 'qexp_6')">kg·m² / m⁴</button></div>
+          <div id="qexp_6" class="q-exp">💡 해설: 면적 I = [m⁴ 또는 mm⁴], 질량 I = [kg·m²]!</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-eyebrow">CHAPTER REVIEW · 단원 핵심 총정리</div>
+        <h2 class="s-title">App.B 핵심 공식 &amp; 시험장 점검 항목</h2>
+        <table class="ppt-tbl">
+          <thead><tr><th style="width:24%">핵심 항목</th><th style="width:36%">대표 공식</th><th style="width:40%">실전 적용 및 주의사항</th></tr></thead>
+          <tbody><tr><td><strong>정의 · 회전반경</strong></td><td class='math'>I = Σmr² = ∫r²dm,  k = √(I/m)</td><td>SI 단위: kg·m²</td></tr><tr><td><strong>가는 막대</strong></td><td class='math'>중심 mL²/12,  끝축 mL²/3</td><td>끝축이 중심축의 4배!</td></tr><tr><td><strong>원판 vs 고리</strong></td><td class='math'>원판 ½mR²,  얇은 고리 mR²</td><td>고리가 원판의 2배!</td></tr><tr><td><strong>질량 평행축</strong></td><td class='math'>I_O = I_G + m d²</td><td>구멍 역이동: I_G = I_O − m x̄²</td></tr></tbody>
+        </table>
+        <div class="callout warn"><strong>✕ 시험장 절대 주의:</strong> 질량 관성모멘트(kg·m²)와 면적 관성모멘트(mm⁴)를 혼동하거나, 문짝 경첩축 계산에 회전축과 평행한 높이(2.10 m)를 넣지 마세요!</div>
+        
+      </div>
+    </section>
+    
+</main>
+
+<div id="formulaModal" class="modal-backdrop" onclick="if(event.target===this) toggleFormulaModal(false)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📐 부록 C · D — 정역학 공식과 SI 단위표 (상시 참조)</h3>
+      <button class="modal-close" onclick="toggleFormulaModal(false)">✕ 닫기 (ESC)</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--fg-muted);margin-bottom:10px;">부호 규약: 오른쪽(+), 위쪽(+), 반시계 회전(+) · 3차원 오른손 좌표계 · 표준 중력가속도 g = 9.81 m/s²</p>
+    <table class="ppt-tbl">
+      <thead><tr><th style="width:22%">분류</th><th style="width:38%">핵심 공식</th><th style="width:40%">사용 팁 및 주의사항</th></tr></thead>
+      <tbody><tr><td><strong>벡터와 방향</strong></td><td class='math'>u = r / |r| · F = T u · 축방향 성분 = F · u</td><td>끝점−시작점 좌표를 길이로 나눈 뒤 힘 크기 곱함</td></tr><tr><td><strong>평면 모멘트</strong></td><td class='math'>M = x F<sub>y</sub> − y F<sub>x</sub></td><td>공간에서는 <b>M</b> = <b>r</b> × <b>F</b>, 축 모멘트 M<sub>n</sub> = (<b>r</b>×<b>F</b>)·<b>n</b></td></tr><tr><td><strong>강체의 평형</strong></td><td class='math'>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>O</sub>=0</td><td>3D에서는 3축 힘 + 3축 모멘트 (총 6개 방정식)</td></tr><tr><td><strong>분포하중 · 수압</strong></td><td class='math'>R = ∫w dx · x<sub>R</sub> = (∫xw dx)/R</td><td>정수압 p = γh (물 γ = 9.81 kN/m³), 삼각형 도심 h/3</td></tr><tr><td><strong>마찰</strong></td><td class='math'>|F| ≤ μ<sub>s</sub> N · T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup></td><td>임박 운동 시만 F=μ<sub>s</sub>N, β는 반드시 라디안(rad)!</td></tr><tr><td><strong>가상일 · 에너지</strong></td><td class='math'>Σ(<b>F</b>·δ<b>r</b>) + Σ(M δθ) = 0</td><td>보존계 평형 dV/dθ = 0, 안정 d²V/dθ² &gt; 0</td></tr><tr><td><strong>평행축 정리</strong></td><td class='math'>면적 I = I<sub>G</sub> + A d² / 질량 I = I<sub>G</sub> + m d²</td><td>반드시 자체 도심축 I<sub>G</sub>에서 출발!</td></tr><tr><td><strong>도심축 기본 공식</strong></td><td class='math'>사각 bh³/12 · 원 πD⁴/64 · 가는막대 mL²/12</td><td>원판 ½mR² · 얇은 고리 mR² · 삼각형 bh³/36</td></tr><tr><td><strong>단위 환산</strong></td><td class='math'>1 kN = 1000 N · 1 MPa = 1 N/mm²</td><td>1 kN·m = 10⁶ N·mm · 1 m⁴ = 10¹² mm⁴</td></tr><tr><td><strong>삼각함수 · 각도</strong></td><td class='math'>sin 30° = 1/2 · cos 30° = √3/2 · 180° = π rad</td><td>기울기 삼각형 3:4:5, 5:12:13 즉시 분수 대입</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="hud-bot">
+  <div style="font-size:12px;color:var(--fg-muted)">← / → / Space 슬라이드 이동 · ESC 팝업 닫기</div>
+  <div id="navDots" class="nav-dots"></div>
+  <div class="nav-arrows">
+    <button class="hud-btn" onclick="prev()">◀ 이전</button>
+    <button class="hud-btn" onclick="next()">다음 ▶</button>
+  </div>
+</footer>
+
+<script>
+
+let cur = 0;
+let sfxOn = true;
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+
+function playTone(freq, dur, type='sine') {
+  if (!sfxOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.055, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function buildDots() {
+  const wrap = document.getElementById('navDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === cur ? ' active' : '');
+    d.title = `Slide ${i+1}`;
+    d.onclick = () => go(i);
+    wrap.appendChild(d);
+  }
+}
+
+function go(idx) {
+  if (idx < 0 || idx >= total) return;
+  slides[cur].classList.remove('active');
+  cur = idx;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  document.getElementById('hudCounter').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  document.getElementById('progFill').style.width = (((cur+1)/total)*100) + '%';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===cur));
+  playTone(520, 0.05, 'triangle');
+  if (window.onSlideEnter) window.onSlideEnter(cur);
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+
+function toggleTheme() {
+  const h = document.documentElement;
+  const nxt = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', nxt);
+  document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️ 라이트' : '🌙 다크';
+}
+function toggleSfx() {
+  sfxOn = !sfxOn;
+  document.getElementById('sfxBtn').textContent = sfxOn ? '🔊 효과음' : '🔇 음소거';
+}
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+function toggleFormulaModal(force) {
+  const m = document.getElementById('formulaModal');
+  if (!m) return;
+  if (typeof force === 'boolean') m.classList.toggle('open', force);
+  else m.classList.toggle('open');
+}
+
+function revealNext(probId) {
+  const box = document.getElementById(probId);
+  const hidden = box.querySelector('.hidden-step');
+  if (hidden) {
+    hidden.classList.remove('hidden-step');
+    playTone(660, 0.08, 'sine');
+  }
+}
+function revealAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.hidden-step').forEach(el => el.classList.remove('hidden-step'));
+  playTone(780, 0.1, 'sine');
+}
+function hideAll(probId) {
+  const box = document.getElementById(probId);
+  box.querySelectorAll('.step-box, .ans-box').forEach(el => el.classList.add('hidden-step'));
+}
+
+function checkQ(btn, isOk, expId) {
+  const parent = btn.closest('.q-card');
+  parent.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (isOk) {
+    btn.classList.add('correct');
+    playTone(880, 0.11, 'sine');
+  } else {
+    btn.classList.add('wrong');
+    parent.querySelector('.q-opt[data-ok="1"]')?.classList.add('correct');
+    playTone(220, 0.15, 'sawtooth');
+  }
+  document.getElementById(expId).classList.add('show');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { toggleFormulaModal(false); return; }
+  if (e.target.tagName === 'INPUT') return;
+  if (document.getElementById('formulaModal')?.classList.contains('open')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(total - 1);
+});
+
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 55) { dx < 0 ? next() : prev(); }
+}, {passive:true});
+
+buildDots();
+go(0);
+
+
+        function drawLabB(){
+          const c = document.getElementById('labAppB'); if(!c) return;
+          const ctx = c.getContext('2d');
+          const L = +document.getElementById('sbl').value;
+          const m2 = +document.getElementById('sbm').value;
+          document.getElementById('vbl').textContent = L.toFixed(1) + ' m';
+          document.getElementById('vbm').textContent = m2.toFixed(1) + ' kg';
+          const m1 = 6.0;
+          const Ibar = (m1*L*L)/3, Ipt = m2*L*L, Itot = Ibar + Ipt;
+          const kO = Math.sqrt(Itot / (m1 + m2));
+          ctx.clearRect(0,0,580,300);
+          const ox = 85, oy = 148, sc = 105;
+          const ex = ox + L*sc;
+          ctx.strokeStyle='#0f2942'; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ex,oy); ctx.stroke();
+          ctx.fillStyle='#fff'; ctx.strokeStyle='#0f2942'; ctx.lineWidth=3.5;
+          ctx.beginPath(); ctx.arc(ox,oy,11,0,7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle='#dc2626';
+          ctx.beginPath(); ctx.arc(ex,oy,10 + m2*1.8,0,7); ctx.fill();
+          // radius of gyration marker
+          const kx = ox + kO*sc;
+          ctx.strokeStyle='#059669'; ctx.lineWidth=2.5; ctx.setLineDash([5,3]);
+          ctx.beginPath(); ctx.moveTo(kx, oy-58); ctx.lineTo(kx, oy+58); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle='#059669'; ctx.font='bold 13.5px sans-serif'; ctx.fillText('k_O='+kO.toFixed(2)+'m', kx-34, oy-66);
+          ctx.fillStyle='#0f2942'; ctx.fillText('회전축 O', ox-26, oy-24);
+          ctx.fillStyle='#b91c1c'; ctx.fillText(m2+' kg', ex-18, oy+44);
+          document.getElementById('roAppB').innerHTML =
+            `막대 I_bar = ⅓m₁L² = <span style="color:var(--blue)">${Ibar.toFixed(2)} kg·m²</span><br/>`+
+            `끝점 I_pt = m₂L² = <span style="color:var(--red)">${Ipt.toFixed(2)} kg·m²</span><br/>`+
+            `전체 I_O = <span style="color:var(--accent);font-size:17px;">${Itot.toFixed(2)} kg·m²</span> · k_O = ${kO.toFixed(2)} m`;
+        }
+        window.onSlideEnter = () => drawLabB();
+        setTimeout(drawLabB, 150);
+        
+</script>
+</body>
+</html>
