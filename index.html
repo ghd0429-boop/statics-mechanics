@@ -1,227 +1,37 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>정역학(응용역학) &amp; 재료역학 통합 학습 포털 — 아주대학교</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정역학 · 재료역학 강의 포털 주소 안내 — 아주대학교</title>
 <style>
-  :root { --cream: #FFFBF2; --bg: #EEF2F7; --navy: #16336B; --blue: #1D4ED8; --orange: #EA580C; --fg: #1E293B; --muted: #475569; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font-family: "Pretendard", "맑은 고딕", sans-serif; line-height: 1.55; }
-  header { background: var(--navy); color: #fff; padding: 34px 24px 30px; text-align: center; }
-  .kicker { display: inline-block; background: var(--orange); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 10px; }
-  header h1 { font-size: clamp(26px, 4.5vw, 40px); font-weight: 900; margin-bottom: 8px; }
-  header p { font-size: 15px; color: #CBD5E1; max-width: 720px; margin: 0 auto; }
-  main { max-width: 1040px; margin: 28px auto 56px; padding: 0 18px; display: flex; flex-direction: column; gap: 32px; }
-  .sec-title { font-size: 21px; font-weight: 900; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-  .sec-title span { font-size: 13px; font-weight: 700; color: var(--orange); background: #FFF3E8; padding: 3px 10px; border-radius: 999px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
-  .p-card {
-    text-decoration: none; background: var(--cream); border: 1px solid #E5DFD2; border-radius: 16px;
-    padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    box-shadow: 0 8px 20px rgba(15,23,42,0.06); transition: transform .2s, border-color .2s;
-  }
-  .p-card:hover { transform: translateY(-4px); border-color: var(--orange); }
-  .p-top { display: flex; justify-content: space-between; align-items: center; }
-  .p-badge { background: var(--navy); color: #fff; font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
-  .p-wk { font-size: 12px; font-weight: 800; color: var(--orange); }
-  .p-card h3 { font-size: 16.5px; font-weight: 900; color: var(--navy); line-height: 1.35; }
-  .p-go { font-size: 13px; font-weight: 800; color: var(--blue); }
-  .feat-box {
-    background: var(--cream); border: 2px solid var(--navy); border-radius: 18px; padding: 24px 26px;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-    box-shadow: 0 10px 26px rgba(22,51,107,0.10);
-  }
-  .feat-btn {
-    text-decoration: none; background: var(--orange); color: #fff; padding: 12px 22px; border-radius: 999px;
-    font-size: 15px; font-weight: 900; white-space: nowrap;
-  }
-  .feat-btn:hover { filter: brightness(1.08); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","맑은 고딕","Malgun Gothic",-apple-system,sans-serif;background:#F1F5F9;color:#334155;line-height:1.6;padding:32px 16px}
+main{max-width:560px;margin:0 auto;background:#fff;border:1px solid #CBD5E1;border-radius:16px;overflow:hidden}
+header{background:#0F234B;color:#fff;padding:24px}
+header p{font-size:13px;color:#CBD5E1;margin-bottom:4px}
+h1{font-size:22px;line-height:1.35;word-break:keep-all}
+section{padding:22px 24px 24px}
+section>p{font-size:15px;margin-bottom:16px;word-break:keep-all}
+a{display:block;text-decoration:none;color:#fff;border-radius:12px;padding:16px 18px;margin-top:12px}
+a strong{display:block;font-size:18px}
+a span{font-size:12.5px;word-break:break-all}
+a.s{background:#0F766E}
+a.m{background:#C2410C}
+a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
 </style>
 </head>
 <body>
-<header>
-  <span class="kicker">STATICS &amp; MECHANICS OF MATERIALS · ACTIVE PORTAL</span>
-  <h1>응용역학(정역학) &amp; 재료역학 통합 포털</h1>
-  <p>강의계획서(Meriam &amp; Kraige) 기준 8개 장별 분리 액티브 교재 + 겨울방학 특강·2-2 재료역학 기초 16도판 통합본</p>
-</header>
-
-  <section class="sec" id="materials_sec" style="margin-bottom:28px;">
-    <h2 class="sec-h" style="border-left:5px solid #F97316;padding-left:12px;">아주대학교 재료역학(고체역학) 전 11개 장 인터랙티브 &amp; 강의노트 <span style="font-size:13px;color:#EA580C;font-weight:800;">(Ch.01~Ch.13 · KDS f 표기)</span></h2>
-    <div style="margin:10px 0 14px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#16336B,#1E3A8A);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <div><strong style="font-size:15.5px;">📚 재료역학 전 11개 장 강의노트 합본 PDF (70쪽 · 제본용)</strong><div style="font-size:12.5px;color:#BFDBFE;">Ch.01~Ch.13 강의노트를 1권으로 묶은 표지·목차·책갈피 합본</div></div>
-      <a href="아주대학교_재료역학_전11장_강의노트_합본.pdf" target="_blank" style="background:#F97316;color:#fff;padding:8px 18px;border-radius:999px;font-weight:900;font-size:13.5px;text-decoration:none;">⬇ 합본 PDF 열기</a>
-    </div>
-    <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-top:12px;">
-      
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.01</span>
-          <a href="재료역학_Ch01_응력_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch01_응력_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.01. 응력 (Stress)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">축응력(f) · 직접전단(τ) · 지압(fb) · 경사면 시뮬레이터</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.02</span>
-          <a href="재료역학_Ch02_변형률_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch02_변형률_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.02. 변형률 (Strain)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">수직변형률(ε) · 전단변형률(γ) · 열변형률(αΔT)</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.03</span>
-          <a href="재료역학_Ch03_재료의_역학적_특성_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch03_재료의_역학적_특성_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.03. 재료의 역학적 특성</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">인장시험 · f-ε 선도 · 훅의 법칙 · 푸아송비 · E-G-ν 실험실</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.04</span>
-          <a href="재료역학_Ch04_설계개념_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch04_설계개념_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.04. 설계 개념 (Design)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">하중 조합 · 안전율(FS) · 허용응력설계(ASD) vs KDS</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.05</span>
-          <a href="재료역학_Ch05_축변형_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch05_축변형_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.05. 축변형 (Axial)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">δ=PL/AE · 부정정 합성기둥 · 구속 열응력 실시간 시뮬레이터</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.06</span>
-          <a href="재료역학_Ch06_비틀림_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch06_비틀림_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.06. 비틀림 (Torsion)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">τ=Tρ/J · 중공축 효율 · 비틀림각 φ=TL/JG · 동력전달</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.07</span>
-          <a href="재료역학_Ch07_보의평형_VM도해법_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch07_보의평형_VM도해법_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.07. 보의 평형 (V-M 도해법)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">보 아랫면 인장(+) · SFD 면적 적분 → BMD 도해법</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.08</span>
-          <a href="재료역학_Ch08_보의휨_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch08_보의휨_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.08. 보의 휨 (Bending)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">나비에 공식 f=My/I · 단면계수 S · 실시간 휨응력 시뮬레이터</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.09</span>
-          <a href="재료역학_Ch09_보의_전단응력_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch09_보의_전단응력_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.09. 보의 전단응력 (Shear)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">주라브스키 τ=VQ/Ib · 전단류 q=VQ/I · 볼트·스터드 간격</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.10</span>
-          <a href="재료역학_Ch10_보의처짐_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch10_보의처짐_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.10. 보의 처짐 (Deflection)</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">탄성곡선 EIv″=M · 이중적분법 · 중첩법 4대 필수 공식</p>
-        </a>
-      </div>
-      <div class="card" style="border:2px solid #F97316;background:linear-gradient(135deg,#FFF7ED,#FFFFFF);padding:15px;border-radius:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="background:#EA580C;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:900;">Ch.12·13</span>
-          <a href="재료역학_Ch12_13_응력변환과_모어원_강의노트.pdf" target="_blank" style="background:#16336B;color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;">📄 강의노트</a>
-        </div>
-        <a href="재료역학_Ch12_13_응력변환과_모어원_인터랙티브.html" style="text-decoration:none;color:inherit;display:block;margin-top:8px;">
-          <h3 style="margin:0 0 5px;font-size:16.5px;color:#0F172A;font-weight:900;">Ch.12·13. 응력·변형률 변환 & 모어원</h3>
-          <p style="font-size:12.8px;color:#475569;margin:0;">주응력(f1,f2) · Philpot 모어원 단계별 시뮬레이터 · 5단계 작도 절차</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
 <main>
-  <section>
-    <div class="sec-title">Part I. 응용역학 (정역학) — 강의계획서 기준 8개 장 분리 <span>Ch.01 ~ Ch.07 + App.A</span></div>
-    <div class="grid">
-    <a class="p-card" href="./Ch01_정역학_서론.html">
-      <div class="p-top"><span class="p-badge">Ch.01</span><span class="p-wk">1주차</span></div>
-      <h3>정역학 입문 (Introduction to Statics)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch02_힘계_Force_Systems.html">
-      <div class="p-top"><span class="p-badge">Ch.02</span><span class="p-wk">2~4주차</span></div>
-      <h3>힘계 (Force Systems)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch03_평형_Equilibrium.html">
-      <div class="p-top"><span class="p-badge">Ch.03</span><span class="p-wk">5~7주차</span></div>
-      <h3>평형 (Equilibrium)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch04_구조물_트러스_라멘_기계.html">
-      <div class="p-top"><span class="p-badge">Ch.04</span><span class="p-wk">9~10주차</span></div>
-      <h3>구조물: 트러스·라멘·기계 (Structures)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./AppA_단면2차모멘트.html">
-      <div class="p-top"><span class="p-badge">App.A</span><span class="p-wk">11주차</span></div>
-      <h3>단면 2차 모멘트 (Area Moment of Inertia)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch05_분포력_도심_보_수압.html">
-      <div class="p-top"><span class="p-badge">Ch.05</span><span class="p-wk">12~13주차</span></div>
-      <h3>분포력·도심·보 내력 (Distributed Forces)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch06_마찰_Friction.html">
-      <div class="p-top"><span class="p-badge">Ch.06</span><span class="p-wk">14주차</span></div>
-      <h3>마찰 (Friction)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a>
-    <a class="p-card" href="./Ch07_가상일의_원리_Virtual_Work.html">
-      <div class="p-top"><span class="p-badge">Ch.07</span><span class="p-wk">15주차</span></div>
-      <h3>가상일의 원리 (Virtual Work)</h3>
-      <span class="p-go">열어보기 →</span>
-    </a></div>
-  </section>
-
-  <section>
-    <div class="sec-title">Part II. 재료역학 기초 &amp; 겨울방학 특강 통합본 <span>16도판 Active Edition</span></div>
-    <div class="feat-box">
-      <div>
-        <h3 style="font-size:20px;font-weight:900;color:var(--navy);margin-bottom:6px;">📘 그림으로 배우는 정역학과 재료역학 기초 (16도판 완결)</h3>
-        <p style="font-size:14.5px;color:var(--muted);">힘·모멘트·도심·단면2차모멘트·단면응력(축/휨/전단/비틀림)·단면핵·주응력·모어원 + 4대 실시간 실험실 + 16퀴즈 + A4 인쇄 지원</p>
-      </div>
-      <a class="feat-btn" href="./그림으로_배우는_정역학과_재료역학_기초.html">16도판 통합본 열기 →</a>
-    </div>
-  </section>
+<header>
+<p>아주대학교 건설시스템공학과 · 홍순호 특임교수</p>
+<h1>정역학 · 재료역학 강의 포털 주소가 바뀌었습니다</h1>
+</header>
+<section>
+<p>과목별 포털로 나뉘었습니다. 수강 과목을 선택하면 최신 강의자료로 이동합니다.</p>
+<a class="s" href="https://ajou-statics.ajou-hong.workers.dev/"><strong>정역학 (응용역학)</strong><span>https://ajou-statics.ajou-hong.workers.dev/</span></a>
+<a class="m" href="https://ajou-materials.ajou-hong.workers.dev/"><strong>재료역학</strong><span>https://ajou-materials.ajou-hong.workers.dev/</span></a>
+</section>
 </main>
 </body>
 </html>
